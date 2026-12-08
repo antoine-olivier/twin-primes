@@ -152,6 +152,100 @@ theorem one_sub_Ftwist4_semiprime_eq_zero {χre χim : ℕ → ℝ} {q₁ q₂ :
   rw [Ftwist4_semiprime hq1 hq2 hlt]
   rcases hgood with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1, h2] <;> ring
 
+/-- Identité exacte de `Ftwist4` sur tout tri-premier équilibré `q₁ < q₂ < q₃ < q₁ q₂` :
+relie directement la définition `Ftwist4 χre χim (q₁ * q₂ * q₃)` à son développement algébrique
+`2 * (χre n + χim n) - (χre(q₂ q₃) + χre(q₁ q₃) + χre(q₁ q₂)) + (χim(q₂ q₃) + χim(q₁ q₃) + χim(q₁ q₂))`. -/
+theorem Ftwist4_triprime {χre χim : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
+    (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
+    (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hbal : q₃ < q₁ * q₂) :
+    Ftwist4 χre χim (q₁ * q₂ * q₃) =
+      2 * (χre (q₁ * q₂ * q₃) + χim (q₁ * q₂ * q₃))
+      - (χre (q₂ * q₃) + χre (q₁ * q₃) + χre (q₁ * q₂))
+      + (χim (q₂ * q₃) + χim (q₁ * q₃) + χim (q₁ * q₂)) := by
+  unfold Ftwist4
+  set n := q₁ * q₂ * q₃ with hn_def
+  have hne0 : n ≠ 0 := mul_ne_zero (mul_ne_zero hq1.ne_zero hq2.ne_zero) hq3.ne_zero
+  have h13 : q₁ < q₃ := lt_trans h12 h23
+  have hfilt1 : n.divisors.filter (fun d => d * d < n) = {1, q₁, q₂, q₃} := by
+    ext d
+    simp only [Finset.mem_filter, Nat.mem_divisors, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro ⟨⟨hdvd, _⟩, hsq⟩
+      rcases Nat.dvd_mul.mp hdvd with ⟨ab, x3, hab, hx3, rfl⟩
+      rcases Nat.dvd_mul.mp hab with ⟨x1, x2, hx1, hx2, rfl⟩
+      rcases hq1.eq_one_or_self_of_dvd x1 hx1 with h1' | h1' <;> subst x1 <;>
+      rcases hq2.eq_one_or_self_of_dvd x2 hx2 with h2' | h2' <;> subst x2 <;>
+      rcases hq3.eq_one_or_self_of_dvd x3 hx3 with h3' | h3' <;> subst x3
+      · left; norm_num
+      · right; right; right; ring
+      · right; right; left; ring
+      · exfalso
+        have : q₁ < q₂ * q₃ := by nlinarith [hq1.pos, hq2.two_le, hq3.two_le]
+        have hne : n = q₁ * (q₂ * q₃) := by rw [hn_def]; ring
+        have heq : 1 * q₂ * q₃ = q₂ * q₃ := by ring
+        nlinarith [mul_pos hq2.pos hq3.pos]
+      · right; left; ring
+      · exfalso
+        have : q₂ < q₁ * q₃ := by nlinarith [hq1.two_le, hq2.pos, hq3.two_le]
+        have hne : n = q₂ * (q₁ * q₃) := by rw [hn_def]; ring
+        have heq : q₁ * 1 * q₃ = q₁ * q₃ := by ring
+        nlinarith [mul_pos hq1.pos hq3.pos]
+      · exfalso
+        have hne : n = (q₁ * q₂) * q₃ := by rw [hn_def]
+        have heq : q₁ * q₂ * 1 = q₁ * q₂ := by ring
+        nlinarith [mul_pos hq1.pos hq2.pos]
+      · exfalso
+        have hn2 : 2 ≤ n := by rw [hn_def]; nlinarith [hq1.two_le, hq2.two_le, hq3.two_le]
+        nlinarith
+    · rintro (rfl | rfl | rfl | rfl)
+      · exact ⟨⟨one_dvd n, hne0⟩, by rw [hn_def]; nlinarith [hq1.two_le, hq2.two_le, hq3.two_le]⟩
+      · exact ⟨⟨⟨q₂ * q₃, by rw [hn_def]; ring⟩, hne0⟩, by rw [hn_def]; nlinarith [hq1.pos, hq2.two_le, hq3.two_le]⟩
+      · exact ⟨⟨⟨q₁ * q₃, by rw [hn_def]; ring⟩, hne0⟩, by rw [hn_def]; nlinarith [hq2.pos, hq1.two_le, hq3.two_le]⟩
+      · exact ⟨⟨⟨q₁ * q₂, by rw [hn_def]; ring⟩, hne0⟩, by rw [hn_def]; nlinarith [hq3.pos]⟩
+  have hfilt2 : n.divisors.filter (fun d => 1 < d ∧ d * d < n) = {q₁, q₂, q₃} := by
+    ext d
+    simp only [Finset.mem_filter, Nat.mem_divisors, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro ⟨⟨hdvd, hne⟩, h1, hsq⟩
+      have hmem : d ∈ ({1, q₁, q₂, q₃} : Finset ℕ) := by
+        rw [← hfilt1]; exact Finset.mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨hdvd, hne⟩, hsq⟩
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+      rcases hmem with rfl | rfl | rfl | rfl
+      · omega
+      · left; rfl
+      · right; left; rfl
+      · right; right; rfl
+    · rintro (rfl | rfl | rfl)
+      · exact ⟨⟨⟨q₂ * q₃, by rw [hn_def]; ring⟩, hne0⟩, hq1.one_lt,
+          by rw [hn_def]; nlinarith [hq1.pos, hq2.two_le, hq3.two_le]⟩
+      · exact ⟨⟨⟨q₁ * q₃, by rw [hn_def]; ring⟩, hne0⟩, hq2.one_lt,
+          by rw [hn_def]; nlinarith [hq2.pos, hq1.two_le, hq3.two_le]⟩
+      · exact ⟨⟨⟨q₁ * q₂, by rw [hn_def]; ring⟩, hne0⟩, hq3.one_lt,
+          by rw [hn_def]; nlinarith [hq3.pos]⟩
+  have hnot1 : (1 : ℕ) ∉ ({q₁, q₂, q₃} : Finset ℕ) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨hq1.ne_one.symm, hq2.ne_one.symm, hq3.ne_one.symm⟩
+  have hnotq1 : q₁ ∉ ({q₂, q₃} : Finset ℕ) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨ne_of_lt h12, ne_of_lt h13⟩
+  have hdiv1 : n / q₁ = q₂ * q₃ := by
+    have : n = q₁ * (q₂ * q₃) := by rw [hn_def]; ring
+    rw [this, Nat.mul_div_cancel_left _ hq1.pos]
+  have hdiv2 : n / q₂ = q₁ * q₃ := by
+    have : n = q₂ * (q₁ * q₃) := by rw [hn_def]; ring
+    rw [this, Nat.mul_div_cancel_left _ hq2.pos]
+  have hdiv3 : n / q₃ = q₁ * q₂ := by
+    rw [hn_def, Nat.mul_div_cancel _ hq3.pos]
+  rw [hfilt1, hfilt2,
+      Finset.sum_insert hnot1, Finset.sum_insert hnotq1, Finset.sum_pair (ne_of_lt h23),
+      Finset.sum_insert hnotq1, Finset.sum_pair (ne_of_lt h23),
+      ArithmeticFunction.moebius_apply_one,
+      ArithmeticFunction.moebius_apply_prime hq1,
+      ArithmeticFunction.moebius_apply_prime hq2,
+      ArithmeticFunction.moebius_apply_prime hq3,
+      hdiv1, hdiv2, hdiv3]
+  ring
+
 /-- Sur un tri-premier équilibré `q₁ * q₂ * q₃` (`q₁ < q₂ < q₃`, `q₃² < q₁ q₂ q₃`),
 la formule algébrique de `Ftwist4` donne `1 - Ftwist4 = 0` dès qu'au moins **2 des 3 facteurs**
 valent `i = (0, 1)` (**zéro erreur à `0` et `1` exception**, suppression de l'erreur linéaire `O(δ)`). -/
@@ -182,6 +276,37 @@ theorem Ftwist4_triprime_zero_or_one_exc
   · rcases h1 with h0 | ⟨hr1, hi1⟩ | ⟨hr1, hi1⟩ | ⟨hr1, hi1⟩ | ⟨hr1, hi1⟩
     · exact absurd h0 hnz1
     all_goals rw [hr1, hi1, hr2, hi2, hr3, hi3]; ring
+
+/-- Corollaire reliant directement `Ftwist4 χre χim (q₁ * q₂ * q₃)` à l'annulation à `0` ou `1`
+exception pour toute fonction multiplicative quartique `(χre, χim)`. -/
+theorem one_sub_Ftwist4_triprime_eq_zero_of_two_i
+    {χre χim : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
+    (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
+    (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hbal : q₃ < q₁ * q₂)
+    (hmul : ∀ a b : ℕ, Nat.Coprime a b →
+      χre (a * b) = χre a * χre b - χim a * χim b ∧
+      χim (a * b) = χre a * χim b + χim a * χre b)
+    (h1 : IsQuarticVal (χre q₁) (χim q₁))
+    (h2 : IsQuarticVal (χre q₂) (χim q₂))
+    (h3 : IsQuarticVal (χre q₃) (χim q₃))
+    (hnz1 : ¬ (χre q₁ = 0 ∧ χim q₁ = 0))
+    (hnz2 : ¬ (χre q₂ = 0 ∧ χim q₂ = 0))
+    (hnz3 : ¬ (χre q₃ = 0 ∧ χim q₃ = 0))
+    (htwo : ((χre q₁ = 0 ∧ χim q₁ = 1) ∧ (χre q₂ = 0 ∧ χim q₂ = 1)) ∨
+            ((χre q₁ = 0 ∧ χim q₁ = 1) ∧ (χre q₃ = 0 ∧ χim q₃ = 1)) ∨
+            ((χre q₂ = 0 ∧ χim q₂ = 1) ∧ (χre q₃ = 0 ∧ χim q₃ = 1))) :
+    1 - Ftwist4 χre χim (q₁ * q₂ * q₃) = 0 := by
+  rw [Ftwist4_triprime hq1 hq2 hq3 h12 h23 hbal]
+  have hc12 : Nat.Coprime q₁ q₂ := (Nat.coprime_primes hq1 hq2).mpr (ne_of_lt h12)
+  have hc13 : Nat.Coprime q₁ q₃ := (Nat.coprime_primes hq1 hq3).mpr (ne_of_lt (lt_trans h12 h23))
+  have hc23 : Nat.Coprime q₂ q₃ := (Nat.coprime_primes hq2 hq3).mpr (ne_of_lt h23)
+  have hc12_3 : Nat.Coprime (q₁ * q₂) q₃ := Nat.Coprime.mul_left hc13 hc23
+  obtain ⟨hr12, hi12⟩ := hmul q₁ q₂ hc12
+  obtain ⟨hr13, hi13⟩ := hmul q₁ q₃ hc13
+  obtain ⟨hr23, hi23⟩ := hmul q₂ q₃ hc23
+  obtain ⟨hrn, hin⟩ := hmul (q₁ * q₂) q₃ hc12_3
+  rw [hrn, hin, hr12, hi12, hr13, hi13, hr23, hi23]
+  exact Ftwist4_triprime_zero_or_one_exc _ _ _ _ _ _ h1 h2 h3 hnz1 hnz2 hnz3 htwo
 
 /-- **Inégalité combinatoire exacte `W29-R2`** (coefficient **`2`** devant `Tw` au lieu de `3` en `W26`) :
 `Npos u x ≤ SFtwist4 χre χim u x + SFtwist4Bad χre χim u x + 2 * Tw u x`. -/
@@ -237,24 +362,24 @@ private lemma twin_primes_of_Tw_lb_w29 {K u c : ℝ} (hK : 0 < K) (hc : 0 < c)
   have h5 : (twinCount x : ℝ) ≤ N + 1 := by exact_mod_cast h4
   linarith
 
-private lemma Npos_lb_w29 {K u η : ℝ} (hu0 : 0 < u) (hu1 : 5 / 2 < u) (hu2 : u ≤ 7)
+private lemma Npos_lb_w29 {K u η : ℝ} (hu0 : 0 < u) (hu1 : 5 / 2 < u) (hu2 : u ≤ 4)
     (hBFI : HBFI K) (hPasc : HPasc K u) (hη : 0 < η) :
     ∀ᶠ x : ℕ in atTop, (Lbound u - 2 * η) * Pi2 K x ≤ Npos u x := by
   have hlogdiv : Real.log (3 / (2 * u - 5)) = Real.log 3 - Real.log (2 * u - 5) :=
     Real.log_div (by norm_num) (by linarith)
   filter_upwards [hBFI η hη, hPasc η hη] with x h1 h2
-  have e1 := buchstab_split u hu0 hu2 x
+  have e1 := buchstab_split u hu0 (by linarith) x
   have hL : Lbound u = 3 / 2 * Real.log 3 - 4 * Real.log 2 + 2 * Real.log (2 * u - 5) := rfl
   rw [hlogdiv] at h2
   rw [hL]
   linarith
 
 /-- **Théorème abstrait `W29-R2` (`Ftwist4 ⟹ infinité de premiers jumeaux`, sans `λ` ni `HC3`)** :
-Si `δ_F + δ_bad < Lbound u`, alors il existe une infinité de nombres premiers jumeaux. -/
+Si `δ_F + δ_bad < Lbound u` (`u ∈ (5/2, 4]`), alors il existe une infinité de nombres premiers jumeaux. -/
 theorem twin_primes_of_Ftwist4_hypotheses
     (χre χim : ℕ → ℝ)
     (hχvals : ∀ q : ℕ, q.Prime → IsQuarticVal (χre q) (χim q))
-    (K : ℝ) (hK : 0 < K) (u δ_F δ_bad : ℝ) (hu1 : 5 / 2 < u) (hu2 : u ≤ 7)
+    (K : ℝ) (hK : 0 < K) (u δ_F δ_bad : ℝ) (hu1 : 5 / 2 < u) (hu2 : u ≤ 4)
     (hBFI : HBFI K) (hPasc : HPasc K u)
     (hF : HSFtwist4 χre χim K u δ_F) (hBad : HSFtwist4Bad χre χim K u δ_bad)
     (hnum : δ_F + δ_bad < Lbound u) :
@@ -338,3 +463,13 @@ theorem Ftwist_quad_first_order_rigidity {A g₀ g₁ W₂ W₃ s_low s_high s_c
 end
 
 end TwinSp
+
+#print axioms TwinSp.Ftwist4_prime
+#print axioms TwinSp.one_sub_Ftwist4_prime_le_two
+#print axioms TwinSp.Ftwist4_semiprime
+#print axioms TwinSp.Ftwist4_triprime
+#print axioms TwinSp.one_sub_Ftwist4_triprime_eq_zero_of_two_i
+#print axioms TwinSp.Npos_le_SFtwist4_add_bad_add_two_Tw
+#print axioms TwinSp.twin_primes_of_Ftwist4_bound
+#print axioms TwinSp.Ftwist_quad_A_ge_two
+#print axioms TwinSp.Ftwist_quad_first_order_rigidity

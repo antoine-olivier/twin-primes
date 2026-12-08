@@ -1,7 +1,7 @@
 import TwinPrimesW29
 
 /-!
-# Vague W31 : Extension inconditionnelle `u ∈ (4, 5)` (`Wflat2`, `Ftwist2`) & Réduction multi-étapes Pascadi (`arXiv:2505.00653`, Thm. 6.2 `r = 2, 3`)
+# Vague W31 : Extension inconditionnelle `u ∈ (4, 5)` (`Wflat2`, `Ftwist2`) & Réduction multi-étapes Pascadi (`arXiv:2505.00653`, Thm. 5.4 `r = 2, 3`)
 
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
 
@@ -9,7 +9,7 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    - Formule fermée exacte sur `u ∈ [4, 7]` :
      `Lbound4 u = 7/2 * log 3 - 4 * log 6 + 4 * log (u - 1) = -4 * log 2 - 1/2 * log 3 + 4 * log (u - 1)`,
      continue en `u = 4` (`Lbound4 4 = Lbound 4`) — corrigeant la branche `u ≤ 4` utilisée à tort en `W28`.
-   - Upgrade inconditionnel `HPascMulti` (`r = 2, 3` dans Pascadi `arXiv:2505.00653` Thm. 6.2,
+   - Upgrade inconditionnel `HPascMulti` (`r = 2, 3` dans Pascadi `arXiv:2505.00653` Thm. 5.4,
      `Δ = 127 / 1000`, borne ultra-conservative certifiée sous le gain réel sans singularité
      `+0,12808`–`+0,12830` après double quadrature indépendante Python + C#).
 
@@ -35,7 +35,7 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    Sans `λ` ni `HC3`, annule `100 %` de `C₂`, `C₃,bal`, `C₃,split` à `0` exception **et `2/3` des états
    à `1` exception sur `C₃,split`**, et porte le budget total en `u = 4,65` (`93/20`) de `1,05917` (`W26`)
    à **`1,857`** (`1`-pas seul, `+75,3 %`) et **`1,984`** (`HPascMulti` `Δ = 127/1000`, `+87,3 %`,
-   `κ* = 0,48185` pour un vrai zéro de Siegel quadratique réel avec Lichtman `3,36448`, `3,06×` `W21-R1`).
+   `κ* = 0,48148` pour `Δ = 0,127` / `0,48185` pour `L*`, soit `2,86×` `W21-R1` avec vrai `κ*(W_flat) = 0,1686`, Lichtman `3,36448`).
 -/
 
 open Filter
@@ -75,7 +75,7 @@ def HPasc4 (K u : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop,
     Diff u x ≤ (4 * Real.log (6 / (u - 1)) + ε) * Pi2 K x
 
-/-- Hypothèse multi-étapes Pascadi (`arXiv:2505.00653` Thm. 6.2, `r = 2, 3`) :
+/-- Hypothèse multi-étapes Pascadi (`arXiv:2505.00653` Thm. 5.4, `r = 2, 3`) :
 `Npos u x ≥ (L_base + Δ - ε) * Pi2 K x`. -/
 def HPascMulti (K u Lbase Δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, (Lbase + Δ - ε) * Pi2 K x ≤ Npos u x
@@ -150,7 +150,7 @@ private lemma twin_primes_of_Tw_lb_w31 {K u c : ℝ} (hK : 0 < K) (hc : 0 < c)
   have h5 : (twinCount x : ℝ) ≤ N + 1 := by exact_mod_cast h4
   linarith
 
-/-! ## 2. `W31-R2` : Réduction inconditionnelle `S_p(3,86)` relevée par `HPascMulti` (`2,35×` / `2,95×`) -/
+/-! ## 2. `W31-R2` : Réduction inconditionnelle `S_p(3,86)` relevée par `HPascMulti` (`2,30×` / `2,89×`) -/
 
 /-- Théorème abstrait `S_p` avec minoration multi-étapes `HPascMulti`. -/
 theorem twin_primes_of_Sp_multi_hypotheses

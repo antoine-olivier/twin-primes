@@ -182,7 +182,7 @@ Statut : reformulation du résultat publié (valeur f(4) = e^γ log 3 / 2 prise 
 def HBFI (K : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, (7 / 2 * Real.log 3 - ε) * Pi2 K x ≤ Npos 7 x
 
-/-- H2 (Pascadi 2505.00653 Thm 6.2 sommé + intégration F(s)=2e^γ/s faite sur papier) :
+/-- H2 (Pascadi 2505.00653 Thm 5.4 `thm:primes-ls-weights` sommé + intégration F(s)=2e^γ/s) :
 limsup Diff(u)/Π₂ ≤ 4 log 2 + 2 log(3/(2u-5)). Statut : reformulation (preuve papier W8). -/
 def HPasc (K u : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop,
