@@ -29,11 +29,134 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W34-R1` : Boost quartique universel `B₄(k, c)` et borne optimale `1 + √(3k - 2) / k` -/
+/-! ## 1. `W34-R1` : Moments discrets exacts sur `{-1, +1}^k` et boost quartique universel `B₄(k, c)` -/
+
+/-- Espérance exacte sur l'hypercube discret `{-1, +1}^k` muni de la mesure uniforme
+(`S₀ = 0`, `S_{k+1} = S_k ± 1` avec probabilité `1/2` chacun). -/
+def hypercubeExpect : ℕ → (ℝ → ℝ) → ℝ
+  | 0, f => f 0
+  | k + 1, f => (hypercubeExpect k (fun s => f (s + 1)) + hypercubeExpect k (fun s => f (s - 1))) / 2
+
+lemma hypercubeExpect_const (k : ℕ) (a : ℝ) : hypercubeExpect k (fun _ => a) = a := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [hypercubeExpect, ih]
+
+lemma hypercubeExpect_add (k : ℕ) (f g : ℝ → ℝ) :
+    hypercubeExpect k (fun s => f s + g s) = hypercubeExpect k f + hypercubeExpect k g := by
+  induction k generalizing f g with
+  | zero => rfl
+  | succ k ih =>
+    simp only [hypercubeExpect, ih]
+    ring
+
+lemma hypercubeExpect_mul_const (k : ℕ) (a : ℝ) (f : ℝ → ℝ) :
+    hypercubeExpect k (fun s => a * f s) = a * hypercubeExpect k f := by
+  induction k generalizing f with
+  | zero => rfl
+  | succ k ih =>
+    simp only [hypercubeExpect, ih]
+    ring
+
+lemma hypercubeExpect_s (k : ℕ) : hypercubeExpect k (fun s => s) = 0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    simp only [hypercubeExpect]
+    have h1 : hypercubeExpect k (fun s => s + 1) = hypercubeExpect k (fun s => s) + 1 := by
+      rw [hypercubeExpect_add, hypercubeExpect_const]
+    have h2 : hypercubeExpect k (fun s => s - 1) = hypercubeExpect k (fun s => s) + (-1) := by
+      have : (fun s : ℝ => s - 1) = (fun s : ℝ => s + (-1)) := by ext s; ring
+      rw [this, hypercubeExpect_add, hypercubeExpect_const]
+    rw [h1, h2, ih]; ring
+
+lemma hypercubeExpect_s2 (k : ℕ) : hypercubeExpect k (fun s => s ^ 2) = k := by
+  induction k with
+  | zero => simp [hypercubeExpect]
+  | succ k ih =>
+    simp only [hypercubeExpect]
+    have h1 : (fun s : ℝ => (s + 1) ^ 2) = (fun s : ℝ => s ^ 2 + (2 * s + 1)) := by ext s; ring
+    have h2 : (fun s : ℝ => (s - 1) ^ 2) = (fun s : ℝ => s ^ 2 + ((-2) * s + 1)) := by ext s; ring
+    rw [h1, h2, hypercubeExpect_add, hypercubeExpect_add, hypercubeExpect_add, hypercubeExpect_add,
+        hypercubeExpect_mul_const, hypercubeExpect_mul_const, hypercubeExpect_const,
+        hypercubeExpect_s, ih]
+    push_cast; ring
+
+lemma hypercubeExpect_scale_s (k : ℕ) (a : ℝ) : hypercubeExpect k (HMul.hMul a) = 0 := by
+  have h : (HMul.hMul a : ℝ → ℝ) = (fun s => a * s) := rfl
+  rw [h, hypercubeExpect_mul_const, hypercubeExpect_s, mul_zero]
+
+lemma hypercubeExpect_s3 (k : ℕ) : hypercubeExpect k (fun s => s ^ 3) = 0 := by
+  induction k with
+  | zero => simp [hypercubeExpect]
+  | succ k ih =>
+    simp only [hypercubeExpect]
+    have h1 : (fun s : ℝ => (s + 1) ^ 3) = (fun s : ℝ => s ^ 3 + (3 * s ^ 2 + (3 * s + 1))) := by ext s; ring
+    have h2 : (fun s : ℝ => (s - 1) ^ 3) = (fun s : ℝ => s ^ 3 + ((-3) * s ^ 2 + (3 * s + (-1)))) := by ext s; ring
+    rw [h1, h2]
+    simp only [hypercubeExpect_add, hypercubeExpect_mul_const, hypercubeExpect_const,
+               hypercubeExpect_scale_s, hypercubeExpect_s2, ih]
+    ring
+
+lemma hypercubeExpect_s4 (k : ℕ) : hypercubeExpect k (fun s => s ^ 4) = k * (3 * k - 2) := by
+  induction k with
+  | zero => simp [hypercubeExpect]
+  | succ k ih =>
+    simp only [hypercubeExpect]
+    have h1 : (fun s : ℝ => (s + 1) ^ 4) =
+        (fun s : ℝ => s ^ 4 + (4 * s ^ 3 + (6 * s ^ 2 + (4 * s + 1)))) := by ext s; ring
+    have h2 : (fun s : ℝ => (s - 1) ^ 4) =
+        (fun s : ℝ => s ^ 4 + ((-4) * s ^ 3 + (6 * s ^ 2 + ((-4) * s + 1)))) := by ext s; ring
+    rw [h1, h2]
+    simp only [hypercubeExpect_add, hypercubeExpect_mul_const, hypercubeExpect_const,
+               hypercubeExpect_scale_s, hypercubeExpect_s2, hypercubeExpect_s3, ih]
+    push_cast; ring
+
+/-- **Identité de moment non conditionnelle sur `{-1, +1}^k`** :
+`E[(S² - c S)²] = k * (3k - 2) + c² * k`. -/
+theorem hypercubeExpect_quartic_uncond (k : ℕ) (c : ℝ) :
+    hypercubeExpect k (fun s => (s ^ 2 - c * s) ^ 2) = (k : ℝ) * (3 * k - 2) + c ^ 2 * k := by
+  have heq : (fun s : ℝ => (s ^ 2 - c * s) ^ 2) =
+      (fun s : ℝ => s ^ 4 + ((-2 * c) * s ^ 3 + c ^ 2 * s ^ 2)) := by ext s; ring
+  rw [heq]
+  simp only [hypercubeExpect_add, hypercubeExpect_mul_const, hypercubeExpect_s4,
+             hypercubeExpect_s3, hypercubeExpect_s2]
+  ring
+
+/-- **Identité de moment conditionnelle (`λ₁ = -1`, soit `S_{k+1} = S_k - 1`)** :
+`E[(S² - c S)² | λ₁ = -1] = (k+1) * (3(k+1) - 2) + c² * (k+1) + 2c * (3(k+1) - 2)`. -/
+theorem hypercubeExpect_quartic_cond (k : ℕ) (c : ℝ) :
+    hypercubeExpect k (fun s => ((s - 1) ^ 2 - c * (s - 1)) ^ 2) =
+      ((k + 1 : ℕ) : ℝ) * (3 * (k + 1 : ℕ) - 2) + c ^ 2 * (k + 1 : ℕ) +
+      2 * c * (3 * (k + 1 : ℕ) - 2) := by
+  have heq : (fun s : ℝ => ((s - 1) ^ 2 - c * (s - 1)) ^ 2) =
+      (fun s : ℝ => s ^ 4 + ((-4 - 2 * c) * s ^ 3 +
+        ((6 + 6 * c + c ^ 2) * s ^ 2 + ((-4 - 6 * c - 2 * c ^ 2) * s + (1 + 2 * c + c ^ 2))))) := by
+    ext s; ring
+  rw [heq]
+  simp only [hypercubeExpect_add, hypercubeExpect_mul_const, hypercubeExpect_const,
+             hypercubeExpect_s4, hypercubeExpect_s3, hypercubeExpect_s2, hypercubeExpect_scale_s]
+  push_cast; ring
 
 /-- Boost exact du poids carré `(S² - c * S)² ≥ 0` sur `{-1, +1}^k` sans corrélation de Chowla. -/
 def quarticFlipperBoost (k c : ℝ) : ℝ :=
   1 + (2 * c * (3 * k - 2)) / (k * (3 * k - 2) + c ^ 2 * k)
+
+/-- **Pont exact hypercube → `quarticFlipperBoost`** : pour tout `n = k + 1 ≥ 1`, le rapport exact
+`E[(S² - c S)² | λ₁ = -1] / E[(S² - c S)²]` vaut `quarticFlipperBoost (k + 1) c`. -/
+theorem hypercubeExpect_quartic_ratio_eq (k : ℕ) (c : ℝ) :
+    hypercubeExpect k (fun s => ((s - 1) ^ 2 - c * (s - 1)) ^ 2) /
+    hypercubeExpect (k + 1) (fun s => (s ^ 2 - c * s) ^ 2) =
+      quarticFlipperBoost ((k + 1 : ℕ) : ℝ) c := by
+  rw [hypercubeExpect_quartic_cond, hypercubeExpect_quartic_uncond]
+  unfold quarticFlipperBoost
+  have hk1 : (0 : ℝ) < ((k + 1 : ℕ) : ℝ) := by positivity
+  have h3k : (0 : ℝ) < 3 * ((k + 1 : ℕ) : ℝ) - 2 := by
+    have : (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.succ_pos k
+    linarith
+  have hden : ((k + 1 : ℕ) : ℝ) * (3 * ((k + 1 : ℕ) : ℝ) - 2) + c ^ 2 * ((k + 1 : ℕ) : ℝ) ≠ 0 := by
+    positivity
+  rw [div_eq_iff hden, add_mul, one_mul, div_mul_cancel₀ _ hden]
 
 /-- **Théorème `W34-R1a` (Majoration AM-GM exacte)** :
 pour tout `k ≥ 2` et tout `c ∈ ℝ`, `quarticFlipperBoost k c ≤ 1 + Real.sqrt (3 * k - 2) / k`. -/
@@ -132,6 +255,9 @@ theorem exists_two_primes_of_quartic_flipper_pos {k : ℕ} (H : Fin k → ℕ)
 
 end
 
+#print axioms hypercubeExpect_quartic_uncond
+#print axioms hypercubeExpect_quartic_cond
+#print axioms hypercubeExpect_quartic_ratio_eq
 #print axioms quarticFlipperBoost_le_opt
 #print axioms quarticFlipperBoost_eq_opt
 #print axioms quarticFlipperBoost_23_8_eq
