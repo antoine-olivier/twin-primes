@@ -1,0 +1,16 @@
+# Lean 4 / Lake build artifacts & dependencies (regenerated via `lake build`)
+.lake/
+build/
+*.olean
+*.ilean
+*.c
+*.o
+*.trace
+*.hash
+
+# Python & OS caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db

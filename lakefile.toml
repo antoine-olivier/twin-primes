@@ -1,0 +1,57 @@
+name = "twinPrimesSpReduction"
+version = "0.1.0"
+defaultTargets = ["TwinPrimesSp", "TwinPrimesSpInstances", "TwinPrimesLambda2", "TwinPrimesW19", "TwinPrimesW20", "TwinPrimesW21", "TwinPrimesW23", "TwinPrimesW24", "TwinPrimesW25", "TwinPrimesW26", "TwinPrimesW27"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "bbcd1968ee6950abe88b85dba6995da346c4b2a8"
+
+[[lean_lib]]
+name = "TwinPrimesSp"
+roots = ["TwinPrimesSp"]
+
+[[lean_lib]]
+name = "TwinPrimesSpInstances"
+roots = ["TwinPrimesSpInstances"]
+
+[[lean_lib]]
+name = "TwinPrimesLambda2"
+roots = ["TwinPrimesLambda2"]
+
+[[lean_lib]]
+name = "TwinPrimesW19"
+roots = ["TwinPrimesW19"]
+
+
+[[lean_lib]]
+name = "TwinPrimesW20"
+roots = ["TwinPrimesW20"]
+
+[[lean_lib]]
+name = "TwinPrimesW21"
+roots = ["TwinPrimesW21"]
+
+[[lean_lib]]
+name = "TwinPrimesW23"
+roots = ["TwinPrimesW23"]
+
+[[lean_lib]]
+name = "TwinPrimesW24"
+roots = ["TwinPrimesW24"]
+
+[[lean_lib]]
+name = "TwinPrimesW25"
+roots = ["TwinPrimesW25"]
+
+[[lean_lib]]
+name = "TwinPrimesW26"
+roots = ["TwinPrimesW26"]
+
+[[lean_lib]]
+name = "TwinPrimesW27"
+roots = ["TwinPrimesW27"]

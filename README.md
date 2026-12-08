@@ -1,0 +1,29 @@
+# twin-primes-sp-reduction
+
+Lean 4 / Mathlib formalization of unconditional conditional-reduction theorems for the Twin Prime Conjecture ($H_1 = 2$) on the sifted prime set $\mathcal{R}_u(x) = \{p \le x \text{ prime} : P^-(p+2) \ge x^{1/u}\}$ ($u \in (5/2, 4)$), reducing $H_1 = 2$ to an explicit signed upper bound on a weighted Liouville sum over $\mathcal{R}_u(x)$.
+
+All modules compile with **0 `sorry`** and depend only on standard Lean axioms (`[propext, Classical.choice, Quot.sound]`).
+
+## Modules
+
+| Module | Main theorems | Description |
+|---|---|---|
+| `TwinPrimesSp.lean` | `step1`, `buchstab_split`, `twin_primes_of_hypotheses` | Abstract reduction from the unweighted signed sum $S_p(u, x) = \sum_{p \in \mathcal{R}_u(x)} \lambda(p+2)$ via Buchstab splitting, BFI (`4/7`), Pascadi (`arXiv:2505.00653`), and an upper bound on triprimes $C_3$. |
+| `TwinPrimesSpInstances.lean` | `twin_primes_of_Wu_Sp_bound`, `twin_primes_of_Lichtman_Sp_bound` | Numerical instances at $u = 3.84$ (Wu 2004, $\kappa = 3.5$, $\delta = 0.06643$) and $u = 3.86$ (Lichtman `arXiv:2109.02851`, $\kappa = 3.36448$, $\delta = 0.09723$). |
+| `TwinPrimesLambda2.lean` | `twin_primes_of_Lambda2_hypotheses`, `twin_primes_of_Lichtman_Lambda2_bound`, `twin_primes_of_Wc_bound` | Selberg weight $\Lambda_2 = \mu * \log^2$ annihilating $C_3$ identically ($\Lambda_2(q_1 q_2 q_3) = 0$); at $u = 3.99$, $\delta = 0.214712$ (lowers required cancellation against the `CM-1(+)` parity model $1 + \lambda$ from `95.5 %` to `78.47 %`). |
+| `TwinPrimesW19.lean` | `Wflat_prime`, `Wflat_semiprime`, `Wflat_triprime`, `twin_primes_of_Wflat_hypotheses`, `twin_primes_of_Lichtman_Wflat_bound` | Logarithm-free flat weight $W_{\mathrm{flat}}(n) = 1 + \frac{1}{2}\sum_{d \mid n,\, d^2 < n} \mu(d)$, taking values `3/2` on primes, `1` on squarefree semiprimes, and `0` pointwise on every squarefree triprime in $\mathcal{R}_u(x)$ ($u < 4$). At $u = 3.99$, $\delta = 0.571610$ lowers required cancellation against `CM-1(+)` to **`73.91 %`** (`77.97 %` against $L^1_{\mathrm{HL}}$) without any `W_c`-type shift artifact. |
+| `TwinPrimesW20.lean` | `hypersurface_family_exponent_le_five_sixths`, `hypersurface_family_exponent_lt_one`, `k3_quartic_exponent_exact`, `W1_triprime` | Universal family-size obstruction $\binom{n+d}{d}/((n+1)(d-1)^n) \le 5/6 < 1$ for all smooth projective hypersurfaces of degree $d \ge 3$ in $\mathbb{P}^n$ ($n \ge 2$, e.g. quartic K3 surfaces $= 35/108$), plus exact algebraic identity for the non-positive shift artifact $W_1(q_1 q_2 q_3) = -1$. |
+| `TwinPrimesW21.lean` | `siegel_Wflat_prime_le_zero`, `siegel_Wflat_semiprime_le`, `siegel_Wflat_triprime_eq_zero`, `twin_primes_of_siegel_Wflat_bound` | Quantitative Heath-Brown / pretentious real-character reduction on $W_{\mathrm{flat}}$: exact pointwise split $(\lambda - \chi) W_{\mathrm{flat}} \le 2\cdot\mathbf{1}_{\Omega=2,\,\chi \neq 1}$ on $\mathcal{R}_u(x)$ ($u < 4$), reducing $H_1 = 2$ to `HSchiWflat` + `HSchiErr` $\le 0.571610$ (corresponding to `< 3.871 %` exceptions $\chi(q) = +1$ unconditionally via Pascadi, `6.524 %` under EH). |
+| `TwinPrimesW23.lean` | `Scrit_strict_lt_half`, `multi_char_r2_rigidity`, `siegel_quadratic_threshold_improvement`, `quadric_ci_exponent_le_five_sixths`, `two_quadrics_P3_exponent_exact` | Global signed rigidity of $W_{\mathrm{flat}}$ over all $a \in \mathbb{R}$ (unique strict maximum even when $W_a(C_3) < 0$), multi-character rigidity (`r = 1` optimal) and quadratic threshold upgrade (`3.878 % -> 4.041 %`) for `W21-R1`, plus universal $\le 5/6 < 1$ family-size ceiling $(n+2)/(n\cdot 2^{n-2})$ for smooth complete intersections of $n - 1$ quadrics in $\mathbb{P}^n$ ($n \ge 3$, equality `20/24 = 5/6` at $n = 3$). |
+| `TwinPrimesW24.lean` | `all_quadric_ci_exponent_le_five_sixths`, `hyperelliptic_family_exponent_le_five_sixths`, `Wflat_C4_combinatorial_identity` | Universal $\le 5/6 < 1$ family-size ceiling $\binom{n+2}{2}/(2^{r-1}\binom{n+1}{r})$ for smooth complete intersections of $r$ quadrics in $\mathbb{P}^n$ in **all dimensions** ($n \ge 3, 2 \le r \le n - 1$), universal $\le 5/6 < 1$ ceiling $(2g+3)/(4g+2)$ for hyperelliptic curves of genus $g \ge 1$ (equality `5/6` at $g = 1$), and exact combinatorial identity $W_{\mathrm{flat}}(C_4) = 1$. |
+| `TwinPrimesW25.lean` | `Ftwist_semiprime`, `one_sub_Ftwist_triprime_det_le`, `Ftwist_deterministic_threshold`, `Ftwist_symmetric_threshold`, `Wflat_functional_rigidity`, `biproj_P1xP1_le_three_fourths` | Internally twisted Möbius identity $F_{\mathrm{twist}}(\chi, n) = \chi(n)(-1 + \sum_{d \mid n,\, d^2 < n}\mu(d)(2+\chi(d)))$ (Liouville-free): doubles the quantitative Siegel threshold from `3.878 %`/`4.041 %` (`W21`/`W23`) to **`8.01 %` deterministic** (`2.07×`), **`8.62 %` symmetric** (`2.13×`), and **`14.37 %`** decoupled on $q_2 > \sqrt{X}$; infinite-dimensional functional rigidity of $W_{\mathrm{flat}}$; and universal $\le 3/4 < 5/6$ ceiling on $\mathbb{P}^1 \times \mathbb{P}^1$ (unique equality at $(2,2)$). |
+| `TwinPrimesW26.lean` | `Npos_le_SFtwist_add_bad_add_three_Tw`, `twin_primes_of_Ftwist_hypotheses`, `twin_primes_of_Ftwist_bound` | End-to-end reduction from $F_{\mathrm{twist}}$ to infinitely many twin primes **without $\lambda$, `HC3`, or `hI3num`**, lifting the total error budget at $u = 3.99$ from `0.57161` (`W21-R1`) to **`1.05917` (`+85.3 %`)**. |
+| `TwinPrimesW27.lean` | `benoist_r2_rho1_nat`, `benoist_r2_rho2_lt_nat`, `benoist_hilbert_codim2_le_five_sixths` | Universal Benoist–Hilbert ceiling $\le 5/6 < 1$ for **all** smooth non-rational codimension-2 complete intersections $(n; d_1, d_2)$ in $\mathbb{P}^n$ ($n \ge 3$, arbitrary $2 \le d_1 \le d_2$, $d_1 + d_2 \ge n + 1$), with strict inequality `< 5/6` on the quotient Hilbert ratio $\rho_2$ everywhere. |
+
+## Verification
+
+```bash
+lake build
+```
+
+Each module ends with `#print axioms` on its main theorems, confirming only `[propext, Classical.choice, Quot.sound]`.
