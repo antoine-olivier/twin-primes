@@ -27,7 +27,7 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    - `Wflat2 (q₁ * q₂ * q₃) = 2/3` (`C₃,split`),
    - `Wflat2 (q₁ * q₂ * q₃ * q₄) = 0` (`C₄`, exactement 3 paires `< √n` parmi les 6 paires !).
    Strictement positif (`≥ 0`) partout, annule simultanément `C₃,bal` et `C₄`, et abaisse le mur
-   `CM-1(+)` de `73,91 %` (`W19-R1`) à `71,14 %` (`1`-pas seul, `δ = 689/1000`) et à
+   `CM-1(+)` de `73,91 %` (`W19-R1`) à `71,15 %` (`1`-pas seul, `δ = 689/1000` ; `71,14 %` à `0,689187`) et à
    **`65,83 %`** (`HPascMulti` `Δ = 127/1000`, `δ = 816/1000`, gain `-8,08` pts ; `65,77 %` exact !).
 
 4. **`W31-R4` (Nouvelle identité tordue entière d'ordre 2 `Ftwist2` `[2, 2, 1, 1, -2]` pour `u < 5`)** :

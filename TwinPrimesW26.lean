@@ -102,13 +102,13 @@ private lemma twin_primes_of_Tw_lb_w26 {K u c : ℝ} (hK : 0 < K) (hc : 0 < c)
   have h5 : (twinCount x : ℝ) ≤ N + 1 := by exact_mod_cast h4
   linarith
 
-private lemma Npos_lb_w26 {K u η : ℝ} (hu0 : 0 < u) (hu1 : 5 / 2 < u) (hu2 : u ≤ 7)
+private lemma Npos_lb_w26 {K u η : ℝ} (hu0 : 0 < u) (hu1 : 5 / 2 < u) (hu2 : u ≤ 4)
     (hBFI : HBFI K) (hPasc : HPasc K u) (hη : 0 < η) :
     ∀ᶠ x : ℕ in atTop, (Lbound u - 2 * η) * Pi2 K x ≤ Npos u x := by
   have hlogdiv : Real.log (3 / (2 * u - 5)) = Real.log 3 - Real.log (2 * u - 5) :=
     Real.log_div (by norm_num) (by linarith)
   filter_upwards [hBFI η hη, hPasc η hη] with x h1 h2
-  have e1 := buchstab_split u hu0 hu2 x
+  have e1 := buchstab_split u hu0 (by linarith) x
   have hL : Lbound u = 3 / 2 * Real.log 3 - 4 * Real.log 2 + 2 * Real.log (2 * u - 5) := rfl
   rw [hlogdiv] at h2
   rw [hL]
@@ -119,7 +119,7 @@ Si `δ_F + δ_bad < Lbound u`, alors il existe une infinité de nombres premiers
 theorem twin_primes_of_Ftwist_hypotheses
     (χ : ℕ → ℝ) (hχ1 : χ 1 = 1)
     (hχvals : ∀ q : ℕ, q.Prime → χ q = -1 ∨ χ q = 0 ∨ χ q = 1)
-    (K : ℝ) (hK : 0 < K) (u δ_F δ_bad : ℝ) (hu1 : 5 / 2 < u) (hu2 : u ≤ 7)
+    (K : ℝ) (hK : 0 < K) (u δ_F δ_bad : ℝ) (hu1 : 5 / 2 < u) (hu2 : u ≤ 4)
     (hBFI : HBFI K) (hPasc : HPasc K u)
     (hF : HSFtwist χ K u δ_F) (hBad : HSFtwistBad χ K u δ_bad)
     (hnum : δ_F + δ_bad < Lbound u) :

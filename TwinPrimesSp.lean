@@ -199,7 +199,7 @@ def HSp (K u δ : ℝ) : Prop :=
 
 /-- **Cœur** : hypothèses analytiques explicites → infinité de premiers jumeaux. -/
 theorem twin_primes_of_hypotheses
-    (K : ℝ) (hK : 0 < K) (u κ δ I : ℝ) (hu1 : 5 / 2 < u) (hu2 : u ≤ 7)
+    (K : ℝ) (hK : 0 < K) (u κ δ I : ℝ) (hu1 : 5 / 2 < u) (hu2 : u ≤ 4)
     (hBFI : HBFI K) (hPasc : HPasc K u) (hC3 : HC3 K u κ) (hSp : HSp K u δ)
     (hκ : 0 ≤ κ) (hI : I3 u ≤ I)
     (hnum : δ + 2 * κ * I < Lbound u) :
@@ -215,7 +215,7 @@ theorem twin_primes_of_hypotheses
     have ε0 : 0 < m / 5 := by positivity
     filter_upwards [hBFI _ ε0, hPasc _ ε0, hC3 _ ε0, hSp _ ε0] with x h1 h2 h3 h4
     have hP := Pi2_nonneg hK.le x
-    have e1 := buchstab_split u hu0 hu2 x
+    have e1 := buchstab_split u hu0 (by linarith) x
     have e2 := step1 u x
     have hL : Lbound u = 3 / 2 * Real.log 3 - 4 * Real.log 2 + 2 * Real.log (2 * u - 5) := rfl
     rw [hlogdiv] at h2
