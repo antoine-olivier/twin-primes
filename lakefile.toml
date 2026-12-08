@@ -1,6 +1,6 @@
 name = "twinPrimesSpReduction"
 version = "0.1.0"
-defaultTargets = ["TwinPrimesSp", "TwinPrimesSpInstances", "TwinPrimesLambda2", "TwinPrimesW19", "TwinPrimesW20", "TwinPrimesW21", "TwinPrimesW23", "TwinPrimesW24", "TwinPrimesW25", "TwinPrimesW26", "TwinPrimesW27", "TwinPrimesW29", "TwinPrimesW31", "TwinPrimesW32", "TwinPrimesW33", "TwinPrimesW34"]
+defaultTargets = ["TwinPrimesSp", "TwinPrimesSpInstances", "TwinPrimesLambda2", "TwinPrimesW19", "TwinPrimesW20", "TwinPrimesW21", "TwinPrimesW23", "TwinPrimesW24", "TwinPrimesW25", "TwinPrimesW26", "TwinPrimesW27", "TwinPrimesW29", "TwinPrimesW31", "TwinPrimesW32", "TwinPrimesW33", "TwinPrimesW34", "TwinPrimesW35"]
 
 [leanOptions]
 autoImplicit = false
@@ -75,3 +75,7 @@ roots = ["TwinPrimesW33"]
 [[lean_lib]]
 name = "TwinPrimesW34"
 roots = ["TwinPrimesW34"]
+
+[[lean_lib]]
+name = "TwinPrimesW35"
+roots = ["TwinPrimesW35"]
