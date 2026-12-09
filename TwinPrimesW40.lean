@@ -4,15 +4,18 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 /-!
 # Vague W40 : Réduction bilinéaire partielle `u* = 4,50` (`t_cut = 0,397 < 0,40`), Identité octique entière `Ftwist8Octic` en `ℤ[ζ₈]`, Noyau annulateur de Cauchy `(1 - s)^m`, Invariance de dilution `L02-04` & Plafond `B ≤ 2`
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
+Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`).
+Tous les théorèmes menant à `∀ N, ∃ p > N, p.Prime ∧ (p + 2).Prime` sont des **réductions conditionnelles**
+aux hypothèses analytiques explicites (`hN`, `hLoss`, `heasy`, `hhard`, `hF`, `hBad`, `hCauchy`, `hM₀`) ;
+les chiffres marqués `(numérique, non formalisé)` proviennent de `verify_w40_exact.py` ou `results_w40_L09.json`.
 
 1. **`W40-R1` (`W40-L09-05` — Réduction bilinéaire partielle renforcée en `u* = 9/2 = 4,50`)** :
    - Borne logarithmique exacte `168915 / 100000 ≤ Lbound4 (9 / 2)` et `2 * log (603 / 397) < 8365 / 10000`.
-     - `twin_primes_of_partial_bilinear_Wflat2_u450` : en déplaçant `Wflat2` de `u = 4,30` (`W33-R2`) à `u* = 4,50`
-     avec `Δ = 127/1000` (`HPascMulti`) et `δ_loss ≤ 97950/100000`, la coupure du cœur dur descend strictement
-     sous `2/5 = 0,40` jusqu'à **`t_cut = 397/1000 = 0,397`** (`2 * log(603/397)` abandonné au pire adversaire
-     `CM-1+`), avec une marge au-dessus de `2 * log(3/2)` multipliée par `3,82×` (quadrature GL64 exacte ;
-     `4,92×` avec `Δ = 127/1000` conservateur ; `3,56×` en estimation Monte-Carlo `L09`).
+   - `twin_primes_of_partial_bilinear_Wflat2_u450` : en déplaçant `Wflat2` de `u = 4,30` (`W33-R2`) à `u* = 4,50`
+     sous `hN` (`Δ = 127/1000`), `hLoss` (`δ_loss ≤ 97950/100000`), `heasy` et `hhard`, la coupure du cœur dur
+     descend strictement sous `2/5 = 0,40` jusqu'à **`t_cut = 397/1000 = 0,397`** (`2 * log(603/397)` abandonné
+     au pire adversaire `CM-1+`), avec une marge au-dessus de `2 * log(3/2)` multipliée par `3,82×` en quadrature
+     GL64 découpée au kink `t₁ = 0,25` (`4,90×` conservateur `Δ = 127/1000` ; `3,56×` MC `L09` ; numérique, non formalisé).
 
 2. **`W40-R2` (`W40-L09-03` — Identité cyclotomique octique entière `Ftwist8Octic` en `ℤ[ζ₈]`, zéro `√2`, `2 * Tw`)** :
    - En coordonnées entières `χ(n) = a₀ + a₁ ζ₈ + a₂ ζ₈² + a₃ ζ₈³` (`ζ₈⁴ = -1`, `8` racines + `0`),
@@ -21,25 +24,29 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
      - **`1 - Ftwist8Octic = 0`** sur **`3/8`** (`24/64`) des semi-premiers `C₂` (`χ(q₂) ∈ {ζ₈, ζ₈², ζ₈³}`) ;
      - **`1 - Ftwist8Octic = 0`** sur **`100 %`** des `22/22` états à `0` et `1` exception sur `C₃,bal` (zéro erreur `O(δ)`) ;
      - **`1 - Ftwist8Octic = 0`** à `0` exception sur `C₃,split` (`Ftwist8Octic_triprime_split`) ;
-     - Seuil symétrique pur 2-symboles : **`31,115 %`** en `u = 4,99` (distinct de la forme harmonique complète
-       d'ordre 2 `W40-L09-03` à `33,731 %`, vérifiée séparément dans `verify_w40_exact.py`) ;
-     - Inégalité universelle `Npos ≤ SFtwist8Octic + SFtwist8OcticBad + 2 * Tw` et réduction complète `H₁ = 2`
-       à `u = 4,65` (`budget 1,984`, zéro `λ`, zéro `HC3`, zéro Siegel réel conformément à Landau–Page / `U5`).
+     - Seuil symétrique pur 2-symboles en `u = 4,99` : **`31,115 %`** (numérique, non formalisé, calculé dans
+       `verify_w40_exact.py`, distinct de la forme harmonique complète d'ordre 2 `W40-L09-03` à `33,731 %` lue
+       depuis `results_w40_L09.json`) ;
+     - Inégalité universelle `Npos ≤ SFtwist8Octic + SFtwist8OcticBad + 2 * Tw` et réduction conditionnelle `H₁ = 2`
+       à `u = 4,65` sous `hN, hF, hBad` (`budget 1,984`, marge `m ≥ 10⁻⁵`, sans `λ` ni `HC3` ; note de modélisation
+       externe à Lean : la règle `U5` interdit d'attribuer un zéro de Siegel réel à un caractère complexe `m ≥ 3`).
 
-3. **`W40-R3` (`W40-L02-02` + `W40-G1` — Identité exacte de Cauchy pondérée par `(1 - s)^m` & réduction `H₁ = 2`)** :
-   - Pour tout polynôme `P(s) = ∑_{k ≤ d} a_k s^k`, tout entier `m` et tout `K > d + m`,
+3. **`W40-R3` (`W40-L02-02` + `W40-G1` — Identité exacte de Cauchy pondérée par `(1 - s)^m` & réduction conditionnelle `H₁ = 2`)** :
+   - Pour tout polynôme abstrait `P(s) = ∑_{k ≤ d} a_k s^k`, tout entier `m` et tout `K > d + m`,
      `(1 / K) * ∑_{j < K} (1 - ω_K^j)^m * P(ω_K^j) = a_0` exactement (où `ω_K = exp(2πi/K)`), annulant le pôle
      prétentieux `s = 1` à l'ordre `m` tout en extrayant exactement le terme constant `a_0`.
-   - `twin_primes_of_unimodular_cauchy_annihilation` : combiné à `W31-R2`, un contrôle moyen en `θ` des torsions
-     unimodulaires à support plein `F_Z(e^{iθ}) - M_Z(e^{iθ})` pondéré par `|1 - e^{iθ}|^m` implique `H₁ = 2`.
+   - `twin_primes_of_unimodular_cauchy_annihilation` : combiné à `W31-R2`, dès que `a x 0` vérifie `hconst`
+     (`(a x 0).re = Sp (193/50) x - M₀ x`), un contrôle `hM₀` + `hCauchy` (modélisant `F_Z - M_Z` hors Lean)
+     avec `δ_M + δ_E ≤ 224/1000` implique conditionnellement `H₁ = 2`.
 
-4. **`W40-R4` (`W40-L02-04` — Théorème d'invariance de dilution par Buchstab signé)** :
-   - Le rapport `Δρ(z) / ε_L(z)` entre le basculement `CM-1+` au sommet et une échelle d'erreur absolue `E`
-     vaut `(N_Z - S_Z) / E`, **strictement indépendant** de la rugosité intermédiaire `z`.
+4. **`W40-R4` (`W40-L02-04` — Lemme algébrique de dilution par Buchstab signé)** :
+   - Identité algébrique définitionnelle : sous `S_z = S_Z + S_mid` et `S_CM_z = N_Z + S_mid`, le rapport
+     `((S_CM_z - S_z) / N_z) / (E / N_z)` vaut `(N_Z - S_Z) / E`, indépendant de `z` et `N_z`.
 
-5. **`W40-R5` (`W40-L09-04` — Plafond universel `B(W) ≤ 2` pour tout poids de Liouville `W ≥ 0` sur `{-1,+1}^k`)** :
-   - Pour tout `k ≥ 1` et toute fonction `W : (Fin k → Bool) → ℝ` positive non nulle, le rapport de l'espérance
-     conditionnelle à `σ 0 = true` sur l'espérance inconditionnelle est borné par `2`.
+5. **`W40-R5` (`W40-L09-04` — Borne élémentaire `B(W) ≤ 2` sur l'hypercube booléen `(Fin k → Bool)`)** :
+   - Pour tout `k ≥ 1` et toute fonction `W : (Fin k → Bool) → ℝ` positive non nulle (convention d'interprétation
+     externe `true ↦ λ = -1`, `false ↦ λ = +1`), le rapport de l'espérance conditionnelle à `σ 0 = true` sur
+     l'espérance inconditionnelle est borné par `2`.
 -/
 
 open Filter
@@ -127,10 +134,10 @@ theorem twin_primes_of_Wflat2_PascadiMulti_u450
   nlinarith
 
 /-- **Théorème `W40-R1b` (`W40-L09-05` — Réduction bilinéaire partielle en `u* = 4,50`, coupure `t_cut = 0,397 < 0,40`)** :
-si `SWflat2 (9/2) x = SW_easy x + SW_hard x` avec `limsup SW_easy / Π₂ ≤ 0` (parité brisée sur `[x^{1/4,50}, x^{0,397}]`)
-et `limsup SW_hard / Π₂ ≤ 2 * log (603 / 397)` (tout le cœur dur `[x^{0,397}, x^{1/2}]` abandonné à `CM-1+`),
-alors `H₁ = 2` suit inconditionnellement (`3,82×` la marge GL64 exacte de `W33-R2` à `t_cut = 2/5`,
-`4,92×` avec la borne conservatrice `Δ = 127/1000`). -/
+conditionnellement aux hypothèses `hsplit`, `heasy` (`limsup SW_easy / Π₂ ≤ 0`), `hhard`
+(`limsup SW_hard / Π₂ ≤ 2 * log (603 / 397)`), `hN` et `hLoss` (marge Lean `m ≥ 1,5e-4 > 0`),
+il existe une infinité de nombres premiers jumeaux (`3,82×` la marge GL64 exacte de `W33-R2` à `t_cut = 2/5`,
+`4,90×` avec la borne conservatrice `Δ = 127/1000`, numérique non formalisé). -/
 theorem twin_primes_of_partial_bilinear_Wflat2_u450
     (K : ℝ) (hK : 0 < K) (SW_easy SW_hard : ℕ → ℝ)
     (hsplit : ∀ x : ℕ, SWflat2 (9 / 2) x = SW_easy x + SW_hard x)
@@ -702,10 +709,10 @@ theorem re_const_coeff_le_cauchy_annihilation (a : ℕ → ℂ) (d m K : ℕ) (h
   have hinv : (0 : ℝ) ≤ (K : ℝ)⁻¹ := inv_nonneg.mpr hKpos.le
   linarith [mul_le_mul_of_nonneg_left h3 hinv]
 
-/-- **Théorème complet `W40-R3` (`W40-L02-02` + `W40-G1` + `W31-R2`)** :
-si pour tout `x`, `F_Z(s) - M_Z(s) = ∑_{k ≤ d(x)} a_x(k) s^k` a pour terme constant réel
-`a_x(0).re = Sp (193/50) x - M₀(x)`, avec `limsup M₀ / Π₂ ≤ δ_M` et moyenne de Cauchy pondérée par
-`‖1 - ω_K^j‖^m` bornée par `δ_E * Π₂` (`δ_M + δ_E ≤ 224/1000`), alors **`H₁ = 2`** suit inconditionnellement. -/
+/-- **Théorème `W40-R3` (`W40-L02-02` + `W40-G1` + `W31-R2` — Réduction conditionnelle par Cauchy pondéré)** :
+pour des coefficients abstraits `a x k` reliés au terme constant réel par `hconst`
+(`(a x 0).re = Sp (193/50) x - M₀ x`), conditionnellement aux hypothèses `hgrid`, `hconst`, `hM₀`, `hCauchy`
+(`δ_M + δ_E ≤ 224/1000`), `hN`, `hC3` et `hI3num`, il existe une infinité de nombres premiers jumeaux. -/
 theorem twin_primes_of_unimodular_cauchy_annihilation
     (K_c : ℝ) (hK_c : 0 < K_c) (m : ℕ) (δ_M δ_E : ℝ) (hsum : δ_M + δ_E ≤ 224 / 1000)
     (a : ℕ → ℕ → ℂ) (d K_grid : ℕ → ℕ) (M₀ : ℕ → ℝ)
@@ -732,12 +739,12 @@ theorem twin_primes_of_unimodular_cauchy_annihilation
     nlinarith
   exact twin_primes_of_PascadiMulti_Lichtman_Sp_bound K_c hK_c hN hC3 hSp hI3num
 
-/-! ## 4. `W40-R4` (`W40-L02-04`) : Théorème d'invariance de dilution par Buchstab signé -/
+/-! ## 4. `W40-R4` (`W40-L02-04`) : Lemme algébrique (définitionnel) de dilution par Buchstab signé -/
 
-/-- **Théorème `W40-R4` (Invariance de dilution par Buchstab signé)** :
-sous la partition exacte `S_z = S_Z + S_mid` et le basculement `CM-1+` au sommet `S_CM_z = N_Z + S_mid`,
-le rapport `(Δρ_z) / (ε_L_z)` entre le signal induit au niveau `z` et l'échelle d'erreur absolue `E`
-vaut exactement `(N_Z - S_Z) / E` — **strictement indépendant** de la rugosité intermédiaire `z` (et de `N_z`). -/
+/-- **Lemme `W40-R4` (Identité algébrique de dilution par Buchstab signé)** :
+sous les définitions `S_z = S_Z + S_mid` et `S_CM_z = N_Z + S_mid`,
+le rapport `((S_CM_z - S_z) / N_z) / (E / N_z)` vaut exactement `(N_Z - S_Z) / E`
+(identité algébrique élémentaire, indépendante de `N_z` et `S_mid`). -/
 theorem signed_buchstab_dilution_invariance
     (S_z S_Z S_mid S_CM_z N_z N_Z E : ℝ)
     (hBuch : S_z = S_Z + S_mid)
@@ -748,11 +755,12 @@ theorem signed_buchstab_dilution_invariance
   field_simp [hNz, hE]
   ring
 
-/-! ## 5. `W40-R5` (`W40-L09-04`) : Plafond universel `B(W) ≤ 2` pour tout poids de Liouville `W ≥ 0` -/
+/-! ## 5. `W40-R5` (`W40-L09-04`) : Borne élémentaire `B(W) ≤ 2` sur l'hypercube booléen -/
 
-/-- **Théorème `W40-R5` (Plafond universel `B(W) ≤ 2` sur l'hypercube de Liouville)** :
-pour tout `k ≥ 1` et toute fonction de poids non négative `W : (Fin k → Bool) → ℝ` de somme positive,
-le facteur multiplicatif conditionnel `((∑_{σ 0 = true} W σ) / 2^(k-1)) / ((∑_σ W σ) / 2^k)` est `≤ 2`. -/
+/-- **Lemme `W40-R5` (Borne élémentaire `B(W) ≤ 2` sur `(Fin k → Bool)`)** :
+pour tout `k ≥ 1` et toute fonction de poids non négative `W : (Fin k → Bool) → ℝ` de somme positive
+(interprétation externe `true ↦ λ = -1`, `false ↦ λ = +1`), le rapport de l'espérance conditionnelle à
+`σ 0 = true` sur l'espérance inconditionnelle est `≤ 2`. -/
 theorem liouville_conditional_ratio_le_two {k : ℕ} (hk : 1 ≤ k)
     (W : (Fin k → Bool) → ℝ) (hW : ∀ σ, 0 ≤ W σ) (hpos : 0 < ∑ σ, W σ) :
     ((∑ σ ∈ Finset.univ.filter (fun σ : Fin k → Bool => σ ⟨0, hk⟩ = true), W σ) / (2 : ℝ) ^ (k - 1)) /
