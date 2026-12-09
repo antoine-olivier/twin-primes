@@ -2,7 +2,7 @@
 
 Lean 4 / Mathlib formalization of conditional-reduction theorems, rigidity results, and geometric obstructions for the Twin Prime Conjecture ($H_1 = 2$) on the sifted prime set $\mathcal{R}_u(x) = \{p \le x \text{ prime} : P^-(p+2) \ge x^{1/u}\}$ ($u \in (5/2, 5)$), plus discrete hypercube Liouville-flipper reductions for $H(23) = 94 < 100$.
 
-All **17 modules** compile with **0 `sorry`**, **0 warnings**, and depend only on standard Lean axioms (`[propext, Classical.choice, Quot.sound]`, verified by `#print axioms` on every module).
+All **21 modules** compile with **0 `sorry`**, **0 warnings**, and depend only on standard Lean axioms (`[propext, Classical.choice, Quot.sound]`, verified by `#print axioms` on every module).
 
 ## Modules
 
@@ -25,6 +25,10 @@ All **17 modules** compile with **0 `sorry`**, **0 warnings**, and depend only o
 | `TwinPrimesW33.lean` | `Ftwist6Sextic_*`, `twin_primes_of_Ftwist6Sextic_PascadiMulti_bound`, `two_mul_log_three_halves_lt`, `twin_primes_of_partial_bilinear_Wflat2` | Pure 2-symbol sextic Eisenstein identity `Ftwist6Sextic` in $\mathbb{Z}[\zeta_6]$ (`2 * Tw`, budget `1.984`) and formal partial bilinear parity reduction on `Wflat2(4.30)`. |
 | `TwinPrimesW34.lean` | `quarticFlipperBoost_le_opt`, `quarticFlipperBoost_23_8_eq`, `quadratic_flipper_23_fails_BV`, `quartic_flipper_23_8_beats_BV`, `exists_two_primes_of_quartic_flipper_pos` | Pure-integer quartic Liouville flipper `(S² - 8 S)² >= 0` for $H(23) = 94 < 100$ (`4085/3013 ≈ 1.35579` beating pure BV $\theta = 1/2$, conditional on order-4 Chowla). |
 | `TwinPrimesW35.lean` | `cubicFlipperBoost_23_7halves_eq`, `cubic_flipper_23_7halves_beats_BV`, `cubicFlipperBoost_23_4_eq`, `cubic_weight_nonneg_of_sum_le`, `exists_two_primes_of_cubic_flipper_pos` | Cubic order-3 Liouville flipper `(23 - S)(2S - 7)² >= 0` for $H(23) = 94 < 100$ (`4848/3887 ≈ 1.24723` beating pure BV $\theta = 1/2$, conditional on order-3 Chowla). |
+| `TwinPrimesW35k37.lean` | `quadFlipperBoost_37_5_7_eq`, `quad_flipper_37_beats_BV`, `exists_two_primes_of_quad_flipper_37_pos` | Pure order-2 quadratic Liouville flipper `(S - 5)(S - 7) >= 0` on odd $k = 37$ ($H(37) = 168 < 176$, boost `7/6` beating pure BV, OpenAI `0.525`, and Song–Yue `0.533650`). |
+| `TwinPrimesW35k37Siegel.lean` | `linFlipperBoost_37_eq`, `quad3FlipperBoost_37_eq`, `quadSiegel37_beats_BV`, `quarticSiegel37_beats_SongYue` | Minimal order-1 (`37 - S`, `38/37`) and 3-pair (`(S₃ - 1)(S₃ - 3)`, `39/37`) reductions for $k = 37$, plus quantitative real-character / Siegel exception thresholds without Chowla. |
+| `TwinPrimesW35k38Anti.lean` | `anti_pair_weight_nonneg`, `anti_pair_k38_margin_pos`, `wopt3_k38_beats_BV`, `exists_two_primes_excluding_extremes_38` | Zero-sieve-loss extreme-pair suppressor `1 - λ₀ λ₃₇` (`0 %` loss, `1` pair `(0, 176)`) and cubic `W_opt3` (`259/228`) forcing $H_1 \le 174 < 176$ on Song–Yue's 38-tuple. |
+| `TwinPrimesW40.lean` | `twin_primes_of_partial_bilinear_Wflat2_u450`, `Ftwist8Octic_*`, `twin_primes_of_Ftwist8Octic_PascadiMulti_bound`, `discrete_cauchy_annihilation`, `twin_primes_of_unimodular_cauchy_annihilation`, `signed_buchstab_dilution_invariance`, `liouville_conditional_ratio_le_two` | Strengthened partial bilinear reduction `Wflat2(9/2)` lowering hard-core cutoff to **`t_cut = 0.397 < 0.40`** (`2*log(603/397) < 0.8365`); pure-integer octic 2-symbol identity `Ftwist8Octic` in $\mathbb{Z}[\zeta_8]$ (`2 * Tw`, `24/64` `C2` zeros, `22/22` `C3_bal` 0/1-exc zeros, `0`-exc `C3_split`, budget `1.984`, `31.115 %` at $u = 4.99$, zero real Siegel per Landau–Page/`U5`); exact discrete Cauchy `(1 - s)^m` annihilation identity + unimodular $H_1 = 2$ reduction; signed Buchstab dilution invariance; and universal `B(W) ≤ 2` Liouville ratio ceiling. |
 
 ## Verification
 
