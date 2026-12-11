@@ -1,7 +1,7 @@
 import TwinPrimesW35k37Siegel
 
 /-!
-# Vague W35 (`k = 38`, `H(38) = 176 → H₁ ≤ 174 < 176`) : Suppresseur de paire unique
+# Vague W35 (`k = 38`, `H(38) = 176`) : Suppresseur de paire unique
 # `W_anti(n) = 1 - λ(n + H 0) * λ(n + H 37) ∈ {0, 2}` à perte de crible nulle (`0 %`)
 
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
@@ -14,13 +14,20 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    d'où un boost exact `1` (`0 %` de perte de crible sur les `38` coordonnées, contre `-0,429 %` en
    soustraction 2D de Selberg), ne dépendant que de **l'unique paire `(0, 176)`** (au lieu de `666` paires).
 
-2. **`W35k38A-R2` (Annihilation exacte de la paire interdite `(0, 37)` et principe des tiroirs `H₁ ≤ 174`)** :
+2. **`W35k38A-R2` (Annihilation exacte de la paire interdite `(0, 37)` et principe des tiroirs, énoncé sur un ensemble fini)** :
    Si `λ(n, i) ∈ {-1, +1}` et `λ(n, i) = -1` dès que `n + H i` est premier (propriété de Liouville),
    alors `W_anti(n) = 1 - λ(n, 0) * λ(n, 37) ≥ 0` et `W_anti(n) = 0` dès que `n + H 0` et `n + H 37`
    sont tous deux premiers. En conséquence, si
    `∑_{n ∈ I} W n * (1 - λ(n, 0) * λ(n, 37)) * (∑_{i : Fin 38} 1_P(n + H i) - 1) > 0`,
-   il existe `n ∈ I` et une paire de premiers distincts `(i, j)` **différente de `{0, 37}`**,
-   ce qui force `H₁ ≤ 174 < 176` sur le 38-uplet de Song–Yue de diamètre `176`.
+   il existe `n ∈ I` et une paire de premiers distincts `(i, j)` **différente de `{0, 37}`**.
+
+   **Portée (relecture hostile Astra 6.2, 2026-12-11)** : c'est un énoncé sur un ensemble **fini** `I`
+   et pour **un** `n`. Il ne démontre pas `H₁ ≤ 174` : cela exigerait (a) une infinité de tels `n`
+   (`I = I(N)` avec `N → ∞` et positivité de la somme pour tout `N`, hypothèse analytique non
+   formalisée ici), et (b) sur `H`, `H 37 - H 0 = 176` avec `H` strictement croissante et écarts
+   extrêmes `H 1 - H 0 ≥ 2`, `H 37 - H 36 ≥ 2`, pour que toute paire `≠ {0, 37}` ait un écart `≤ 174`.
+   Aucune de ces hypothèses n'est dans le théorème ; `H₁ ≤ 174` n'est donc pas revendiqué comme
+   théorème.
 -/
 
 namespace TwinSp
@@ -111,14 +118,16 @@ theorem wopt3_k38_beats_BV :
     2 < (1 / 2 : ℝ) * (374 / 100) * (259 / 228) := by
   norm_num
 
-/-! ## 2. `W35k38A-R2` : Principe des tiroirs excluant la paire `(0, 37)` (`H₁ ≤ 174`) -/
+/-! ## 2. `W35k38A-R2` : Principe des tiroirs excluant la paire `(0, 37)` (énoncé fini, pas `H₁ ≤ 174`) -/
 
 /-- **Théorème `W35k38A-R2` (Principe des tiroirs exact excluant la paire interdite `{0, 37}`)** :
 pour tout 38-uplet `H : Fin 38 → ℕ`, tout poids `W ≥ 0`, et toute fonction `lam : ℕ → Fin 38 → ℤ`
 à valeurs dans `{-1, +1}` valant `-1` sur les nombres premiers (ex. fonction de Liouville `λ`),
 si la somme pondérée par `W_anti(n) = 1 - lam n 0 * lam n 37` est strictement positive,
 alors il existe `n ∈ I` et deux indices distincts `i ≠ j` tels que `n + H i` et `n + H j`
-soient tous deux premiers **et `{i, j} ≠ {0, 37}`** (forçant `H₁ ≤ 174 < 176`). -/
+soient tous deux premiers **et `{i, j} ≠ {0, 37}`**. Énoncé fini (un `n` dans `I`) : il ne donne
+pas à lui seul `H₁ ≤ 174`, faute de monotonie de `H`, d'écarts extrêmes `≥ 2` et d'une infinité de
+`n` (voir l'en-tête du fichier). -/
 theorem exists_two_primes_excluding_extremes_38 (H : Fin 38 → ℕ)
     (I : Finset ℕ) (W : ℕ → ℝ) (lam : ℕ → Fin 38 → ℤ)
     (hW : ∀ n ∈ I, 0 ≤ W n)

@@ -7,6 +7,12 @@ import TwinPrimesSpInstances
 Extension de `TwinPrimesSp` et `TwinPrimesSpInstances` :
 * Définition de `Lambda2`, `SLam2`, `alpha`, `SWc`, `HSLam2`, `HSWc`.
 * Identités algébriques exactes : `Lambda2_prime`, `Lambda2_semiprime`, `Lambda2_triprime`.
+  **Portée de l'annulation** : `Lambda2_triprime` ne vaut que pour un produit de **trois premiers
+  deux à deux distincts**. L'ensemble `C3 u x` (non premier, `Ω` impair) contient aussi des
+  composés impairs à facteur répété, par exemple `45 = 3² · 5` avec
+  `Λ₂(45) = 2 log 3 log 5 ≠ 0` : `Λ₂` n'est donc **pas** nul identiquement sur `C3`. Ces termes
+  sont rangés dans l'ensemble `bad` de `SLam2_lower_bound` (non sans-carré, majoré par
+  `bad2_le_eps_Pi2`, soit `o(Π₂)`), et non annulés.
 * Minoration quadratique élémentaire `two_mul_ge_alpha`.
 * Décomposition directe sur `sifted u x` (prouvant directement `o(Π₂)` pour `p < x / (log x)³`
   et pour les non sans-carré) et théorème abstrait `twin_primes_of_Lambda2_hypotheses`.
@@ -31,7 +37,7 @@ def SLam2 (u : ℝ) (x : ℕ) : ℝ :=
 /-- Coefficient `α(u) = 2 (u - 1) / u²`. -/
 def alpha (u : ℝ) : ℝ := 2 * (u - 1) / u ^ 2
 
-/-- Combinaison sans `C₃` : `SWc(u, x) = SLam2(u, x) - (α(u) / 2) * Sp(u, x)`. -/
+/-- Combinaison dont la borne n'utilise pas le comptage `C₃` (aucune hypothèse `HC3`) : `SWc(u, x) = SLam2(u, x) - (α(u) / 2) * Sp(u, x)`. -/
 def SWc (u : ℝ) (x : ℕ) : ℝ :=
   SLam2 u x - (alpha u / 2) * Sp u x
 
@@ -105,6 +111,8 @@ theorem Lambda2_semiprime {q₁ q₂ : ℕ} (hq1 : q₁.Prime) (hq2 : q₂.Prime
     not_false_eq_true, zero_pow, mul_zero, add_zero, hlog]
   ring
 
+/-- `Λ₂(q₁ q₂ q₃) = 0` pour trois premiers **deux à deux distincts** (hypothèses `h12 h13 h23`
+indispensables : `Λ₂(3² · 5) = 2 log 3 log 5 ≠ 0`). Ne s'applique donc pas à tout élément de `C3`. -/
 theorem Lambda2_triprime {q₁ q₂ q₃ : ℕ} (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ ≠ q₂) (h13 : q₁ ≠ q₃) (h23 : q₂ ≠ q₃) :
     Lambda2 (q₁ * q₂ * q₃) = 0 := by
@@ -745,7 +753,8 @@ private lemma good_pointwise_lower_bound {u ε₀ : ℝ} (hu0 : 0 < u) (hu4 : u 
       rw [div_le_iff₀ hu0]
       linarith
     linarith
-  · -- Ω = 3 : p + 2 = q₁ * q₂ * q₃ sans carré → Λ₂ = 0
+  · -- Ω = 3 : p + 2 = q₁ * q₂ * q₃ sans carré (qᵢ distincts) → Λ₂ = 0.
+    -- Le cas Ω = 3 non sans-carré est exclu par `hsq` et traité dans `bad` (`SLam2_lower_bound`).
     rcases primeFactorsList_eq_three_of_squarefree hsq h3 with
       ⟨q₁, q₂, q₃, hq1, hq2, hq3, h12, h13, h23, hprod⟩
     have hnotp : ¬ (p + 2).Prime := by

@@ -3,14 +3,16 @@ import TwinPrimesSpInstances
 import TwinPrimesLambda2
 
 /-!
-# Réduction optimale `W_flat` annulant `C₃` (vague W19-S4, résultat `W19-R1`)
+# Réduction optimale `W_flat` annulant les tri-premiers sans carré de `C₃` (vague W19-S4, résultat `W19-R1`)
 
 Extension de `TwinPrimesSp`, `TwinPrimesSpInstances` et `TwinPrimesLambda2` :
 * Définition de `Wflat(n) = 1 + (1/2) ∑_{d ∣ n, d² < n} μ(d)` et `SWflat(u, x)`.
 * Identités algébriques exactes sans logarithme ni coupure `p < x / (log x)³` :
   - `Wflat q = 3/2` pour tout premier `q` ;
   - `Wflat (q₁ * q₂) = 1` pour tout semi-premier sans carré `q₁ < q₂` ;
-  - `Wflat (q₁ * q₂ * q₃) = 0` pour tout tri-premier `q₁ q₂ q₃` de `sifted u x` (`u < 4`).
+  - `Wflat (q₁ * q₂ * q₃) = 0` pour tout tri-premier sans carré `q₁ q₂ q₃` (premiers distincts,
+    équilibré) de `sifted u x` (`u < 4`) ; les éléments de `C₃` à facteur répété (`45 = 3² · 5`)
+    ne sont pas annulés et relèvent du terme d'erreur non sans-carré.
 * Minoration exacte `SWflat_lower_bound` (erreur `o(Π₂)` provenant uniquement des non sans-carré).
 * Théorème abstrait `twin_primes_of_Wflat_hypotheses` et instance Lichtman `u = 3,99`
   `twin_primes_of_Lichtman_Wflat_bound` (`δ = 0,571610`, annulation `CM-1+` abaissée de
@@ -23,7 +25,7 @@ namespace TwinSp
 
 noncomputable section
 
-/-- Poids plat annulant `C₃` : `Wflat(n) = 1 + (1/2) ∑_{d ∣ n, d² < n} μ(d)`. -/
+/-- Poids plat annulant les tri-premiers sans carré équilibrés de `C₃` : `Wflat(n) = 1 + (1/2) ∑_{d ∣ n, d² < n} μ(d)`. -/
 def Wflat (n : ℕ) : ℝ :=
   1 + (1 / 2 : ℝ) * ∑ d ∈ n.divisors.filter (fun d => d * d < n),
     (ArithmeticFunction.moebius d : ℝ)

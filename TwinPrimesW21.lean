@@ -9,8 +9,12 @@ Formalisation de la réduction prétentieuse / pseudo-zéro de Siegel sur le poi
    - sur un premier `q` : `(lam q - χ q) * Wflat q ≤ 0` (favorable !) ;
    - sur un semi-premier `q₁ * q₂` (`q₁ < q₂`) :
      `(lam (q₁ * q₂) - χ (q₁ * q₂)) * Wflat (q₁ * q₂) ≤ if χ (q₁ * q₂) = 1 then 0 else 2` ;
-   - sur un tri-premier `q₁ * q₂ * q₃` (`u < 4`) :
+   - sur un tri-premier **sans carré et équilibré** `q₁ * q₂ * q₃` (premiers deux à deux distincts,
+     `qᵢ < qⱼ * qₖ`, ce que donne `u < 4` sur `sifted u x`) :
      `(lam (q₁ * q₂ * q₃) - χ (q₁ * q₂ * q₃)) * Wflat (q₁ * q₂ * q₃) = 0`.
+   **Portée** : ce zéro ne couvre pas tout élément de `C3` (les composés impairs à facteur répété,
+   comme `45 = 3² · 5`, n'en font pas partie) ; ceux-ci restent dans le terme d'erreur `o(Π₂)`
+   des non sans-carré (voir `TwinPrimesW19`, `SWflat_lower_bound`).
 2. **Théorème de réduction `twin_primes_of_siegel_Wflat_bound`** :
    Si `χ` vérifie `HSchiWflat K (399/100) δ_χ` (annulation de la somme tordue par `χ`) et
    `HSchiErr K (399/100) δ_err` (erreur de prétention `(lam - χ) * Wflat`) avec
@@ -76,7 +80,8 @@ theorem siegel_Wflat_semiprime_le {χ : ℕ → ℝ} {q₁ q₂ : ℕ}
   rw [hlam, Wflat_semiprime hq1 hq2 hlt]
   rcases hχ with h | h | h <;> rw [h] <;> norm_num
 
-/-- Sur un tri-premier `q₁ * q₂ * q₃` (`u < 4`), la contribution est identiquement nulle. -/
+/-- Sur un tri-premier sans carré et équilibré `q₁ * q₂ * q₃` (premiers distincts, `hb1 hb2 hb3`),
+la contribution est nulle. Ne couvre pas tout `C3` (facteur répété exclu par `h12 h13 h23`). -/
 theorem siegel_Wflat_triprime_eq_zero {χ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ ≠ q₂) (h13 : q₁ ≠ q₃) (h23 : q₂ ≠ q₃)
