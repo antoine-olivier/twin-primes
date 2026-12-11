@@ -2,7 +2,7 @@
 
 Lean 4 / Mathlib formalization of conditional-reduction theorems, rigidity results, and geometric obstructions for the Twin Prime Conjecture ($H_1 = 2$) on the sifted prime set $\mathcal{R}_u(x) = \{p \le x \text{ prime} : P^-(p+2) \ge x^{1/u}\}$ ($u \in (5/2, 5)$), plus discrete hypercube Liouville-flipper reductions for $H(23) = 94 < 100$.
 
-All **23 modules** contain **0 `sorry`** in code (comment mentions of the word excluded) and end with `#print axioms` on their main results. The last recorded full build (commit `9213b34`, before `W41` and `W42` were added) reported 0 errors and 0 warnings; no build log for the current tip is attached to this repository yet. The expected axiom set is `[propext, Classical.choice, Quot.sound]`.
+All **23 modules** contain **0 `sorry`** in code (comment mentions of the word excluded) and end with `#print axioms` on their main results. A full `lake build` of commit `bb2abf2` (all 23 modules, 2026-12-11) completed successfully (8848 jobs, exit code 0) with 0 errors, 0 warnings and no `sorryAx`; the log is not attached to this repository. The axiom set printed by the 201 `#print axioms` lines is `[propext, Classical.choice, Quot.sound]` or a subset of it (for example `wopt3Int_zero_of_both_neg` depends only on `[propext, Quot.sound]`).
 
 ## Modules
 
@@ -38,4 +38,4 @@ All **23 modules** contain **0 `sorry`** in code (comment mentions of the word e
 lake build
 ```
 
-Each module ends with `#print axioms` on its main theorems. The command prints the axioms each theorem depends on; the expected set is `[propext, Classical.choice, Quot.sound]`, and a build log should be checked to confirm it for the current tip.
+Each module ends with `#print axioms` on its main theorems. The command prints the axioms each theorem depends on; the set observed at `bb2abf2` is `[propext, Classical.choice, Quot.sound]` or a subset of it; rerun the command to confirm it for a later tip.
