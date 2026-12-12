@@ -1,4 +1,4 @@
-import TwinPrimesW41
+import TwinPrimes.Bilinear.CauchyHardCore
 
 /-!
 # Vague W42–W43 : Exclusion formelle de l'adversaire de parité global `CM-1-GLOBAL` (`s = +1`, `c > 0`), bornes par tranche `Δ_k ≤ 2E / r^k` & Loi de conservation de dilution radiale

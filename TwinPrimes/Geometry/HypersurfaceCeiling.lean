@@ -1,4 +1,4 @@
-import TwinPrimesW19
+import TwinPrimes.WFlat.Definition
 
 /-!
 # Résultats exacts de la vague W20 (`W20-R2` & `W20-R1`)

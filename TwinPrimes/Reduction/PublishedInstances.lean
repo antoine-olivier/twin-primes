@@ -1,4 +1,4 @@
-import TwinPrimesSp
+import TwinPrimes.Reduction.SignedSum
 
 /-!
 # Instances publiées du théorème central (Wu 2004, Lichtman 2025)

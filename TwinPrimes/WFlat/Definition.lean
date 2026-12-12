@@ -1,11 +1,11 @@
-import TwinPrimesSp
-import TwinPrimesSpInstances
-import TwinPrimesLambda2
+import TwinPrimes.Reduction.SignedSum
+import TwinPrimes.Reduction.PublishedInstances
+import TwinPrimes.Reduction.Lambda2
 
 /-!
 # Réduction optimale `W_flat` annulant les tri-premiers sans carré de `C₃` (vague W19-S4, résultat `W19-R1`)
 
-Extension de `TwinPrimesSp`, `TwinPrimesSpInstances` et `TwinPrimesLambda2` :
+Extension de `TwinPrimes.Reduction.SignedSum`, `TwinPrimes.Reduction.PublishedInstances` et `TwinPrimes.Reduction.Lambda2` :
 * Définition de `Wflat(n) = 1 + (1/2) ∑_{d ∣ n, d² < n} μ(d)` et `SWflat(u, x)`.
 * Identités algébriques exactes sans logarithme ni coupure `p < x / (log x)³` :
   - `Wflat q = 3/2` pour tout premier `q` ;

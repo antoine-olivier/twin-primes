@@ -2,45 +2,43 @@
 
 [Home](README.md) · [Lean theorem index](MODULES.md)
 
-Module names such as `TwinPrimesW41` come from the order in which the work was done. The number counts research batches. It does not say what the module proves.
+Older notes and commits call these modules `TwinPrimesW41` and similar. The number counted research batches. It did not say what the module proves.
 
-This page gives each module a proposed name that describes its result. The Lean files keep their current names, so every import still works. Search for either name in the index.
+Each module now has a name that describes its result. The path follows the name, so `TwinPrimes.Bilinear.CauchyHardCore` lives in `TwinPrimes/Bilinear/CauchyHardCore.lean`. All declarations stay in the `TwinSp` namespace, so theorem names did not change.
 
 Each name starts with a family.
 
 | Family | Meaning |
 | --- | --- |
-| `reduction` | From a bound on a signed sum to infinitely many twin primes |
-| `wflat` | The flat weight and its extensions |
-| `geometry` | Ceilings of 5/6 from algebraic geometry |
-| `ftwist` | Twisted identities of order 2, 4 and 6 |
-| `flipper` | Positive weights for bounded gaps with 23, 37 and 38 shifts |
-| `bilinear` | Bilinear reductions, Cauchy identities and parity |
+| `Reduction` | From a bound on a signed sum to infinitely many twin primes |
+| `WFlat` | The flat weight and its extensions |
+| `Geometry` | Ceilings of 5/6 from algebraic geometry |
+| `FTwist` | Twisted identities of order 2, 4 and 6 |
+| `Flipper` | Positive weights for bounded gaps with 23, 37 and 38 shifts |
+| `Bilinear` | Bilinear reductions, Cauchy identities and parity |
 
-| Current module | Proposed name |
+| Old module | Current module |
 | --- | --- |
-| `TwinPrimesSp` | `reduction-signed-sum` |
-| `TwinPrimesSpInstances` | `reduction-published-instances` |
-| `TwinPrimesLambda2` | `reduction-lambda2` |
-| `TwinPrimesW19` | `wflat-definition` |
-| `TwinPrimesW20` | `geometry-hypersurface-ceiling` |
-| `TwinPrimesW21` | `wflat-siegel-characters` |
-| `TwinPrimesW23` | `wflat-rigidity` |
-| `TwinPrimesW24` | `geometry-quadric-intersections` |
-| `TwinPrimesW25` | `ftwist-quadratic` |
-| `TwinPrimesW26` | `ftwist-implies-twin-primes` |
-| `TwinPrimesW27` | `geometry-benoist-hilbert-codim2` |
-| `TwinPrimesW29` | `ftwist-quartic-gaussian` |
-| `TwinPrimesW31` | `wflat2-extension-u4-5` |
-| `TwinPrimesW32` | `wflat2-functional-rigidity` |
-| `TwinPrimesW33` | `ftwist-sextic-eisenstein` |
-| `TwinPrimesW34` | `flipper-quartic-k23` |
-| `TwinPrimesW35` | `flipper-cubic-k23` |
-| `TwinPrimesW35k37` | `flipper-quadratic-k37` |
-| `TwinPrimesW35k37Siegel` | `flipper-linear-k37-siegel` |
-| `TwinPrimesW35k38Anti` | `flipper-anti-pair-k38` |
-| `TwinPrimesW40` | `bilinear-octic-cauchy` |
-| `TwinPrimesW41` | `bilinear-cauchy-hard-core` |
-| `TwinPrimesW42` | `bilinear-parity-exclusion` |
-
-The names are a proposal. Renaming the Lean files would change every import and require a full rebuild, so it is a separate step.
+| `TwinPrimesSp` | `TwinPrimes.Reduction.SignedSum` |
+| `TwinPrimesSpInstances` | `TwinPrimes.Reduction.PublishedInstances` |
+| `TwinPrimesLambda2` | `TwinPrimes.Reduction.Lambda2` |
+| `TwinPrimesW19` | `TwinPrimes.WFlat.Definition` |
+| `TwinPrimesW20` | `TwinPrimes.Geometry.HypersurfaceCeiling` |
+| `TwinPrimesW21` | `TwinPrimes.WFlat.SiegelCharacters` |
+| `TwinPrimesW23` | `TwinPrimes.WFlat.Rigidity` |
+| `TwinPrimesW24` | `TwinPrimes.Geometry.QuadricIntersections` |
+| `TwinPrimesW25` | `TwinPrimes.FTwist.Quadratic` |
+| `TwinPrimesW26` | `TwinPrimes.FTwist.ImpliesTwinPrimes` |
+| `TwinPrimesW27` | `TwinPrimes.Geometry.BenoistHilbertCodim2` |
+| `TwinPrimesW29` | `TwinPrimes.FTwist.QuarticGaussian` |
+| `TwinPrimesW31` | `TwinPrimes.WFlat.ExtensionU4U5` |
+| `TwinPrimesW32` | `TwinPrimes.WFlat.FunctionalRigidity` |
+| `TwinPrimesW33` | `TwinPrimes.FTwist.SexticEisenstein` |
+| `TwinPrimesW34` | `TwinPrimes.Flipper.QuarticK23` |
+| `TwinPrimesW35` | `TwinPrimes.Flipper.CubicK23` |
+| `TwinPrimesW35k37` | `TwinPrimes.Flipper.QuadraticK37` |
+| `TwinPrimesW35k37Siegel` | `TwinPrimes.Flipper.LinearK37Siegel` |
+| `TwinPrimesW35k38Anti` | `TwinPrimes.Flipper.AntiPairK38` |
+| `TwinPrimesW40` | `TwinPrimes.Bilinear.OcticCauchy` |
+| `TwinPrimesW41` | `TwinPrimes.Bilinear.CauchyHardCore` |
+| `TwinPrimesW42` | `TwinPrimes.Bilinear.ParityExclusion` |

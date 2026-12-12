@@ -1,10 +1,10 @@
-import TwinPrimesSp
-import TwinPrimesSpInstances
+import TwinPrimes.Reduction.SignedSum
+import TwinPrimes.Reduction.PublishedInstances
 
 /-!
 # Réduction par poids de Selberg `Λ₂` (vague W16)
 
-Extension de `TwinPrimesSp` et `TwinPrimesSpInstances` :
+Extension de `TwinPrimes.Reduction.SignedSum` et `TwinPrimes.Reduction.PublishedInstances` :
 * Définition de `Lambda2`, `SLam2`, `alpha`, `SWc`, `HSLam2`, `HSWc`.
 * Identités algébriques exactes : `Lambda2_prime`, `Lambda2_semiprime`, `Lambda2_triprime`.
   **Portée de l'annulation** : `Lambda2_triprime` ne vaut que pour un produit de **trois premiers

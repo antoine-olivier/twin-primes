@@ -25,7 +25,7 @@ pull requests, including closed ones. Disclose any unavailable checks.
 Use the current contribution guide. If the task is taken or solved,
 find a missing independent check or suggest another open task.
 
-Audit T1 in research/twins.md. Compare HC3 in TwinPrimesSp.lean
+Audit T1 in research/twins.md. Compare HC3 in TwinPrimes.Reduction.SignedSum.lean
 with the cited paper. Read the actual proposition in a named version.
 If unavailable, ask for the relevant pages. Trace the shift by two,
 factor ordering and normalization in a table with equation references.
@@ -57,7 +57,7 @@ Use the current contribution guide. If the task is taken or solved,
 find a missing independent check or suggest another open task.
 
 Work through G1 in research/gaps.md and the cubic theorem in
-TwinPrimesW35.lean. Compute the sum by hand. Distinguish different
+TwinPrimes.Flipper.CubicK23.lean. Compute the sum by hand. Distinguish different
 indices from different values. Draft a Lean example and a corollary
 using injectivity. Keep the original result intact. Mark uncompiled
 code clearly and show how to check the axioms.
@@ -88,7 +88,7 @@ Use the current contribution guide. If the task is taken or solved,
 find a missing independent check or suggest another open task.
 
 Work on G2 in research/gaps.md. Read the exact conclusion of
-exists_two_primes_excluding_extremes_38 in TwinPrimesW35k38Anti.lean.
+exists_two_primes_excluding_extremes_38 in TwinPrimes.Flipper.AntiPairK38.lean.
 Derive the distance bound from explicit geometric hypotheses.
 Test what fails if one outer step is 1. Give a Lean lemma or the first
 precise blocker. Keep finite positivity separate from recurrence.

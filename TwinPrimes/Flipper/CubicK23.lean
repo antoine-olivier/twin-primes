@@ -1,4 +1,4 @@
-import TwinPrimesW34
+import TwinPrimes.Flipper.QuarticK23
 
 /-!
 # Vague W35 : Basculeur cubique de Liouville d'ordre 3 pur `(23 - S)(2S - 7)²` et `(23 - S)(S - 4)²`

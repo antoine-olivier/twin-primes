@@ -1,4 +1,4 @@
-import TwinPrimesW23
+import TwinPrimes.WFlat.Rigidity
 
 /-!
 # Résultats exacts de la vague W24 (`W24-R1`, `W24-R2`, `W24-R3`)

@@ -1,4 +1,4 @@
-import TwinPrimesW26
+import TwinPrimes.FTwist.ImpliesTwinPrimes
 
 /-!
 # Vague W29 : Identité tordue quartique `Ftwist4` en entiers de Gauss `ℤ[i]` (`2 * Tw`, annulation à `0` ou `1` exception sur les tri-premiers équilibrés) & Rigidité globale `W29-R1` de `Ftwist` quadratique
@@ -13,7 +13,7 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    `                    + ∑_{d ∣ n, 1 < d ∧ d² < n} μ(d) * (χre (n / d) - χim (n / d))`.
    Identités ponctuelles exactes sur `R_z` (`u < 4`, sans carré) :
    - **Premier `q`** : `Ftwist4 χre χim q = -χre q - χim q` et **`1 - Ftwist4 χre χim q ≤ 2`**
-     (améliore le coefficient devant `Tw` de `3` dans `TwinPrimesW26` à **`2`**) ;
+     (améliore le coefficient devant `Tw` de `3` dans `TwinPrimes.FTwist.ImpliesTwinPrimes` à **`2`**) ;
    - **Semi-premier `q₁ * q₂` (`q₁ < q₂`)** : `Ftwist4 χre χim (q₁ * q₂) = -χre q₂ + χim q₂`,
      indépendant de `χ(q₁)`, donc **`1 - Ftwist4 = 0`** sur `8/16` (`50 %`) des états
      (dès que `χ(q₂) ∈ {i, -1}`) ;

@@ -1,4 +1,4 @@
-import TwinPrimesW32
+import TwinPrimes.WFlat.FunctionalRigidity
 
 /-!
 # Vague W33 : Identité sextique d'Eisenstein à 2 symboles `Ftwist6Sextic` en `ℤ[ζ₆]` (`2 * Tw`, `0` erreur `O(δ)` sur `C₃,bal`, `0` sur `C₃,split`) & Réduction bilinéaire partielle sur `Wflat2(4,30)`

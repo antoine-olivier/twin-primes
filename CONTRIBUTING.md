@@ -34,7 +34,7 @@ lake build
 
 Record the exit status immediately. Compare the version with [lean-toolchain](lean-toolchain).
 
-For a specific module, run `lake env lean TwinPrimesSp.lean` and inspect the printed axioms. The [build report](MODULES.md#verification) describes an earlier commit.
+For a specific module, run `lake env lean TwinPrimes.Reduction.SignedSum.lean` and inspect the printed axioms. The [build report](MODULES.md#verification) describes an earlier commit.
 
 ### Review and credit
 

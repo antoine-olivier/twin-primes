@@ -1,4 +1,4 @@
-import TwinPrimesW19
+import TwinPrimes.WFlat.Definition
 
 /-!
 # Heath-Brown quantitatif via `W_flat` (vague W21, résultat `W21-R1`)
@@ -14,7 +14,7 @@ Formalisation de la réduction prétentieuse / pseudo-zéro de Siegel sur le poi
      `(lam (q₁ * q₂ * q₃) - χ (q₁ * q₂ * q₃)) * Wflat (q₁ * q₂ * q₃) = 0`.
    **Portée** : ce zéro ne couvre pas tout élément de `C3` (les composés impairs à facteur répété,
    comme `45 = 3² · 5`, n'en font pas partie) ; ceux-ci restent dans le terme d'erreur `o(Π₂)`
-   des non sans-carré (voir `TwinPrimesW19`, `SWflat_lower_bound`).
+   des non sans-carré (voir `TwinPrimes.WFlat.Definition`, `SWflat_lower_bound`).
 2. **Théorème de réduction `twin_primes_of_siegel_Wflat_bound`** :
    Si `χ` vérifie `HSchiWflat K (399/100) δ_χ` (annulation de la somme tordue par `χ`) et
    `HSchiErr K (399/100) δ_err` (erreur de prétention `(lam - χ) * Wflat`) avec

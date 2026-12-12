@@ -1,6 +1,6 @@
 name = "twinPrimesSpReduction"
 version = "0.1.0"
-defaultTargets = ["TwinPrimesSp", "TwinPrimesSpInstances", "TwinPrimesLambda2", "TwinPrimesW19", "TwinPrimesW20", "TwinPrimesW21", "TwinPrimesW23", "TwinPrimesW24", "TwinPrimesW25", "TwinPrimesW26", "TwinPrimesW27", "TwinPrimesW29", "TwinPrimesW31", "TwinPrimesW32", "TwinPrimesW33", "TwinPrimesW34", "TwinPrimesW35", "TwinPrimesW35k37", "TwinPrimesW35k37Siegel", "TwinPrimesW35k38Anti", "TwinPrimesW40", "TwinPrimesW41", "TwinPrimesW42"]
+defaultTargets = ["TwinPrimes"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,94 +12,5 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "bbcd1968ee6950abe88b85dba6995da346c4b2a8"
 
 [[lean_lib]]
-name = "TwinPrimesSp"
-roots = ["TwinPrimesSp"]
-
-[[lean_lib]]
-name = "TwinPrimesSpInstances"
-roots = ["TwinPrimesSpInstances"]
-
-[[lean_lib]]
-name = "TwinPrimesLambda2"
-roots = ["TwinPrimesLambda2"]
-
-[[lean_lib]]
-name = "TwinPrimesW19"
-roots = ["TwinPrimesW19"]
-
-
-[[lean_lib]]
-name = "TwinPrimesW20"
-roots = ["TwinPrimesW20"]
-
-[[lean_lib]]
-name = "TwinPrimesW21"
-roots = ["TwinPrimesW21"]
-
-[[lean_lib]]
-name = "TwinPrimesW23"
-roots = ["TwinPrimesW23"]
-
-[[lean_lib]]
-name = "TwinPrimesW24"
-roots = ["TwinPrimesW24"]
-
-[[lean_lib]]
-name = "TwinPrimesW25"
-roots = ["TwinPrimesW25"]
-
-[[lean_lib]]
-name = "TwinPrimesW26"
-roots = ["TwinPrimesW26"]
-
-[[lean_lib]]
-name = "TwinPrimesW27"
-roots = ["TwinPrimesW27"]
-
-[[lean_lib]]
-name = "TwinPrimesW29"
-roots = ["TwinPrimesW29"]
-
-[[lean_lib]]
-name = "TwinPrimesW31"
-roots = ["TwinPrimesW31"]
-
-[[lean_lib]]
-name = "TwinPrimesW32"
-roots = ["TwinPrimesW32"]
-
-[[lean_lib]]
-name = "TwinPrimesW33"
-roots = ["TwinPrimesW33"]
-
-[[lean_lib]]
-name = "TwinPrimesW34"
-roots = ["TwinPrimesW34"]
-
-[[lean_lib]]
-name = "TwinPrimesW35"
-roots = ["TwinPrimesW35"]
-
-[[lean_lib]]
-name = "TwinPrimesW35k37"
-roots = ["TwinPrimesW35k37"]
-
-[[lean_lib]]
-name = "TwinPrimesW35k37Siegel"
-roots = ["TwinPrimesW35k37Siegel"]
-
-[[lean_lib]]
-name = "TwinPrimesW35k38Anti"
-roots = ["TwinPrimesW35k38Anti"]
-
-[[lean_lib]]
-name = "TwinPrimesW40"
-roots = ["TwinPrimesW40"]
-
-[[lean_lib]]
-name = "TwinPrimesW41"
-roots = ["TwinPrimesW41"]
-
-[[lean_lib]]
-name = "TwinPrimesW42"
-roots = ["TwinPrimesW42"]
+name = "TwinPrimes"
+globs = ["TwinPrimes.+"]

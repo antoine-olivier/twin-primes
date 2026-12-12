@@ -1,4 +1,4 @@
-import TwinPrimesW35
+import TwinPrimes.Flipper.CubicK23
 
 /-!
 # Vague W35 (`k = 37`, `H(37) = 168 < 176`) : Basculeur quadratique d'ordre 2 pur

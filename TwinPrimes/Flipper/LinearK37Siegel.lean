@@ -1,4 +1,4 @@
-import TwinPrimesW35k37
+import TwinPrimes.Flipper.QuadraticK37
 
 /-!
 # Vague W35 (`k = 37`, `H(37) = 168 < 176`) : Réductions à peu de coordonnées (`W_lin`, `W_1(S_3)`)

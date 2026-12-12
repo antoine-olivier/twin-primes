@@ -1,4 +1,4 @@
-import TwinPrimesW31
+import TwinPrimes.WFlat.ExtensionU4U5
 
 /-!
 # Vague W32 : Rigidité fonctionnelle infinie de `Wflat2` (`u ∈ (4, 6)` + transition de phase en `u = 6`), Identité cubique d'Eisenstein `Ftwist3Cubic` en entiers purs `ℤ[ω]`, et `Ftwist2_quadriprime`

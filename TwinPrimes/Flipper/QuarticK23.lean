@@ -1,4 +1,4 @@
-import TwinPrimesW33
+import TwinPrimes.FTwist.SexticEisenstein
 
 /-!
 # Vague W34 : Basculeur de Liouville quartique `(S² - 8S)²` pour `k = 23`, diamètre `H(23) = 94` : comparaison au seuil Bombieri–Vinogradov pur (`θ = 1/2`), modèle i.i.d.

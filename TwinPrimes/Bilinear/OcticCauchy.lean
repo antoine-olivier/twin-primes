@@ -1,4 +1,4 @@
-import TwinPrimesW33
+import TwinPrimes.FTwist.SexticEisenstein
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!

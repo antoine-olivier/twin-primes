@@ -1,4 +1,4 @@
-import TwinPrimesW40
+import TwinPrimes.Bilinear.OcticCauchy
 
 /-!
 # Vague W41 : Réduction bilinéaire partielle à cœur dur sans hypothèse de parité (`BV 0,448`, `Lichtman 0,439`, `Pascadi 5/8 0,436`), Cauchy radial `|s| = r < 1` sans pôle prétentieux, Double Cauchy sur le tore `𝕋²` & Borne inférieure exacte `L²` (Parseval)

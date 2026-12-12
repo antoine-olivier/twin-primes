@@ -1,4 +1,4 @@
-import TwinPrimesW29
+import TwinPrimes.FTwist.QuarticGaussian
 
 /-!
 # Vague W31 : Extension `u ∈ (4, 5)` (`Wflat2`, `Ftwist2`) & Réduction multi-étapes Pascadi (`arXiv:2505.00653`, Thm. 5.4 `r = 2, 3`)

@@ -1,4 +1,4 @@
-import TwinPrimesW20
+import TwinPrimes.Geometry.HypersurfaceCeiling
 
 /-!
 # Vague W27 : Théorème complet de Benoist–Hilbert en codimension 2 (`r = 2`, degrés arbitraires `(n; d₁, d₂)`)

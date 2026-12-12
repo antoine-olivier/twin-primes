@@ -1,4 +1,4 @@
-import TwinPrimesW35k37Siegel
+import TwinPrimes.Flipper.LinearK37Siegel
 
 /-!
 # Vague W35 (`k = 38`, `H(38) = 176`) : Suppresseur de paire unique

@@ -1,9 +1,9 @@
-import TwinPrimesW25
+import TwinPrimes.FTwist.Quadratic
 
 /-!
 # Vague W26 : Théorème complet `F_twist ⟹ infinité de nombres premiers jumeaux` (sans `λ`, sans `HC3`)
 
-Connecte directement l'identité tordue `Ftwist` de `TwinPrimesW25` au théorème final d'infinité
+Connecte directement l'identité tordue `Ftwist` de `TwinPrimes.FTwist.Quadratic` au théorème final d'infinité
 des nombres premiers jumeaux `∀ N : ℕ, ∃ p : ℕ, N < p ∧ p.Prime ∧ (p + 2).Prime` :
 1. **Identité de décomposition exacte** (pour tout `u`, tout `x`, toute fonction `χ : ℕ → ℝ` avec
    `χ 1 = 1` et `χ q ∈ {-1, 0, 1}` pour tout premier `q`) :
@@ -13,7 +13,7 @@ des nombres premiers jumeaux `∀ N : ℕ, ∃ p : ℕ, N < p ∧ p.Prime ∧ (p
    Si `HBFI K`, `HPasc K u`, `HSFtwist χ K u δ_F`, `HSFtwistBad χ K u δ_bad` avec
    `δ_F + δ_bad < Lbound u`, alors il existe une infinité de paires `(p, p + 2)` de premiers.
 3. **Instance `u = 3,99` (`twin_primes_of_Ftwist_bound`)** :
-   **Sans `HC3` ni `hI3num`** (contrairement à `TwinPrimesW19` et `TwinPrimesW21`), tout budget
+   **Sans `HC3` ni `hI3num`** (contrairement à `TwinPrimes.WFlat.Definition` et `TwinPrimes.WFlat.SiegelCharacters`), tout budget
    `δ_F + δ_bad ≤ 105917 / 100000` (`1,05917`, soit `+85,3 %` par rapport à `0,57161` de `W21-R1`)
    implique, sous les autres hypothèses du théorème, une infinité de nombres premiers jumeaux.
 -/

@@ -1,5 +1,5 @@
-import TwinPrimesW20
-import TwinPrimesW21
+import TwinPrimes.Geometry.HypersurfaceCeiling
+import TwinPrimes.WFlat.SiegelCharacters
 
 /-!
 # Résultats exacts de la vague W23 (`W23-R1`, `W23-R2`, `W23-R3`)

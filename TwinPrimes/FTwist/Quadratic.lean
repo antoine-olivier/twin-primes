@@ -1,4 +1,4 @@
-import TwinPrimesW21
+import TwinPrimes.WFlat.SiegelCharacters
 
 /-!
 # Vague W25 : identité tordue `F_twist` (`8,62 %` / `8,01 %`), rigidité fonctionnelle de `W_flat` et plafond `≤ 3/4` sur `ℙ¹ × ℙ¹`

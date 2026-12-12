@@ -6,7 +6,7 @@ One close pair is a finite observation. A recurring bound needs pairs beyond eve
 
 ### Repeated shifts
 
-**G1 · First Lean task.** Read [the cubic weight theorem](../TwinPrimesW35.lean#L124-L134).
+**G1 · First Lean task.** Read [the cubic weight theorem](../TwinPrimes.Flipper.CubicK23.lean#L124-L134).
 
 Set k = 2, both shifts to zero, I = {2}, W = 1, S = 0 and r = 1.
 
@@ -18,7 +18,7 @@ Formalize this example and prove a corollary with `Function.Injective H`. Show t
 
 ### From 176 to 174
 
-**G2 · Geometry lemma.** [The 38-shift theorem](../TwinPrimesW35k38Anti.lean#L131-L140) assumes a positive weighted sum on a finite set. It gives distinct indices other than the two endpoints taken together.
+**G2 · Geometry lemma.** [The 38-shift theorem](../TwinPrimes.Flipper.AntiPairK38.lean#L131-L140) assumes a positive weighted sum on a finite set. It gives distinct indices other than the two endpoints taken together.
 
 Assume strictly increasing natural shifts with span 176. Require both outer steps to be at least 2.
 
@@ -32,6 +32,6 @@ Keep positivity explicit. To infer a recurring gap bound, one still needs positi
 
 ### What does 94 mean?
 
-The [quartic](../TwinPrimesW34.lean) and [cubic](../TwinPrimesW35.lean) calculations target 23 shifts of diameter 94. Turning these weight comparisons into recurring gaps would require additional analytic estimates, including control of correlations of signs.
+The [quartic](../TwinPrimes.Flipper.QuarticK23.lean) and [cubic](../TwinPrimes.Flipper.CubicK23.lean) calculations target 23 shifts of diameter 94. Turning these weight comparisons into recurring gaps would require additional analytic estimates, including control of correlations of signs.
 
 [Submit a lemma](../CONTRIBUTING.md) · [Related computations](README.md)
