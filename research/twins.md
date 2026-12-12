@@ -6,7 +6,7 @@ Can we find a prime p above every threshold such that p + 2 is prime too?
 
 ### What Lean checks
 
-[The reduction](../TwinPrimes.Reduction.SignedSum.lean#L180-L206) proves this conclusion from explicit assumptions. Search for `twin_primes_of_hypotheses`. [Two instances](../TwinPrimes.Reduction.PublishedInstances.lean) specialize the parameters.
+[The reduction](../TwinPrimes/Reduction/SignedSum.lean#L180-L206) proves this conclusion from explicit assumptions. Search for `twin_primes_of_hypotheses`. [Two instances](../TwinPrimes/Reduction/PublishedInstances.lean) specialize the parameters.
 
 We keep primes $p \le x$ whose $p+2$ has no prime factor below $x^{1/u}$. The signed sum counts each sifted prime p with the sign of p + 2. That sign is positive for an even number of prime factors counted with multiplicity and negative for an odd number.
 

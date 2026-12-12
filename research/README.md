@@ -12,8 +12,8 @@
 
 ### Limits
 
-- [Rigidity of a weight](../TwinPrimes.WFlat.FunctionalRigidity.lean#L61-L67). Under the stated four-variable inequality and for 4 < u < 6, the function is at least 1/6 on [2/u, 1/2]. To propose a smaller value, specify which constraint changes.
-- [Common rescaling](../TwinPrimes.Bilinear.ParityExclusion.lean#L95-L100). Dividing a signal and its error by the same nonzero quantity leaves their ratio unchanged. A useful improvement must affect them differently.
+- [Rigidity of a weight](../TwinPrimes/WFlat/FunctionalRigidity.lean#L61-L67). Under the stated four-variable inequality and for 4 < u < 6, the function is at least 1/6 on [2/u, 1/2]. To propose a smaller value, specify which constraint changes.
+- [Common rescaling](../TwinPrimes/Bilinear/ParityExclusion.lean#L95-L100). Dividing a signal and its error by the same nonzero quantity leaves their ratio unchanged. A useful improvement must affect them differently.
 - [Repeated shifts](gaps.md#repeated-shifts). Two indices can describe a single prime.
 
 ### Extend the library

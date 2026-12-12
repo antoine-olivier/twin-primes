@@ -32,18 +32,18 @@ Show me the smallest example and ask me to predict its outcome.
 Pause for my answer. Then verify it independently, explain what it
 shows and identify what would count as new evidence. If nothing is
 new, give me a private learning note and skip the issue draft."""),
-    ("T1 · Check a paper", """Audit T1 in research/twins.md. Compare HC3 in TwinPrimes.Reduction.SignedSum.lean
+    ("T1 · Check a paper", """Audit T1 in research/twins.md. Compare HC3 in TwinPrimes/Reduction/SignedSum.lean
 with the cited paper. Read the actual proposition in a named version.
 If unavailable, ask for the relevant pages. Trace the shift by two,
 factor ordering and normalization in a table with equation references.
 Identify the first unsupported implication or justify each step."""),
     ("G1 · Test repeated shifts", """Work through G1 in research/gaps.md and the cubic theorem in
-TwinPrimes.Flipper.CubicK23.lean. Compute the sum by hand. Distinguish different
+TwinPrimes/Flipper/CubicK23.lean. Compute the sum by hand. Distinguish different
 indices from different values. Draft a Lean example and a corollary
 using injectivity. Keep the original result intact. Mark uncompiled
 code clearly and show how to check the axioms."""),
     ("G2 · Bound the distance", """Work on G2 in research/gaps.md. Read the exact conclusion of
-exists_two_primes_excluding_extremes_38 in TwinPrimes.Flipper.AntiPairK38.lean.
+exists_two_primes_excluding_extremes_38 in TwinPrimes/Flipper/AntiPairK38.lean.
 Derive the distance bound from explicit geometric hypotheses.
 Test what fails if one outer step is 1. Give a Lean lemma or the first
 precise blocker. Keep finite positivity separate from recurrence."""),
