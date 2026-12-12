@@ -2,7 +2,7 @@ import TwinPrimesW34
 
 /-!
 # Vague W35 : Basculeur cubique de Liouville d'ordre 3 pur `(23 - S)(2S - 7)²` et `(23 - S)(S - 4)²`
-# pour `H(23) = 94 < 100` sous Bombieri–Vinogradov pur (`θ = 1/2`)
+# pour `k = 23`, diamètre `H(23) = 94` : comparaison au seuil Bombieri–Vinogradov pur (`θ = 1/2`), modèle i.i.d.
 
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
 
@@ -13,11 +13,14 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    - `E[(k - S)(S - r)² | λ₁ = -1] = k² + k r² + 4 k r + 3k - 2 + r²`,
    - `B₃(k, r) = (k² + k r² + 4 k r + 3k - 2 + r²) / (k * (k + r² + 2r))`.
 
-2. **`W35-R2` (Rupture du mur Bombieri–Vinogradov `θ = 1/2` à `k = 23`, `H(23) = 94 < 100` à l'ORDRE 3 SEULEMENT)** :
-   Alors que `W34` utilisait un carré de degré 4 `(S² - 8S)²` (Chowla d'ordre 4), les poids cubiques purs
+2. **`W35-R2` (Comparaison au seuil Bombieri–Vinogradov `θ = 1/2` à `k = 23`, diamètre `H(23) = 94`, à l'ordre 3, modèle i.i.d.)** :
+   Alors que `W34` utilisait un carré de degré 4 `(S² - 8S)²` (moments d'ordre 4), les poids cubiques purs
    - **`(23 - S)(2S - 7)²`** (`r = 7/2`) : `B₃(23, 7/2) = 4848 / 3887 ≈ 1,24723`, score BV `≈ 2,04422 > 2` (`+2,21 %`),
    - **`(23 - S)(S - 4)²`** (`r = 4`, 100 % entiers unitaires) : `B₃(23, 4) = 1348 / 1081 ≈ 1,24699`, score BV `≈ 2,04382 > 2` (`+2,19 %`),
-   franchissent strictement Bombieri–Vinogradov pur en ne requérant que les corrélations de Chowla jusqu'à l'**ordre 3**.
+   franchissent strictement Bombieri–Vinogradov pur dans le modèle de signes i.i.d., avec des moments d'**ordre 3** au plus.
+   Portée : aucun énoncé de la conjecture de Chowla n'est formalisé ici, ni son lien avec ces moments.
+   Le passage à des écarts récurrents entre premiers demanderait la positivité de la somme de `W35-R3`
+   sur des ensembles arbitrairement loin, pour un `23`-uplet admissible injectif ; elle n'est pas démontrée.
 
 3. **`W35-R3` (Positivité ponctuelle sur `{-1, +1}^k` et principe des tiroirs Maynard–Tao cubique d'ordre 3)** :
    Pour tout `k`-uplet `H : Fin k → ℕ`, toute fonction `S n ≤ k` et tout poids `W n ≥ 0`, si
@@ -77,7 +80,7 @@ theorem hypercubeExpect_cubic_ratio_eq (k : ℕ) (r : ℝ) :
   rw [hypercubeExpect_cubic_cond, hypercubeExpect_cubic_uncond]
   rfl
 
-/-! ## 2. `W35-R2` : Rupture du mur Bombieri–Vinogradov (`θ = 1/2`) à `k = 23` à l'ordre 3 pur -/
+/-! ## 2. `W35-R2` : Comparaison au seuil Bombieri–Vinogradov (`θ = 1/2`) à `k = 23` à l'ordre 3 pur, modèle i.i.d. -/
 
 /-- Pour `k = 23` et `r = 7/2` (polynôme cubique entier `(23 - S)(2S - 7)²`), `B₃(23, 7/2) = 4848 / 3887`. -/
 theorem cubicFlipperBoost_23_7halves_eq :

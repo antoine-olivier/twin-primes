@@ -1,7 +1,7 @@
 import TwinPrimesW33
 
 /-!
-# Vague W34 : Basculeur de Liouville quartique `(S² - 8S)²` pour `H(23) = 94 < 100` sous Bombieri–Vinogradov pur (`θ = 1/2`)
+# Vague W34 : Basculeur de Liouville quartique `(S² - 8S)²` pour `k = 23`, diamètre `H(23) = 94` : comparaison au seuil Bombieri–Vinogradov pur (`θ = 1/2`), modèle i.i.d.
 
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
 
@@ -12,12 +12,15 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    - `E[(S² - c S)² | λ₁ = -1] = k (3k - 2) + c² k + 2 c (3k - 2)`,
    - `B₄(k, c) = 1 + 2 c (3k - 2) / (k (3k - 2) + c² k) ≤ 1 + √(3k - 2) / k` (AM-GM exact, atteint en `c = √(3k - 2)`).
 
-2. **`W34-R2` (Rupture du mur Bombieri–Vinogradov `θ = 1/2` pour `k = 23`, `H(23) = 94 < 100`)** :
+2. **`W34-R2` (Comparaison au seuil Bombieri–Vinogradov `θ = 1/2` pour `k = 23`, diamètre `H(23) = 94`, modèle i.i.d.)** :
    - Le basculeur quadratique `(1 - β S)²` (`B₂(23) = 1 + 1/√23 ≈ 1,20851`) échoue strictement sous BV pur
      (`(1/2) * 3,278 * (1 + 1/√23) < 2`).
    - Le basculeur quartique entier **`(S² - 8 S)²`** (`c = 8`, zéro irrationnelle) atteint le boost rationnel exact
      **`B₄(23, 8) = 4085 / 3013 ≈ 1,35579`** et franchit strictement le seuil BV pur :
      **`(1/2) * (3278 / 1000) * (4085 / 3013) > 2`** (`≈ 2,22214 > 2`, marge `+11,1 %` !).
+   Portée : comparaison numérique dans le modèle de signes i.i.d. Aucun énoncé de la conjecture de Chowla
+   n'est formalisé ici. Le passage à des écarts récurrents entre premiers demanderait la positivité de la
+   somme de `W34-R3` sur des ensembles arbitrairement loin ; elle n'est pas démontrée.
 
 3. **`W34-R3` (Principe des tiroirs Maynard–Tao pondéré par `(S² - 8 S)² ≥ 0`)** :
    Pour tout `k`-uplet `H : Fin k → ℕ` et tout poids `W ≥ 0`, si
@@ -193,7 +196,7 @@ theorem quarticFlipperBoost_eq_opt {k : ℝ} (hk : 2 ≤ k) :
   field_simp [hk0, h3k_ne]
   ring
 
-/-! ## 2. `W34-R2` : Rupture du mur Bombieri–Vinogradov (`θ = 1/2`) à `k = 23` (`H(23) = 94 < 100`) -/
+/-! ## 2. `W34-R2` : Comparaison au seuil Bombieri–Vinogradov (`θ = 1/2`) à `k = 23` (diamètre `H(23) = 94`, modèle i.i.d.) -/
 
 /-- Pour `k = 23` et `c = 8` (polynôme pur entier `S² - 8 S`), `quarticFlipperBoost 23 8 = 4085 / 3013`. -/
 theorem quarticFlipperBoost_23_8_eq :

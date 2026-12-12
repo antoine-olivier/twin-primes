@@ -1,7 +1,7 @@
 import TwinPrimesW26
 
 /-!
-# Vague W29 : Identité tordue quartique `Ftwist4` en entiers de Gauss `ℤ[i]` (`2 * Tw`, zéro erreur `O(δ)` sur `C₃`) & Rigidité globale `W29-R1` de `Ftwist` quadratique
+# Vague W29 : Identité tordue quartique `Ftwist4` en entiers de Gauss `ℤ[i]` (`2 * Tw`, annulation à `0` ou `1` exception sur les tri-premiers équilibrés) & Rigidité globale `W29-R1` de `Ftwist` quadratique
 
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
 
@@ -18,8 +18,11 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
      indépendant de `χ(q₁)`, donc **`1 - Ftwist4 = 0`** sur `8/16` (`50 %`) des états
      (dès que `χ(q₂) ∈ {i, -1}`) ;
    - **Tri-premier équilibré `q₁ * q₂ * q₃`** : **`1 - Ftwist4 = 0`** sur **100 % des états à `0` ou `1`
-     exception** autour de `i` (au moins 2 facteurs sur 3 égaux à `i`), supprimant totalement
-     l'erreur linéaire `O(δ)` sur `C₃` (seuil symétrique `19,58 %` vs `8,62 %` en `W26-R1`,
+     exception** autour de `i` (au moins 2 facteurs sur 3 égaux à `i`). C'est un énoncé état par état,
+     sur les tri-premiers équilibrés à facteurs distincts, pas sur tout `C₃`. Le terme linéaire en `δ`
+     d'une moyenne ne disparaît que si les exceptions des trois facteurs sont indépendantes : avec un
+     seul taux marginal `δ` et des exceptions simultanées, le défaut moyen vaut `2δ`
+     (seuil symétrique `19,58 %` vs `8,62 %` en `W26-R1`,
      seuil découplé `q₂ > √X` à `21,56 %` vs `14,37 %`, soit `1,5×` exact).
    - **Théorème complet `twin_primes_of_Ftwist4_bound`** (`u = 3,99`, budget `1,05917`, zéro `λ`,
      zéro `HC3`, zéro `hI3num`) : via l'inégalité combinatoire exacte
@@ -248,7 +251,8 @@ theorem Ftwist4_triprime {χre χim : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
 
 /-- Sur un tri-premier équilibré `q₁ * q₂ * q₃` (`q₁ < q₂ < q₃`, `q₃² < q₁ q₂ q₃`),
 la formule algébrique de `Ftwist4` donne `1 - Ftwist4 = 0` dès qu'au moins **2 des 3 facteurs**
-valent `i = (0, 1)` (**zéro erreur à `0` et `1` exception**, suppression de l'erreur linéaire `O(δ)`). -/
+valent `i = (0, 1)` (**zéro erreur à `0` et `1` exception** ; l'absence de terme linéaire en `δ` dans une moyenne
+demande en plus l'indépendance des exceptions, non formalisée ici). -/
 theorem Ftwist4_triprime_zero_or_one_exc
     (r1 i1 r2 i2 r3 i3 : ℝ)
     (h1 : IsQuarticVal r1 i1) (h2 : IsQuarticVal r2 i2) (h3 : IsQuarticVal r3 i3)
@@ -400,7 +404,7 @@ theorem twin_primes_of_Ftwist4_hypotheses
   linarith
 
 /-- **Instance `W29-R2` (`u = 3,99`, budget `1,05917`, `2 * Tw`, zéro `λ`, zéro `HC3`)** :
-Toute borne `HSFtwist4` + `HSFtwist4Bad` de somme `≤ 105917 / 100000` implique inconditionnellement
+Toute borne `HSFtwist4` + `HSFtwist4Bad` de somme `≤ 105917 / 100000` implique, sous les autres hypothèses du théorème,
 une infinité de nombres premiers jumeaux. -/
 theorem twin_primes_of_Ftwist4_bound
     (χre χim : ℕ → ℝ)

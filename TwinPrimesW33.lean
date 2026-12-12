@@ -24,7 +24,7 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    En décomposant `SWflat2(4,30) = SW_easy + SW_hard`, si la bande accessible `[x^{1/4,30}, x^{2/5}]`
    vérifie `limsup SW_easy / Π₂ ≤ 0` et le cœur dur `[x^{2/5}, x^{1/2}]` est abandonné au pire adversaire
    de parité `CM-1(+)` (`limsup SW_hard / Π₂ ≤ 2 * log (3/2) ≈ 0,81093 < 0,816`), alors `H₁ = 2` suit
-   inconditionnellement.
+   sous les hypothèses du théorème.
 -/
 
 open Filter
@@ -433,7 +433,7 @@ lemma two_mul_log_three_halves_lt : 2 * Real.log (3 / 2 : ℝ) < 816 / 1000 := b
 /-- **Théorème `W33-R2` (Réduction bilinéaire partielle sur `Wflat2(4,30)`)** :
 si `SWflat2 (43/10) x = SW_easy x + SW_hard x` avec `limsup SW_easy / Π₂ ≤ 0` (parité brisée sur `[x^{1/4,30}, x^{2/5}]`)
 et `limsup SW_hard / Π₂ ≤ 2 * log (3/2)` (cœur dur `[x^{2/5}, x^{1/2}]` abandonné au pire adversaire `CM-1+`),
-alors `H₁ = 2` suit inconditionnellement (`0` hypothèse de parité sur le cœur dur `[x^{2/5}, x^{1/2}]`). -/
+alors `H₁ = 2` suit sous les hypothèses du théorème (`0` hypothèse de parité sur le cœur dur `[x^{2/5}, x^{1/2}]`). -/
 theorem twin_primes_of_partial_bilinear_Wflat2
     (K : ℝ) (hK : 0 < K) (SW_easy SW_hard : ℕ → ℝ)
     (hsplit : ∀ x : ℕ, SWflat2 (43 / 10) x = SW_easy x + SW_hard x)

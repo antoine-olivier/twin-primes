@@ -1,18 +1,20 @@
 import TwinPrimesW35k37
 
 /-!
-# Vague W35 (`k = 37`, `H(37) = 168 < 176`) : Réductions minimales (`W_lin`, `W_1(S_3)`)
+# Vague W35 (`k = 37`, `H(37) = 168 < 176`) : Réductions à peu de coordonnées (`W_lin`, `W_1(S_3)`)
 # et seuils quantitatifs de caractère réel / zéro de Siegel `δ*(θ)` (zéro Chowla)
 
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
 
-1. **`W35k37S-R1` (Réductions minimales sans Chowla ordre 2 ou à 3 paires seulement)** :
+1. **`W35k37S-R1` (Réductions à 1 coordonnée, sans corrélation d'ordre 2, ou à 3 paires)** :
    - Poids linéaire degré 1 à 1 coordonnée `1 - λ₁ ≥ 0` (ou symétrisé `37 - S ≥ 0`) :
      boost moyen sur 37 coordonnées **`38 / 37`** (`≈ 1,027027`), franchissant OpenAI `θ = 21/40`
      (`M₃₇ = 3,71`) et Song–Yue `θ = 0,533650` avec **zéro corrélation d'ordre 2**.
-   - Poids quadratique minimal à **3 coordonnées** `W₁(S₃) = (S₃ - 1)(S₃ - 3) ≥ 0` (seulement `3` paires
+   - Poids quadratique à **3 coordonnées** `W₁(S₃) = (S₃ - 1)(S₃ - 3) ≥ 0` (seulement `3` paires
      au lieu de `666`) : `E[W₁(S₃)] = 6`, `E[W₁(S₃) | λ₁ = -1] = 10`, boost moyen sur 37 coordonnées
      **`39 / 37`** (`≈ 1,054054`), franchissant OpenAI `21/40` (`+2,65 %`) et Song–Yue `0,533650` (`+4,34 %`).
+     Ce nombre de paires n'est pas minimal : `(1 - λ₁)(1 - λ₂) ≥ 0` n'utilise qu'une paire et donne
+     le même boost moyen `39 / 37` (`2` sur deux coordonnées, `1` sur les `35` autres).
 
 2. **`W35k37S-R2` (Seuils quantitatifs de caractère réel `χ mod D` sur `k = 37` — zéro Chowla)** :
    Pour tout caractère quadratique réel `χ mod D` (`D ≤ X^ε`, corrélations de paires prouvées par Weil)
@@ -32,7 +34,7 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W35k37S-R1` : Réductions minimales à 1 coordonnée (`38/37`) et 3 coordonnées (`39/37`) -/
+/-! ## 1. `W35k37S-R1` : Réductions à 1 coordonnée (`38/37`) et 3 coordonnées (`39/37`) -/
 
 /-- Boost moyen sur 37 coordonnées du poids linéaire degré 1 `1 - λ₁` (ou `37 - S`) : `38 / 37`. -/
 theorem linear_flipper_37_beats_OpenAI :
@@ -44,7 +46,7 @@ theorem linear_flipper_37_beats_SongYue :
     2 < (533650 / 1000000 : ℝ) * (371 / 100) * (38 / 37) := by
   norm_num
 
-/-- Moments exacts du poids quadratique minimal à 3 coordonnées `W₁(S₃) = (S₃ - 1)(S₃ - 3)`. -/
+/-- Moments exacts du poids quadratique à 3 coordonnées `W₁(S₃) = (S₃ - 1)(S₃ - 3)`. -/
 theorem hypercubeExpect_quad_3_1_3_uncond :
     hypercubeExpect 3 (fun s => (s - 1) * (s - 3)) = 6 := by
   rw [hypercubeExpect_quad_uncond]

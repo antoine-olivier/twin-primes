@@ -1,16 +1,16 @@
 import TwinPrimesW40
 
 /-!
-# Vague W41 : Réduction bilinéaire partielle à cœur dur 100 % inconditionnel (`BV 0,448`, `Lichtman 0,439`, `Pascadi 5/8 0,436`), Cauchy radial `|s| = r < 1` sans pôle prétentieux, Double Cauchy sur le tore `𝕋²` & Borne inférieure exacte `L²` (Parseval)
+# Vague W41 : Réduction bilinéaire partielle à cœur dur sans hypothèse de parité (`BV 0,448`, `Lichtman 0,439`, `Pascadi 5/8 0,436`), Cauchy radial `|s| = r < 1` sans pôle prétentieux, Double Cauchy sur le tore `𝕋²` & Borne inférieure exacte `L²` (Parseval)
 
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`).
 Tous les théorèmes menant à `∀ N, ∃ p > N, p.Prime ∧ (p + 2).Prime` sont des **réductions conditionnelles**
 aux hypothèses analytiques explicites (`hN`, `hLoss`, `hsplit`, `heasy`, `hhard`, `hM₀`, `hCauchy`, `hC3`, `hI3num`).
 
-1. **`W41-R1` (Réduction bilinéaire partielle `Wflat2` en `u* = 9/2 = 4,50` avec cœur dur 100 % inconditionnel)** :
+1. **`W41-R1` (Réduction bilinéaire partielle `Wflat2` en `u* = 9/2 = 4,50` avec cœur dur sans hypothèse de parité)** :
    - Contrairement à `W33-R2` (`t_cut = 0,40`) et `W40-R1` (`t_cut = 0,397`) qui utilisaient le facteur `2` (`CM-1+` / EH)
      sur le cœur dur, `twin_primes_of_partial_bilinear_Wflat2_u450_uncond_core` accepte tout majorant de crible
-     supérieur 1D inconditionnel `C_ub * log ((1 - t_cut) / t_cut) < 8365 / 10000` :
+     supérieur 1D fourni en hypothèse `C_ub * log ((1 - t_cut) / t_cut) < 8365 / 10000` :
      - **BV pur** (`C_ub = 4`) : **`t_cut = 448 / 1000 = 0,448`** ;
      - **Lichtman** (`C_ub = 33645 / 10000`) : **`t_cut = 439 / 1000 = 0,439`** ;
      - **Pascadi bilinéaire `5/8`** (`C_ub = 16 / 5 = 3,20`) : **`t_cut = 436 / 1000 = 0,436`**.
@@ -39,7 +39,7 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W41-R1` : Réduction bilinéaire partielle à cœur dur 100 % inconditionnel (`u* = 9/2 = 4,50`) -/
+/-! ## 1. `W41-R1` : Réduction bilinéaire partielle à cœur dur sans hypothèse de parité (`u* = 9/2 = 4,50`) -/
 
 /-- Borne certifiée BV pur (`C_ub = 4`, `t_cut = 0,448`) : `4 * log (552 / 448) < 8365 / 10000`. -/
 lemma four_mul_log_552_448_lt : 4 * Real.log (552 / 448 : ℝ) < 8365 / 10000 := by
@@ -76,7 +76,7 @@ lemma pascadi58_mul_log_564_436_lt :
     exact hexp
   linarith
 
-/-- **Théorème `W41-R1` (général — cœur dur 100 % inconditionnel)** :
+/-- **Théorème `W41-R1` (général — cœur dur sans hypothèse de parité)** :
 pour tout majorant supérieur `C_ub * log ((1 - t_cut) / t_cut) < 8365 / 10000` sur le cœur dur `SW_hard`,
 briser la parité sur la seule bande accessible `SW_easy` (`limsup SW_easy / Π₂ ≤ 0`) sous `hN`, `hLoss`
 implique conditionnellement l'infinité des nombres premiers jumeaux. -/

@@ -15,7 +15,7 @@ des nombres premiers jumeaux `∀ N : ℕ, ∃ p : ℕ, N < p ∧ p.Prime ∧ (p
 3. **Instance `u = 3,99` (`twin_primes_of_Ftwist_bound`)** :
    **Sans `HC3` ni `hI3num`** (contrairement à `TwinPrimesW19` et `TwinPrimesW21`), tout budget
    `δ_F + δ_bad ≤ 105917 / 100000` (`1,05917`, soit `+85,3 %` par rapport à `0,57161` de `W21-R1`)
-   implique inconditionnellement une infinité de nombres premiers jumeaux.
+   implique, sous les autres hypothèses du théorème, une infinité de nombres premiers jumeaux.
 -/
 
 open Filter
@@ -141,7 +141,7 @@ theorem twin_primes_of_Ftwist_hypotheses
 
 /-- **Instance `W26-R1` (`u = 3,99`, budget `1,05917`, zéro `HC3`, zéro `hI3num`, zéro `λ`)** :
 Toute borne `HSFtwist` + `HSFtwistBad` de somme `≤ 105917 / 100000` (`+85,3 %` par rapport à
-`0,57161` de `W21-R1`) implique inconditionnellement une infinité de nombres premiers jumeaux. -/
+`0,57161` de `W21-R1`) implique, sous les autres hypothèses du théorème, une infinité de nombres premiers jumeaux. -/
 theorem twin_primes_of_Ftwist_bound
     (χ : ℕ → ℝ) (hχ1 : χ 1 = 1)
     (hχvals : ∀ q : ℕ, q.Prime → χ q = -1 ∨ χ q = 0 ∨ χ q = 1)

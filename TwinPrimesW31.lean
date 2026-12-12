@@ -1,7 +1,7 @@
 import TwinPrimesW29
 
 /-!
-# Vague W31 : Extension inconditionnelle `u ∈ (4, 5)` (`Wflat2`, `Ftwist2`) & Réduction multi-étapes Pascadi (`arXiv:2505.00653`, Thm. 5.4 `r = 2, 3`)
+# Vague W31 : Extension `u ∈ (4, 5)` (`Wflat2`, `Ftwist2`) & Réduction multi-étapes Pascadi (`arXiv:2505.00653`, Thm. 5.4 `r = 2, 3`)
 
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
 
@@ -9,11 +9,11 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    - Formule fermée exacte sur `u ∈ [4, 7]` :
      `Lbound4 u = 7/2 * log 3 - 4 * log 6 + 4 * log (u - 1) = -4 * log 2 - 1/2 * log 3 + 4 * log (u - 1)`,
      continue en `u = 4` (`Lbound4 4 = Lbound 4`) — corrigeant la branche `u ≤ 4` utilisée à tort en `W28`.
-   - Upgrade inconditionnel `HPascMulti` (`r = 2, 3` dans Pascadi `arXiv:2505.00653` Thm. 5.4,
+   - Hypothèse d'entrée `HPascMulti` (`r = 2, 3` dans Pascadi `arXiv:2505.00653` Thm. 5.4,
      `Δ = 127 / 1000`, borne ultra-conservative certifiée sous le gain réel sans singularité
      `+0,12808`–`+0,12830` après double quadrature indépendante Python + C#).
 
-2. **`W31-R2` (Réduction inconditionnelle `S_p(3,86)` relevée par `2,30×` à `2,89×`)** :
+2. **`W31-R2` (Réduction conditionnelle `S_p(3,86)` relevée par `2,30×` à `2,89×`)** :
    - Avec `HPascMulti` (`Δ = 127 / 1000`) et Lichtman (`κ = 3,36448`),
      `HSp K (193/50) (224/1000)` (`+0,224` vs `+0,0972` en `W8`, `2,30×`) implique `H₁ = 2`.
    - Avec Wu (`κ = 7/2`), `HSp K (193/50) (192/1000)` (`+0,192` vs `+0,0664` en `W8`, `2,89×`) implique `H₁ = 2`.
@@ -150,7 +150,7 @@ private lemma twin_primes_of_Tw_lb_w31 {K u c : ℝ} (hK : 0 < K) (hc : 0 < c)
   have h5 : (twinCount x : ℝ) ≤ N + 1 := by exact_mod_cast h4
   linarith
 
-/-! ## 2. `W31-R2` : Réduction inconditionnelle `S_p(3,86)` relevée par `HPascMulti` (`2,30×` / `2,89×`) -/
+/-! ## 2. `W31-R2` : Réduction conditionnelle `S_p(3,86)` relevée par `HPascMulti` (`2,30×` / `2,89×`) -/
 
 /-- Théorème abstrait `S_p` avec minoration multi-étapes `HPascMulti`. -/
 theorem twin_primes_of_Sp_multi_hypotheses
