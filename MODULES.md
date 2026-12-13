@@ -31,12 +31,27 @@ For the 38 shifts, read the [geometry requirements](research/gaps.md#from-176-to
 | [`TwinPrimes/Bilinear/OcticCauchy.lean`](TwinPrimes/Bilinear/OcticCauchy.lean) | Bilinear and octic reductions | `twin_primes_of_partial_bilinear_Wflat2_u450` | `bilinear-octic-cauchy` |
 | [`TwinPrimes/Bilinear/CauchyHardCore.lean`](TwinPrimes/Bilinear/CauchyHardCore.lean) | Cauchy identities and conditional reductions | `twin_primes_of_partial_bilinear_Wflat2_u450_uncond_core` | `bilinear-cauchy-hard-core` |
 | [`TwinPrimes/Bilinear/ParityExclusion.lean`](TwinPrimes/Bilinear/ParityExclusion.lean) | Parity and common rescaling | `global_parity_excess_le_two_mul_err` | `bilinear-parity-exclusion` |
+| [`TwinPrimes/Parity/BlockRigidity.lean`](TwinPrimes/Parity/BlockRigidity.lean) | Matrix parity tensor rigidity | `tensor` | `parity-block-rigidity` |
+| [`TwinPrimes/Parity/CarrySquare.lean`](TwinPrimes/Parity/CarrySquare.lean) | Short-product carry square rigidity | `square_of_short_product` | `parity-carry-square` |
+| [`TwinPrimes/Parity/DisjointBlocks.lean`](TwinPrimes/Parity/DisjointBlocks.lean) | Strict decay across disjoint real blocks | `second_block_strict` | `parity-disjoint-blocks` |
+| [`TwinPrimes/Parity/PartitionMass.lean`](TwinPrimes/Parity/PartitionMass.lean) | Bilinear partition mass conservation | `mass` | `parity-partition-mass` |
+| [`TwinPrimes/Parity/SignedResidues.lean`](TwinPrimes/Parity/SignedResidues.lean) | Affine-involution forcing on prime fields | `forced` | `parity-signed-residues` |
+| [`TwinPrimes/Parity/SignedTrees.lean`](TwinPrimes/Parity/SignedTrees.lean) | Residue obstruction for `{7, -5}` trees | `pathGap` | `parity-signed-trees` |
+| [`TwinPrimes/Sieve/ConeSubdivision.lean`](TwinPrimes/Sieve/ConeSubdivision.lean) | Shared ternary-cone subdivision engine | `safeSound` | `sieve-cone-subdivision` |
+| [`TwinPrimes/Sieve/DualGate.lean`](TwinPrimes/Sieve/DualGate.lean) | Certified dual gate threshold and witness | `dualUpper` | `sieve-dual-gate` |
+| [`TwinPrimes/Sieve/ExponentGate.lean`](TwinPrimes/Sieve/ExponentGate.lean) | Certified exponent gate levels and witnesses | `junctionLower` | `sieve-exponent-gate` |
+| [`TwinPrimes/Sieve/PrefixWidth.lean`](TwinPrimes/Sieve/PrefixWidth.lean) | Arbitrary-depth prefix width cuts and gaps | `allDepths` | `sieve-prefix-width` |
+| [`TwinPrimes/Sieve/AngularInverse.lean`](TwinPrimes/Sieve/AngularInverse.lean) | Three-colour combinatorial inversion | `recover` | `sieve-angular-inverse` |
+| [`TwinPrimes/Sieve/OverlapPrice.lean`](TwinPrimes/Sieve/OverlapPrice.lean) | Overlap price transition and repair budget | `transition` | `sieve-overlap-price` |
+| [`TwinPrimes/Sieve/FiveSteps.lean`](TwinPrimes/Sieve/FiveSteps.lean) | Five-step Type II dispersion ceiling | `frontier` | `sieve-five-steps` |
+| [`TwinPrimes/Dispersion/FourSizesObstruction.lean`](TwinPrimes/Dispersion/FourSizesObstruction.lean) | Exhaustive four-size assignment obstruction | `obstructionFirst` | `dispersion-four-sizes-obstruction` |
+| [`TwinPrimes/Dispersion/IncidenceAndGreedy.lean`](TwinPrimes/Dispersion/IncidenceAndGreedy.lean) | Horizontal incidence ceiling and greedy failure | `greedy` | `dispersion-incidence-and-greedy` |
 
 ## Verification
 
-The [archived catalogue](https://github.com/antoine-olivier/twin-primes/blob/663dbcab5220134e6dfa7bdfbfe212ddacc6182f/README.md) reports a successful build of `bb2abf2` on 11 December 2026. It covers 23 modules and 8,848 jobs. The report lists zero errors, warnings or uses of `sorryAx`.
+A local `lake build` on Lean `v4.34.0-rc2` (13 December 2026) compiled all 38 modules (`8,841` jobs) with zero errors, zero warnings, zero `sorry`, and zero `native_decide`. All 259 `#print axioms` checks (`201` original plus `58` across the 15 curated `Parity/`, `Sieve/`, and `Dispersion/` modules) reported only subsets of `propext`, `Classical.choice`, and `Quot.sound`.
 
-The 201 axiom checks reported only subsets of `propext`, `Classical.choice` and `Quot.sound`. The original log was not attached. [Repeat the build](CONTRIBUTING.md#reproduce-the-build) for the revision you use.
+The [archived catalogue](https://github.com/antoine-olivier/twin-primes/blob/663dbcab5220134e6dfa7bdfbfe212ddacc6182f/README.md) records the earlier 23-module build of `bb2abf2` (11 December 2026, `8,848` jobs, 201 axiom checks). [Repeat the build](CONTRIBUTING.md#reproduce-the-build) for the revision you use.
 
 ### Known errors in the archived catalogue
 

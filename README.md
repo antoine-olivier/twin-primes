@@ -59,7 +59,7 @@ Take two identical shifts, both zero. At 2, both indices point to a prime. How m
 ### Explore the evidence
 
 - [Research library](research/README.md) connects papers, calculations and limits of current methods.
-- [Lean index](MODULES.md) lists all 23 modules and the previous build report.
+- [Lean index](MODULES.md) lists all 38 modules and the latest build report.
 - [Reproduce the build](CONTRIBUTING.md#reproduce-the-build) and report a discrepancy.
 
 A checked implication can still depend on an open hypothesis. Read the theorem's inputs before using its conclusion.

@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Task guide](CONTRIBUTING.md) · [Review process](CONTRIBUTING.md#maintain-the-prompts)
 
-Last editorial review on 2026-12-12 UTC. Check open tasks before starting.
+Last editorial review on 2026-12-13 UTC. Check open tasks before starting.
 
 Choose one block and copy it in full. Use an assistant with repository access.
 If it needs the files, provide the public repository archive. Keep credentials private.
