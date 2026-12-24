@@ -5,7 +5,7 @@ import TwinPrimes.Reduction.SignedSum
 
 Les bornes de logarithmes (L(u) ≥ …) sont PROUVÉES ici (séries de Mathlib + `norm_num`).
 Seule l'intégrale I₃(u) (dilogarithmique, sans forme close dans Mathlib) reste une hypothèse
-numérique nommée `hI3num` (mpmath 30 chiffres : voir rapport).
+numérique nommée `hI3num` (vérifiée numériquement en haute précision externe).
 -/
 
 namespace TwinSp
@@ -62,9 +62,8 @@ theorem twin_primes_of_Wu_Sp_bound
   rw [e]
   linarith
 
-/-- **Instance Lichtman 2025 (Prop 6.3, κ = 3,36448), u = 3,86, δ = 0,0972.**
-(La note W8 écrit δ = 0,097235 : arrondi vers le haut, NON implique par Lean ; le seuil exact est
-0,0972342.) -/
+/-- **Instance Lichtman (Prop 6.3, arXiv:2109.02851, κ = 3,36448), u = 3,86, δ = 0,0972.**
+(Le seuil exact est 0,0972342 ; l'arrondi supérieur 0,097235 n'est pas certifié par Lean.) -/
 theorem twin_primes_of_Lichtman_Sp_bound
     (K : ℝ) (hK : 0 < K)
     (hBFI : HBFI K) (hPasc : HPasc K (193 / 50)) (hC3 : HC3 K (193 / 50) (10514 / 3125))

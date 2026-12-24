@@ -7,9 +7,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`).
 Tous les théorèmes menant à `∀ N, ∃ p > N, p.Prime ∧ (p + 2).Prime` sont des **réductions conditionnelles**
 aux hypothèses analytiques explicites (`hN`, `hLoss`, `heasy`, `hhard`, `hF`, `hBad`, `hCauchy`, `hM₀`) ;
-les chiffres marqués `(numérique, non formalisé)` proviennent de `verify_w40_exact.py` ou `results_w40_L09.json`.
+les chiffres marqués `(numérique, non formalisé)` proviennent de quadratures numériques externes non formalisées en Lean.
 
-1. **`W40-R1` (`W40-L09-05` — Réduction bilinéaire partielle renforcée en `u* = 9/2 = 4,50`)** :
+1. **`W40-R1` (Réduction bilinéaire partielle renforcée en `u* = 9/2 = 4,50`)** :
    - Borne logarithmique exacte `168915 / 100000 ≤ Lbound4 (9 / 2)` et `2 * log (603 / 397) < 8365 / 10000`.
    - `twin_primes_of_partial_bilinear_Wflat2_u450` : en déplaçant `Wflat2` de `u = 4,30` (`W33-R2`) à `u* = 4,50`
      sous `hN` (`Δ = 127/1000`), `hLoss` (`δ_loss ≤ 97950/100000`), `heasy` et `hhard`, la coupure du cœur dur
@@ -17,21 +17,20 @@ les chiffres marqués `(numérique, non formalisé)` proviennent de `verify_w40_
      au pire adversaire `CM-1+`), avec une marge au-dessus de `2 * log(3/2)` multipliée par `3,82×` en quadrature
      GL64 découpée au kink `t₁ = 0,25` (`4,90×` conservateur `Δ = 127/1000` ; `3,56×` MC `L09` ; numérique, non formalisé).
 
-2. **`W40-R2` (`W40-L09-03` — Identité cyclotomique octique entière `Ftwist8Octic` en `ℤ[ζ₈]`, zéro `√2`, `2 * Tw`)** :
+2. **`W40-R2` (Identité cyclotomique octique entière `Ftwist8Octic` en `ℤ[ζ₈]`, zéro `√2`, `2 * Tw`)** :
    - En coordonnées entières `χ(n) = a₀ + a₁ ζ₈ + a₂ ζ₈² + a₃ ζ₈³` (`ζ₈⁴ = -1`, `8` racines + `0`),
      `Ftwist8Octic a₀ a₁ a₂ a₃ n = (-a₀ n + a₂ n + a₃ n) * ∑_{d²<n} μ(d) - ∑_{1<d ∧ d²<n} μ(d) * (a₁ + a₂ + a₃)(n/d)` :
      - **`1 - Ftwist8Octic ≤ 2`** sur tout premier (`2 * Tw`) ;
      - **`1 - Ftwist8Octic = 0`** sur **`3/8`** (`24/64`) des semi-premiers `C₂` (`χ(q₂) ∈ {ζ₈, ζ₈², ζ₈³}`) ;
      - **`1 - Ftwist8Octic = 0`** sur **`100 %`** des `22/22` états à `0` et `1` exception sur `C₃,bal` (zéro erreur `O(δ)`) ;
      - **`1 - Ftwist8Octic = 0`** à `0` exception sur `C₃,split` (`Ftwist8Octic_triprime_split`) ;
-     - Seuil symétrique pur 2-symboles en `u = 4,99` : **`31,115 %`** (numérique, non formalisé, calculé dans
-       `verify_w40_exact.py`, distinct de la forme harmonique complète d'ordre 2 `W40-L09-03` à `33,731 %` lue
-       depuis `results_w40_L09.json`) ;
+     - Seuil symétrique pur 2-symboles en `u = 4,99` : **`31,115 %`** (numérique, non formalisé, distinct
+       de la forme harmonique complète d'ordre 2 à `33,731 %`, également numérique et non formalisée) ;
      - Inégalité universelle `Npos ≤ SFtwist8Octic + SFtwist8OcticBad + 2 * Tw` et réduction conditionnelle `H₁ = 2`
-       à `u = 4,65` sous `hN, hF, hBad` (`budget 1,984`, marge `m ≥ 10⁻⁵`, sans `λ` ni `HC3` ; note de modélisation
-       externe à Lean : la règle `U5` interdit d'attribuer un zéro de Siegel réel à un caractère complexe `m ≥ 3`).
+       à `u = 4,65` sous `hN, hF, hBad` (`budget 1,984`, marge `m ≥ 10⁻⁵`, sans `λ` ni `HC3` ; note analytique
+       externe à Lean : un caractère complexe d'ordre `m ≥ 3` n'admet pas de zéro de Siegel réel).
 
-3. **`W40-R3` (`W40-L02-02` + `W40-G1` — Identité exacte de Cauchy pondérée par `(1 - s)^m` & réduction conditionnelle `H₁ = 2`)** :
+3. **`W40-R3` (Identité exacte de Cauchy pondérée par `(1 - s)^m` & réduction conditionnelle `H₁ = 2`)** :
    - Pour tout polynôme abstrait `P(s) = ∑_{k ≤ d} a_k s^k`, tout entier `m` et tout `K > d + m`,
      `(1 / K) * ∑_{j < K} (1 - ω_K^j)^m * P(ω_K^j) = a_0` exactement (où `ω_K = exp(2πi/K)`), annulant le pôle
      prétentieux `s = 1` à l'ordre `m` tout en extrayant exactement le terme constant `a_0`.
@@ -39,7 +38,7 @@ les chiffres marqués `(numérique, non formalisé)` proviennent de `verify_w40_
      (`(a x 0).re = Sp (193/50) x - M₀ x`), un contrôle `hM₀` + `hCauchy` (modélisant `F_Z - M_Z` hors Lean)
      avec `δ_M + δ_E ≤ 224/1000` implique conditionnellement `H₁ = 2`.
 
-4. **`W40-R4` (`W40-L02-04` — Lemme algébrique de dilution par Buchstab signé)** :
+4. **`W40-R4` (Lemme algébrique de dilution par Buchstab signé)** :
    - Identité algébrique définitionnelle : sous `S_z = S_Z + S_mid` et `S_CM_z = N_Z + S_mid`, le rapport
      `((S_CM_z - S_z) / N_z) / (E / N_z)` vaut `(N_Z - S_Z) / E`, indépendant de `z` et `N_z`.
 

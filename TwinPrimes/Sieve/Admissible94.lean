@@ -3,10 +3,9 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.NormNum.Prime
 
 /-!
-# Strict98 — Géométrie admissible `k = 23`, diamètre `94` (`H₁ ≤ 94 < 98 < 100`)
+# Géométrie admissible `k = 23`, diamètre `94` (`H(23) = 94`)
 
-Brique Lean 4 pure (`0 sorry`, `0` axiome externe) pour la campagne `strict98` / `cross94` :
-le 23-uplet exact issu de `waves/2026-12-17-strict98/strict.py` :
+Brique Lean 4 pure (`0 sorry`, `0` axiome externe) vérifiant le 23-uplet admissible minimal de diamètre `94` :
 `H23 = [0, 4, 10, 12, 18, 22, 24, 28, 34, 40, 42, 48, 52, 54, 60, 64, 70, 78, 82, 84, 88, 90, 94]`.
 
 Résultats vérifiés :
@@ -19,7 +18,7 @@ Résultats vérifiés :
 
 namespace TwinPrimes.Sieve
 
-/-- Le 23-uplet admissible de diamètre `94` (`strict98` / `cross94`). -/
+/-- Le 23-uplet admissible minimal de diamètre `94`. -/
 def h23List : List ℕ :=
   [0, 4, 10, 12, 18, 22, 24, 28, 34, 40, 42, 48, 52, 54, 60, 64, 70, 78, 82, 84, 88, 90, 94]
 

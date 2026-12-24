@@ -1,9 +1,9 @@
 import Mathlib
 
 /-!
-# Réduction « borne sur S_p ⟹ infinité de premiers jumeaux » (piste T3, W12)
+# Réduction « borne sur S_p ⟹ infinité de premiers jumeaux »
 
-Source : `THEOREM-UNCONDITIONAL-SP-H12.md` (note W8).  Aucun `axiom`, aucun `sorry`.
+Aucun `axiom`, aucun `sorry`.
 Les résultats analytiques cités sont des hypothèses nommées (binders) des théorèmes.
 
 * `Npos u x`  : #{p ≤ x premier : P⁻(p+2) ≥ x^{1/u}}
@@ -178,18 +178,18 @@ lemma Pi2_tendsto {K : ℝ} (hK : 0 < K) : Tendsto (Pi2 K) atTop atTop := by
 /-! ## Hypothèses analytiques nommées (aucune n'est un `axiom`) -/
 
 /-- H1 (BFI 1986 Thm 10 + crible linéaire, `z₁ = x^{1/7}`) : liminf N(7)/Π₂ ≥ 7/2 · log 3.
-Statut : reformulation du résultat publié (valeur f(4) = e^γ log 3 / 2 prise de la note W8). -/
+Statut : hypothèse analytique nommée (valeur f(4) = e^γ log 3 / 2). -/
 def HBFI (K : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, (7 / 2 * Real.log 3 - ε) * Pi2 K x ≤ Npos 7 x
 
 /-- H2 (Pascadi 2505.00653 Thm 5.4 `thm:primes-ls-weights` sommé + intégration F(s)=2e^γ/s) :
-limsup Diff(u)/Π₂ ≤ 4 log 2 + 2 log(3/(2u-5)). Statut : reformulation (preuve papier W8). -/
+limsup Diff(u)/Π₂ ≤ 4 log 2 + 2 log(3/(2u-5)). Statut : hypothèse analytique nommée. -/
 def HPasc (K u : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop,
     Diff u x ≤ (4 * Real.log 2 + 2 * Real.log (3 / (2 * u - 5)) + ε) * Pi2 K x
 
 /-- H3 (Wu 2004 Lemme 7 : κ = 7/2 ; Lichtman Prop 6.3 : κ = 3.36448) : limsup C3(u)/Π₂ ≤ κ I₃(u).
-Statut : reformulation (le résultat publié porte sur {p₁p₂p₃ − 2}, ici sur C3 ; voir rapport). -/
+Statut : hypothèse analytique nommée (le résultat publié porte sur {p₁p₂p₃ − 2}, ici formulé sur C3). -/
 def HC3 (K u κ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, C3 u x ≤ (κ * I3 u + ε) * Pi2 K x
 

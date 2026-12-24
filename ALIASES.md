@@ -4,7 +4,7 @@
 
 Older notes and commits call these modules `TwinPrimesW41` and similar. The number counted research batches. It did not say what the module proves.
 
-Each module now has a name that describes its result. The path follows the name, so `TwinPrimes.Bilinear.CauchyHardCore` lives in `TwinPrimes/Bilinear/CauchyHardCore.lean`. All declarations stay in the `TwinSp` namespace, so theorem names did not change.
+Each module now has a name that describes its result. The path follows the name, so `TwinPrimes.Bilinear.CauchyHardCore` lives in `TwinPrimes/Bilinear/CauchyHardCore.lean`. Declarations in the 23 original modules stay in the `TwinSp` namespace; the 16 newer modules under `Parity/`, `Sieve/`, and `Dispersion/` live in `TwinPrimes.<Family>.<Module>` (or `TwinPrimes.Sieve` for `Admissible94.lean`).
 
 Each name starts with a family.
 
@@ -16,6 +16,9 @@ Each name starts with a family.
 | `FTwist` | Twisted identities of order 2, 4 and 6 |
 | `Flipper` | Positive weights for bounded gaps with 23, 37 and 38 shifts |
 | `Bilinear` | Bilinear reductions, Cauchy identities and parity |
+| `Parity` | Finite matrix, carry-square, block and residue parity obstructions |
+| `Sieve` | Ternary-cone certificates, prefix-width cuts, overlap price and admissible 23-tuple |
+| `Dispersion` | Four-size factor assignment obstruction and horizontal incidence ceilings |
 
 | Old module | Current module |
 | --- | --- |

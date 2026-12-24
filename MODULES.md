@@ -44,12 +44,13 @@ For the 38 shifts, read the [geometry requirements](research/gaps.md#from-176-to
 | [`TwinPrimes/Sieve/AngularInverse.lean`](TwinPrimes/Sieve/AngularInverse.lean) | Three-colour combinatorial inversion | `recover` | `sieve-angular-inverse` |
 | [`TwinPrimes/Sieve/OverlapPrice.lean`](TwinPrimes/Sieve/OverlapPrice.lean) | Overlap price transition and repair budget | `transition` | `sieve-overlap-price` |
 | [`TwinPrimes/Sieve/FiveSteps.lean`](TwinPrimes/Sieve/FiveSteps.lean) | Five-step Type II dispersion ceiling | `frontier` | `sieve-five-steps` |
+| [`TwinPrimes/Sieve/Admissible94.lean`](TwinPrimes/Sieve/Admissible94.lean) | Admissible 23-tuple of diameter 94 | `h23List_admissible` | `sieve-admissible-94` |
 | [`TwinPrimes/Dispersion/FourSizesObstruction.lean`](TwinPrimes/Dispersion/FourSizesObstruction.lean) | Exhaustive four-size assignment obstruction | `obstructionFirst` | `dispersion-four-sizes-obstruction` |
 | [`TwinPrimes/Dispersion/IncidenceAndGreedy.lean`](TwinPrimes/Dispersion/IncidenceAndGreedy.lean) | Horizontal incidence ceiling and greedy failure | `greedy` | `dispersion-incidence-and-greedy` |
 
 ## Verification
 
-A local `lake build` on Lean `v4.34.0-rc2` (13 December 2026) compiled all 38 modules (`8,841` jobs) with zero errors, zero warnings, zero `sorry`, and zero `native_decide`. All 259 `#print axioms` checks (`201` original plus `58` across the 15 curated `Parity/`, `Sieve/`, and `Dispersion/` modules) reported only subsets of `propext`, `Classical.choice`, and `Quot.sound`.
+A local `lake build` on Lean `v4.34.0-rc2` (13 December 2026) compiled the 38 modules present at that revision (`8,841` jobs) with zero errors, zero warnings, zero `sorry`, and zero `native_decide`. The repository now contains **39** modules (`TwinPrimes/Sieve/Admissible94.lean` added afterward, `0` `#print axioms`). Across the 38 modules with axiom checks, all **263** `#print axioms` checks (`201` original plus `62` across the 15 curated `Parity/`, `Sieve/`, and `Dispersion/` modules) reported only subsets of `propext`, `Classical.choice`, and `Quot.sound`.
 
 The [archived catalogue](https://github.com/antoine-olivier/twin-primes/blob/663dbcab5220134e6dfa7bdfbfe212ddacc6182f/README.md) records the earlier 23-module build of `bb2abf2` (11 December 2026, `8,848` jobs, 201 axiom checks). [Repeat the build](CONTRIBUTING.md#reproduce-the-build) for the revision you use.
 

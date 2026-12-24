@@ -48,7 +48,7 @@ Can a bound on a signed sum force infinitely many twin primes? Can a weighted co
 | Question | Start with | What you can do |
 | --- | --- | --- |
 | [Twin primes](research/twins.md) | A bound on the signs of sifted numbers | Check the normalization of a published estimate |
-| [Bounded gaps](research/gaps.md) | Two prime shifts in a finite set | Prove when their distance is at most 174 |
+| [Bounded gaps](research/gaps.md) | Two prime shifts in a finite set | Prove the finite distance bound (at most 174) under explicit geometric hypotheses |
 
 ### Try a counterexample first
 
@@ -59,7 +59,7 @@ Take two identical shifts, both zero. At 2, both indices point to a prime. How m
 ### Explore the evidence
 
 - [Research library](research/README.md) connects papers, calculations and limits of current methods.
-- [Lean index](MODULES.md) lists all 38 modules and the latest build report.
+- [Lean index](MODULES.md) lists all 39 modules and the latest build report.
 - [Reproduce the build](CONTRIBUTING.md#reproduce-the-build) and report a discrepancy.
 
 A checked implication can still depend on an open hypothesis. Read the theorem's inputs before using its conclusion.

@@ -21,7 +21,7 @@ Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Clas
    `∑_{n ∈ I} W n * (1 - λ(n, 0) * λ(n, 37)) * (∑_{i : Fin 38} 1_P(n + H i) - 1) > 0`,
    il existe `n ∈ I` et une paire de premiers distincts `(i, j)` **différente de `{0, 37}`**.
 
-   **Portée (relecture hostile Astra 6.2, 2026-12-11)** : c'est un énoncé sur un ensemble **fini** `I`
+   **Portée et limites** : c'est un énoncé sur un ensemble **fini** `I`
    et pour **un** `n`. Il ne démontre pas `H₁ ≤ 174` : cela exigerait (a) une infinité de tels `n`
    (`I = I(N)` avec `N → ∞` et positivité de la somme pour tout `N`, hypothèse analytique non
    formalisée ici), et (b) sur `H`, `H 37 - H 0 = 176` avec `H` strictement croissante et écarts
