@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "20b0636b039c7d588c40dacec8f3f9468bf368e3a9f371d81fc4300c66974e5a",
+  "corpus_sha256": "238e3bdb943ea10c4b901b12527986fd5b4da4c50426187da5a97a1bf66adeb3",
   "summary": {
-    "module_count": 145,
+    "module_count": 147,
     "domain_count": 15,
-    "theorem_count": 944,
-    "lemma_count": 245,
-    "structure_count": 32,
-    "def_count": 589,
-    "print_axioms_count": 760,
+    "theorem_count": 970,
+    "lemma_count": 253,
+    "structure_count": 33,
+    "def_count": 606,
+    "print_axioms_count": 786,
     "hygiene": {
       "status": "pass",
       "sorry_count": 0,
@@ -149,12 +149,12 @@
     },
     {
       "domain": "ParityBarriers",
-      "module_count": 20,
-      "theorem_count": 102,
-      "lemma_count": 24,
-      "structure_count": 0,
-      "def_count": 63,
-      "print_axioms_count": 83,
+      "module_count": 22,
+      "theorem_count": 128,
+      "lemma_count": 32,
+      "structure_count": 1,
+      "def_count": 80,
+      "print_axioms_count": 109,
       "modules": [
         "TwinPrimes/ParityBarriers/BlockRigidity.lean",
         "TwinPrimes/ParityBarriers/CarrySquare.lean",
@@ -169,6 +169,8 @@
         "TwinPrimes/ParityBarriers/PartitionMass.lean",
         "TwinPrimes/ParityBarriers/Rank4DivisorTest.lean",
         "TwinPrimes/ParityBarriers/Rank4ThresholdCert.lean",
+        "TwinPrimes/ParityBarriers/Rank5LowerBound.lean",
+        "TwinPrimes/ParityBarriers/RankKPeelingBound.lean",
         "TwinPrimes/ParityBarriers/SevenBands.lean",
         "TwinPrimes/ParityBarriers/SignedResidues.lean",
         "TwinPrimes/ParityBarriers/SignedTrees.lean",
@@ -3062,6 +3064,171 @@
         ],
         "combines_with": [
           "TwinPrimes.ParityBarriers.Rank4DivisorTest",
+          "TwinPrimes.ParityBarriers.ParityObstruction"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/Rank5LowerBound.lean",
+      "module": "TwinPrimes.ParityBarriers.Rank5LowerBound",
+      "domain": "ParityBarriers",
+      "sha256": "d7dac9308bc1478857847dd4eb34a1864280c12f62de9e503a43cbe5fd9ecb48",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "counts": {
+        "theorem": 14,
+        "lemma": 3,
+        "structure": 0,
+        "def": 14,
+        "print_axioms": 13
+      },
+      "main_declarations": [
+        "inv_prod_ge_supporting_hyperplane",
+        "inv_prod_ge_supporting_hyperplane_3",
+        "inv_prod_ge_supporting_hyperplane_4",
+        "inv_prod_ge_supporting_hyperplane_5",
+        "g8Terms",
+        "isStrictlySorted",
+        "isPairwiseDisjoint",
+        "g8ValidPartition",
+        "g8RankSum",
+        "isSublist",
+        "sublists",
+        "properNonemptySublists",
+        "g8DivCoeff",
+        "bitCount",
+        "isInvisibleDiv",
+        "g8AllProperDivisors",
+        "maskWeight",
+        "divWeight",
+        "gadget_g8_structure",
+        "gadget_g8_erasure_balance",
+        "gadget_g8_visible_divisors_cancel",
+        "g8_invisible_div_gt_five_eighths",
+        "gadget_g8_le_five_eighths_cancel",
+        "rank5_five_eighths_erasure_gt_one",
+        "rank5_rescaling_strict_positivity",
+        "delta3_load_le_one",
+        "delta5_bands_le_one"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "reduction",
+        "status": "verified",
+        "requires": [
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Algebra.BigOperators.Fin",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Ring"
+        ],
+        "provides": [
+          "inv_prod_ge_supporting_hyperplane",
+          "inv_prod_ge_supporting_hyperplane_3",
+          "inv_prod_ge_supporting_hyperplane_4",
+          "inv_prod_ge_supporting_hyperplane_5",
+          "gadget_g8_structure",
+          "gadget_g8_erasure_balance",
+          "gadget_g8_visible_divisors_cancel",
+          "g8_invisible_div_gt_five_eighths",
+          "gadget_g8_le_five_eighths_cancel",
+          "rank5_five_eighths_erasure_gt_one",
+          "rank5_rescaling_strict_positivity",
+          "delta3_load_le_one",
+          "delta5_bands_le_one"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.Rank4DivisorTest",
+          "TwinPrimes.ParityBarriers.Rank4ThresholdCert",
+          "TwinPrimes.ParityBarriers.ParityObstruction"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/RankKPeelingBound.lean",
+      "module": "TwinPrimes.ParityBarriers.RankKPeelingBound",
+      "domain": "ParityBarriers",
+      "sha256": "bcf85b9b385db566051b51479a5a508935a6858a7646e71ab0f0a099bc0cca7c",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Order.Interval.Finset.Fin",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "counts": {
+        "theorem": 12,
+        "lemma": 5,
+        "structure": 1,
+        "def": 3,
+        "print_axioms": 13
+      },
+      "main_declarations": [
+        "InSimplex",
+        "InOrderedSimplex",
+        "exists_coord_ge_inv_rank",
+        "exists_visible_codim1_divisor",
+        "smaller_rank_no_proper_divisor_of_card",
+        "smaller_rank_no_divisor_sum_lt_one",
+        "smaller_rank_no_visible_divisor_of_card",
+        "strictMono_eq_of_map_univ_eq",
+        "codim1_divisor_unique",
+        "eq_const_one_of_inSimplex_one",
+        "SignedRankConfig",
+        "divMarginal",
+        "peeling_high_ranks_vanish",
+        "peeling_no_rank1_erasure",
+        "peeling_kernel_trivial",
+        "peeling_excludes_quadratic_rate",
+        "symmetricPoint_inSimplex",
+        "symmetric_point_codim1_invisible"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "obstruction",
+        "status": "verified",
+        "requires": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Algebra.Order.Field.Basic",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Data.Finset.Powerset",
+          "Mathlib.Data.Fintype.BigOperators",
+          "Mathlib.Order.Interval.Finset.Fin",
+          "Mathlib.Tactic.Linarith"
+        ],
+        "provides": [
+          "InSimplex",
+          "InOrderedSimplex",
+          "exists_coord_ge_inv_rank",
+          "exists_visible_codim1_divisor",
+          "smaller_rank_no_proper_divisor_of_card",
+          "smaller_rank_no_divisor_sum_lt_one",
+          "smaller_rank_no_visible_divisor_of_card",
+          "strictMono_eq_of_map_univ_eq",
+          "codim1_divisor_unique",
+          "eq_const_one_of_inSimplex_one",
+          "SignedRankConfig",
+          "divMarginal",
+          "peeling_high_ranks_vanish",
+          "peeling_no_rank1_erasure",
+          "peeling_kernel_trivial",
+          "peeling_excludes_quadratic_rate",
+          "symmetricPoint_inSimplex",
+          "symmetric_point_codim1_invisible"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.MobiusDegreeObstruction",
+          "TwinPrimes.ParityBarriers.Rank4DivisorTest",
+          "TwinPrimes.ParityBarriers.Rank5LowerBound",
           "TwinPrimes.ParityBarriers.ParityObstruction"
         ]
       },

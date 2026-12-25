@@ -29,11 +29,13 @@ against the Möbius function `μ_{Π_K}(⊥, ·)` of the partition lattice `Π_K
    `mobiusBot : Π_K → ℤ` (with `mobiusBot ⊥ = 1`), every `r`-tuple of divisors and every
    weighted `r`-linear divisor functional pairs to `0` against `μ_{Π_K}(⊥, ·)` whenever
    `2 ^ r < K`.
-4. **Rank-5 quadratic sieve obstruction (`quadratic_sieve_blind_to_rank5`,
+4. **Rank-5 quadratic divisor obstruction (`quadratic_sieve_blind_to_rank5`,
    `quadratic_sieve_functional_blind_to_rank5`)**: since `2 ^ 2 = 4 < 5`, any pair of
    divisors `(S₁, S₂)` induces a partition `σ(S₁, S₂) > ⊥` that cannot separate the 5
-   prime factors of `Π_5`, and every quadratic divisor form (including Selberg `Λ²`
-   sieves) evaluates to `0` against `μ_{Π_5}(⊥, ·)`.
+   prime factors of `Π_5`, and every `π`-independent (size-only) quadratic divisor form
+   (such as `τ_{≤θ}(n)²`) evaluates to `0` against `μ_{Π_5}(⊥, ·)`. Note: Selberg `Λ²`
+   weights carry the quotient Möbius sign `(-1)^{|blocks_π(S)|}` which depends on `π`
+   and are outside this class.
 
 Scope: 100% finite combinatorics on `Setoid (Fin K)`; zero analytic assumptions,
 `0 sorry`, `0 native_decide`, standard axioms only.
@@ -243,7 +245,7 @@ theorem mobiusBot_unique {P : Type*} [Fintype P] [PartialOrder P] [OrderBot P]
     (hf : ∀ σ : P, ∑ π ∈ lowerSet σ, f π = if σ = ⊥ then 1 else 0) :
     f = mobiusBot := by
   funext σ
-  refine WellFounded.induction wf_lt_finite σ fun σ ih => ?_
+  refine WellFounded.induction (C := fun τ => f τ = mobiusBot τ) wf_lt_finite σ fun σ ih => ?_
   have h1 := hf σ
   have h2 := sum_mobiusBot_lowerSet σ
   rw [lowerSet_eq_insert_strictLowerSet, Finset.sum_insert (self_notMem_strictLowerSet σ)] at h1 h2
@@ -251,7 +253,7 @@ theorem mobiusBot_unique {P : Type*} [Fintype P] [PartialOrder P] [OrderBot P]
     refine Finset.sum_congr rfl fun τ hτ => ?_
     exact ih τ (Finset.mem_filter.mp hτ).2
   rw [hsum] at h1
-  exact add_right_cancel (h1.trans h2.symm)
+  omega
 
 /-- For any non-discrete partition `σ ≠ ⊥` in `Π_K`, the Möbius sum over all
 refinements `π ≤ σ` vanishes identically. -/
@@ -374,12 +376,12 @@ theorem quadratic_sieve_blind_to_rank5 (S₁ S₂ : Finset (Fin 5)) :
     exact ⟨i, j, hij, h0, h1⟩
   · exact r_linear_divisor_vanishes_on_mobius hlt (pairFamily S₁ S₂) σ le_rfl
 
-/-- **Selberg `Λ²` / arbitrary quadratic sieve functional blindness on `Π_5`**:
-For any commutative ring `R` and any quadratic divisor weight
-`w : Finset (Fin 5) → Finset (Fin 5) → R` (in particular any Selberg `Λ²` weight
-`w S₁ S₂ = λ S₁ * λ S₂`), the quadratic divisor form
+/-- **Arbitrary `π`-independent (size-only) quadratic divisor functional blindness on `Π_5`**:
+For any commutative ring `R` and any `π`-independent quadratic divisor weight
+`w : Finset (Fin 5) → Finset (Fin 5) → R` (e.g. `τ_{≤θ}(n)²` or any size-only pair
+weight), the quadratic divisor form
 `Q(π) = ∑_{S₁, S₂} 1_{S₁, S₂ block-unions of π} · w S₁ S₂` pairs to `0` against
-`μ_{Π_5}(⊥, ·)`. -/
+`μ_{Π_5}(⊥, ·)`. (Weights carrying `μ(d)` depend on `|blocks_π(S)|` and are excluded.) -/
 theorem quadratic_sieve_functional_blind_to_rank5 {R : Type*} [CommRing R]
     (w : Finset (Fin 5) → Finset (Fin 5) → R) :
     ∑ π : Setoid (Fin 5),

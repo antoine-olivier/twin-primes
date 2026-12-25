@@ -30,7 +30,7 @@ Scope: pure real algebraic identities and inequalities; zero analytic hypotheses
 @role reduction
 @status verified
 @requires Mathlib.Data.Real.Basic, Mathlib.Tactic.Linarith, Mathlib.Tactic.Ring, Mathlib.Tactic.NormNum
-@provides m2Psi, lowSigma, psiPlus, psiMinus, conjugateFormPointwise, conjugateFormBilateral, conjugate_c3c3_vanishes_iff, conjugate_L23_pointwise_identity, conjugate_L23_pointwise_le_N, conjugate_L23_self_le_sq, conjugate_L23_bilateral_identity, conjugate_L23_bilateral_le_N
+@provides m2Psi, lowSigma, psiPlus, psiMinus, conjugateFormPointwise, conjugateFormBilateral, psiPlus_eq, psiMinus_eq, conjugate_c3c3_vanishes_iff, conjugate_L23_pointwise_identity, conjugate_L23_pointwise_le_N, conjugate_L23_self_le_sq, conjugate_L23_bilateral_identity, conjugate_L23_bilateral_le_N, bilateral_five_ninths_S2_le_N
 @combines-with TwinPrimes.ParityBarriers.ParityObstruction, TwinPrimes.ParityBarriers.MobiusDegreeObstruction
 -/
 
@@ -45,21 +45,21 @@ def lowSigma (_P C2_bas _C2_haut C3 : ℝ) : ℝ :=
   C2_bas + 3 * C3
 
 /-- Upper conjugate operator `Ψ_+ = Ψ + (2/3) Σ = P + (2/3) C2_bas` (`C3`-free). -/
-def psiPlus (P C2_bas C2_haut C3 : ℝ) : ℝ :=
+noncomputable def psiPlus (P C2_bas C2_haut C3 : ℝ) : ℝ :=
   m2Psi P C2_bas C2_haut C3 + (2 / 3 : ℝ) * lowSigma P C2_bas C2_haut C3
 
 /-- Lower conjugate operator `Ψ_- = Ψ - (2/3) Σ = P - (2/3) C2_bas - 4 C3`. -/
-def psiMinus (P C2_bas C2_haut C3 : ℝ) : ℝ :=
+noncomputable def psiMinus (P C2_bas C2_haut C3 : ℝ) : ℝ :=
   m2Psi P C2_bas C2_haut C3 - (2 / 3 : ℝ) * lowSigma P C2_bas C2_haut C3
 
 /-- Symmetrized conjugate bilinear form `L_{2/3}` evaluated pointwise on two 4-tuples
 `(P, C2_bas, C2_haut, C3)` and `(P', C2_bas', C2_haut', C3')`. -/
-def conjugateFormPointwise (P C2_bas C2_haut C3 P' C2_bas' C2_haut' C3' : ℝ) : ℝ :=
+noncomputable def conjugateFormPointwise (P C2_bas C2_haut C3 P' C2_bas' C2_haut' C3' : ℝ) : ℝ :=
   (psiPlus P C2_bas C2_haut C3 * psiMinus P' C2_bas' C2_haut' C3'
    + psiMinus P C2_bas C2_haut C3 * psiPlus P' C2_bas' C2_haut' C3') / 2
 
 /-- Summed correlation form `L_{2/3} = [Ψ, Ψ] - (4/9) [Σ, Σ]` on bilateral correlations. -/
-def conjugateFormBilateral (N C2bC2b PC3 C3P C2bC3 C3C2b C3C3 : ℝ) : ℝ :=
+noncomputable def conjugateFormBilateral (N C2bC2b PC3 C3P C2bC3 C3C2b C3C3 : ℝ) : ℝ :=
   (N - 2 * PC3 - 2 * C3P + 4 * C3C3)
   - (4 / 9 : ℝ) * (C2bC2b + 3 * C2bC3 + 3 * C3C2b + 9 * C3C3)
 
@@ -110,7 +110,12 @@ theorem conjugate_L23_pointwise_le_N
     (hP' : 0 ≤ P') (hC2b' : 0 ≤ C2_bas') (_hC2h' : 0 ≤ C2_haut') (hC3' : 0 ≤ C3') :
     conjugateFormPointwise P C2_bas C2_haut C3 P' C2_bas' C2_haut' C3' ≤ P * P' := by
   rw [conjugate_L23_pointwise_identity]
-  nlinarith
+  have h1 : 0 ≤ C2_bas * C2_bas' := mul_nonneg hC2b hC2b'
+  have h2 : 0 ≤ P * C3' := mul_nonneg hP hC3'
+  have h3 : 0 ≤ C3 * P' := mul_nonneg hC3 hP'
+  have h4 : 0 ≤ C2_bas * C3' := mul_nonneg hC2b hC3'
+  have h5 : 0 ≤ C3 * C2_bas' := mul_nonneg hC3 hC2b'
+  linarith
 
 /-- Self-paired specialization on a single nonnegative tuple `(P, C2_bas, C2_haut, C3) ∈ ℝ_{≥ 0}^4`:
 `L_{2/3} ≤ P²` with zero `C3²` term. -/
@@ -119,7 +124,8 @@ theorem conjugate_L23_self_le_sq
     (hP : 0 ≤ P) (hC2b : 0 ≤ C2_bas) (hC2h : 0 ≤ C2_haut) (hC3 : 0 ≤ C3) :
     conjugateFormPointwise P C2_bas C2_haut C3 P C2_bas C2_haut C3 ≤ P ^ 2 := by
   have h := conjugate_L23_pointwise_le_N hP hC2b hC2h hC3 hP hC2b hC2h hC3
-  nlinarith
+  have hsq : P * P = P ^ 2 := (sq P).symm
+  linarith
 
 /-! ### Summed bilateral correlation form `L_{2/3} ≤ N` -/
 
@@ -143,6 +149,20 @@ theorem conjugate_L23_bilateral_le_N
   rw [conjugate_L23_bilateral_identity]
   linarith
 
+/-- **Five-ninths `S2` lower bound (`N ≥ (5/9) S2 - (S1 - S0)`, zero `[C3, C3]` and zero `S2_bas`)**:
+on `D_{0.29}` where `ν ∈ {0, 1, 3}`, `9 (S1 - S0 + N) - 5 S2 = 4 C2C2 + 18 (PC3 + C3P) + 12 (C2C3 + C3C2) ≥ 0`.
+Any twin-free model (`N = 0`) matching `(S0, S1)` obeys `S2 ≤ (9/5)(S1 - S0)`. -/
+theorem bilateral_five_ninths_S2_le_N
+    (N PC2 C2P C2C2 PC3 C3P C2C3 C3C2 C3C3 : ℝ)
+    (hC2C2 : 0 ≤ C2C2) (hPC3 : 0 ≤ PC3) (hC3P : 0 ≤ C3P)
+    (hC2C3 : 0 ≤ C2C3) (hC3C2 : 0 ≤ C3C2) :
+    let S0 := N + PC2 + C2P + C2C2 + PC3 + C3P + C2C3 + C3C2 + C3C3
+    let S1 := PC2 + C2P + 2 * C2C2 + 3 * PC3 + 3 * C3P + 4 * C2C3 + 4 * C3C2 + 6 * C3C3
+    let S2 := C2C2 + 3 * C2C3 + 3 * C3C2 + 9 * C3C3
+    (5 / 9 : ℝ) * S2 - (S1 - S0) ≤ N := by
+  dsimp only
+  linarith
+
 #print axioms psiPlus_eq
 #print axioms psiMinus_eq
 #print axioms conjugate_c3c3_vanishes_iff
@@ -151,5 +171,6 @@ theorem conjugate_L23_bilateral_le_N
 #print axioms conjugate_L23_self_le_sq
 #print axioms conjugate_L23_bilateral_identity
 #print axioms conjugate_L23_bilateral_le_N
+#print axioms bilateral_five_ninths_S2_le_N
 
 end TwinPrimes.ParityBarriers.ConjugateBilateral
