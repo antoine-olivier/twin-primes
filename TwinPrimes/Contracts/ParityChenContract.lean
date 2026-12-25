@@ -10,6 +10,13 @@ Canonical interface structures for parity obstructions and Chen shifted semiprim
 - `ChenLowerCert`: shifted-semiprime (`p + 2 ∈ P₂`) lower bound and parity-breaking credit.
 
 No heavy proofs or domain-folder imports appear here.
+
+@domain Contracts
+@role contract
+@status verified
+@requires Mathlib.Data.Real.Basic, Mathlib.Tactic
+@provides ParityBarrierSpec, ThreeFamilyWeightSpec, ChenLowerCert
+@combines-with TwinPrimes.Targets.ParityChenTarget, TwinPrimes.ParityBarriers.ParityObstruction, TwinPrimes.ParityBarriers.ThreeFamilyWeight, TwinPrimes.ChenSemiprimes.PascadiReturn
 -/
 
 namespace TwinPrimes.Contracts.ParityChen

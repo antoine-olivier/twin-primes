@@ -24,25 +24,53 @@ name = "TwinPrimesTargets"
 globs = ["TwinPrimes.Targets.+"]
 
 [[lean_lib]]
-name = "TwinPrimesUpper"
-globs = ["TwinPrimes.Upper.+"]
+name = "TwinPrimesTwinUpperBound"
+globs = ["TwinPrimes.TwinUpperBound.+"]
 
 [[lean_lib]]
-name = "TwinPrimesShortGaps"
-globs = ["TwinPrimes.ShortGaps.+"]
+name = "TwinPrimesShortGapFrequency"
+globs = ["TwinPrimes.ShortGapFrequency.+"]
 
 [[lean_lib]]
-name = "TwinPrimesGaps"
-globs = ["TwinPrimes.Gaps.+"]
+name = "TwinPrimesGapInteriors"
+globs = ["TwinPrimes.GapInteriors.+"]
 
 [[lean_lib]]
-name = "TwinPrimesChen"
-globs = ["TwinPrimes.Chen.+"]
+name = "TwinPrimesChenSemiprimes"
+globs = ["TwinPrimes.ChenSemiprimes.+"]
 
 [[lean_lib]]
-name = "TwinPrimesParity"
-globs = ["TwinPrimes.Parity.+"]
+name = "TwinPrimesParityBarriers"
+globs = ["TwinPrimes.ParityBarriers.+"]
 
 [[lean_lib]]
-name = "TwinPrimesSieve"
-globs = ["TwinPrimes.Sieve.+"]
+name = "TwinPrimesBoundedGapSieve"
+globs = ["TwinPrimes.BoundedGapSieve.+"]
+
+[[lean_lib]]
+name = "TwinPrimesSignedSumReduction"
+globs = ["TwinPrimes.SignedSumReduction.+"]
+
+[[lean_lib]]
+name = "TwinPrimesBilinearCauchy"
+globs = ["TwinPrimes.BilinearCauchy.+"]
+
+[[lean_lib]]
+name = "TwinPrimesDispersionBounds"
+globs = ["TwinPrimes.DispersionBounds.+"]
+
+[[lean_lib]]
+name = "TwinPrimesFlipperWeights"
+globs = ["TwinPrimes.FlipperWeights.+"]
+
+[[lean_lib]]
+name = "TwinPrimesTwistedWeights"
+globs = ["TwinPrimes.TwistedWeights.+"]
+
+[[lean_lib]]
+name = "TwinPrimesWFlatWeights"
+globs = ["TwinPrimes.WFlatWeights.+"]
+
+[[lean_lib]]
+name = "TwinPrimesAlgebraicGeometry"
+globs = ["TwinPrimes.AlgebraicGeometry.+"]

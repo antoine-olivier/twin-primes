@@ -1,8 +1,10 @@
-"""Deterministic zero-drift Lean 4 atlas and hygiene checker.
+"""Deterministic zero-drift Lean 4 atlas and hygiene checker (v2).
 
 Scans all ``TwinPrimes/**/*.lean`` modules, enforces strict repository hygiene
 (no ``sorry`` outside comments, no ``axiom`` declarations, no ``native_decide``,
-no local filesystem paths), and generates ``MODULES.md`` and ``public-index.json``.
+no local filesystem paths, and in ``--check`` mode no AI model names in Lean
+filenames), parses optional Zone-1 module metadata tags from leading ``/-! ... -/``
+docstrings, and generates ``MODULES.md`` and ``public-index.json``.
 
 Usage:
     python scripts/build_atlas.py
@@ -17,7 +19,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 DECL_RE = re.compile(
@@ -37,6 +39,35 @@ PRINT_AXIOMS_RE = re.compile(r"#print\s+axioms\b")
 SORRY_RE = re.compile(r"\bsorry\b")
 NATIVE_DECIDE_RE = re.compile(r"\bnative_decide\b")
 LOCAL_PATH_RE = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Za-z]:[\\/]|/(?:Users|home)/)")
+AI_MODEL_FILENAME_RE = re.compile(r"(astra|claude|codex|gemini|grok)", re.IGNORECASE)
+ZONE1_TAG_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?@(domain|role|status|requires|provides|combines-with)\b\s*:?\s*(.*)$"
+)
+LEADING_CODE_BOUNDARY_RE = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*"
+    r"(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local)\s+)*"
+    r"(?:namespace|section|theorem|lemma|structure|def|inductive|class|instance|axiom|abbrev|opaque|example)\b"
+)
+
+
+@dataclass(frozen=True)
+class ModuleMetadata:
+    domain: str | None = None
+    role: str | None = None
+    status: str | None = None
+    requires: list[str] = field(default_factory=list)
+    provides: list[str] = field(default_factory=list)
+    combines_with: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, str | list[str] | None]:
+        return {
+            "domain": self.domain,
+            "role": self.role,
+            "status": self.status,
+            "requires": list(self.requires),
+            "provides": list(self.provides),
+            "combines_with": list(self.combines_with),
+        }
 
 
 @dataclass(frozen=True)
@@ -49,6 +80,7 @@ class ModuleRecord:
     counts: dict[str, int]
     main_declarations: list[str]
     hygiene_issues: list[str]
+    metadata: ModuleMetadata = field(default_factory=ModuleMetadata)
 
 
 def strip_lean_comments_and_strings(text: str) -> str:
@@ -120,6 +152,123 @@ def strip_lean_comments_and_strings(text: str) -> str:
     return "".join(out)
 
 
+def extract_leading_module_docstring(text: str) -> str | None:
+    """Return the content of the leading ``/-! ... -/`` module docstring, if any."""
+    i = 0
+    n = len(text)
+    line_start = 0
+
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+
+        if ch == "\n":
+            line = text[line_start:i]
+            if LEADING_CODE_BOUNDARY_RE.match(line):
+                return None
+            line_start = i + 1
+            i += 1
+        elif ch == "-" and nxt == "-":
+            nl = text.find("\n", i + 2)
+            if nl == -1:
+                return None
+            i = nl + 1
+            line_start = i
+        elif ch == "/" and nxt == "-":
+            is_mod_doc = i + 2 < n and text[i + 2] == "!"
+            body_start = i + 3 if is_mod_doc else i + 2
+            depth = 1
+            j = body_start
+            while j < n and depth > 0:
+                c = text[j]
+                cn = text[j + 1] if j + 1 < n else ""
+                if c == "/" and cn == "-":
+                    depth += 1
+                    j += 2
+                elif c == "-" and cn == "/":
+                    depth -= 1
+                    if depth == 0:
+                        if is_mod_doc:
+                            return text[body_start:j]
+                        j += 2
+                        break
+                    j += 2
+                else:
+                    j += 1
+            if depth > 0:
+                return None
+            i = j
+            line_start = i
+        else:
+            i += 1
+
+    return None
+
+
+def _split_tag_items(raw: str) -> list[str]:
+    """Split a comma/semicolon-separated tag value outside parentheses and backticks."""
+    items: list[str] = []
+    buf: list[str] = []
+    paren_depth = 0
+    in_backticks = False
+
+    for ch in raw:
+        if ch == "`":
+            in_backticks = not in_backticks
+            buf.append(ch)
+        elif not in_backticks and ch == "(":
+            paren_depth += 1
+            buf.append(ch)
+        elif not in_backticks and ch == ")" and paren_depth > 0:
+            paren_depth -= 1
+            buf.append(ch)
+        elif not in_backticks and paren_depth == 0 and ch in {",", ";"}:
+            tok = "".join(buf).strip()
+            if tok and tok.lower() not in {"none", "-", "—"}:
+                items.append(tok)
+            buf = []
+        else:
+            buf.append(ch)
+
+    tok = "".join(buf).strip()
+    if tok and tok.lower() not in {"none", "-", "—"}:
+        items.append(tok)
+    return items
+
+
+def parse_zone1_metadata(raw_text: str) -> ModuleMetadata:
+    """Parse optional Zone-1 ``@domain``, ``@role``, ``@status``, ``@requires``,
+    ``@provides``, ``@combines-with`` tags from the leading module docstring."""
+    doc = extract_leading_module_docstring(raw_text)
+    if not doc:
+        return ModuleMetadata()
+
+    scalars: dict[str, str | None] = {"domain": None, "role": None, "status": None}
+    lists: dict[str, list[str]] = {"requires": [], "provides": [], "combines-with": []}
+
+    for line in doc.splitlines():
+        match = ZONE1_TAG_RE.match(line)
+        if not match:
+            continue
+        tag, val = match.group(1), match.group(2).strip()
+        if tag in scalars:
+            if val and val.lower() not in {"none", "-", "—"}:
+                scalars[tag] = val
+        else:
+            for item in _split_tag_items(val):
+                if item not in lists[tag]:
+                    lists[tag].append(item)
+
+    return ModuleMetadata(
+        domain=scalars["domain"],
+        role=scalars["role"],
+        status=scalars["status"],
+        requires=lists["requires"],
+        provides=lists["provides"],
+        combines_with=lists["combines-with"],
+    )
+
+
 def analyze_module(root: Path, file_path: Path) -> ModuleRecord:
     """Parse one Lean file and check strict hygiene rules."""
     rel = file_path.relative_to(root)
@@ -173,6 +322,7 @@ def analyze_module(root: Path, file_path: Path) -> ModuleRecord:
             hygiene_issues.append(f"{rel_posix}:{lineno}: local filesystem path leaked")
 
     main_declarations = public_decls if public_decls else all_decls
+    metadata = parse_zone1_metadata(raw_text)
     return ModuleRecord(
         path=rel_posix,
         module=module_name,
@@ -182,6 +332,7 @@ def analyze_module(root: Path, file_path: Path) -> ModuleRecord:
         counts=counts,
         main_declarations=main_declarations,
         hygiene_issues=hygiene_issues,
+        metadata=metadata,
     )
 
 
@@ -227,7 +378,7 @@ def build_index_payload(records: list[ModuleRecord]) -> dict:
         )
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "corpus_sha256": corpus_hasher.hexdigest(),
         "summary": {
             "module_count": len(records),
@@ -255,6 +406,7 @@ def build_index_payload(records: list[ModuleRecord]) -> dict:
                 "imports": r.imports,
                 "counts": r.counts,
                 "main_declarations": r.main_declarations,
+                "metadata": r.metadata.to_dict(),
                 "hygiene_issues": r.hygiene_issues,
             }
             for r in records
@@ -323,16 +475,18 @@ def render_modules_md(payload: dict, records: list[ModuleRecord]) -> str:
                 f"Folder: [`TwinPrimes/{dom}/`](TwinPrimes/{dom}/) · "
                 f"{d['module_count']} modules · {d['theorem_count']} theorems · {d['print_axioms_count']} axiom checks",
                 "",
-                "| Module | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |",
-                "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
+                "| Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |",
+                "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
             ]
         )
         for rec in by_domain[dom]:
             short_name = Path(rec.path).name
             c = rec.counts
+            role = rec.metadata.role or "—"
+            status = rec.metadata.status or "—"
             preview = format_decl_preview(rec.main_declarations)
             lines.append(
-                f"| [`{short_name}`]({rec.path}) | {c['theorem']} | {c['lemma']} | "
+                f"| [`{short_name}`]({rec.path}) | {role} | {status} | {c['theorem']} | {c['lemma']} | "
                 f"{c['structure']} | {c['def']} | {c['print_axioms']} | {preview} |"
             )
 
@@ -342,7 +496,7 @@ def render_modules_md(payload: dict, records: list[ModuleRecord]) -> str:
             "## Verification",
             "",
             "Run `python scripts/build_atlas.py --check` to verify index determinism and static hygiene, "
-            "or `lake build <Target>` (see `lakefile.toml` for per-domain targets such as `TwinPrimesUpper` or `TwinPrimesSieve`). "
+            "or `lake build <Target>` (see `lakefile.toml` for per-domain targets such as `TwinPrimesTwinUpperBound` or `TwinPrimesBoundedGapSieve`). "
             "See [CONTRIBUTING.md](CONTRIBUTING.md#reproduce-the-build) for full Lean build instructions.",
             "",
         ]
@@ -379,6 +533,13 @@ def main() -> int:
         errors: list[str] = []
         if all_issues:
             errors.extend(all_issues)
+        for rec in records:
+            filename_match = AI_MODEL_FILENAME_RE.search(Path(rec.path).name)
+            if filename_match:
+                errors.append(
+                    f"{rec.path}: public-hygiene filename violation — contains AI model name "
+                    f"'{filename_match.group(1)}'"
+                )
         for path, expected in ((index_path, index_text), (modules_path, modules_text)):
             if not path.is_file():
                 errors.append(f"Missing generated file: {path.relative_to(root).as_posix()}")

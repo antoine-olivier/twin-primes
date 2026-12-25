@@ -2,6 +2,13 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
+@domain: TwinUpperBound
+@role: contract
+@status: unconditional
+@requires: Mathlib.Data.Real.Basic
+@provides: CutoffSpec, UpperBoundCert, TwoBandCreditSpec, compatibleCutoffs, creditTransfer, twoBandCoupling
+@combines-with: TwinPrimes.Targets.UpperTarget, TwinPrimes.TwinUpperBound.TwinUpper316, TwinPrimes.TwinUpperBound.TwoBandExtended
+
 # Upper Sieve Contracts
 
 Canonical interface structures for twin-prime upper-bound sieve inputs:

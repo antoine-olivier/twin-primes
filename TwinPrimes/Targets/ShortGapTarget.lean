@@ -10,6 +10,13 @@ Combines `UniformPreSieve`, `ShortGapCert`, and `MultiPrimeExponentBound` into:
 2. Constructing `ShortGapCert` from `UniformPreSieve` and transferring the frequency
    lower bound monotonically to any target exponent `exp' ≥ c.exponent`.
 3. Explicit exponent monotonicity (`47 ≤ 49 ≤ 1879`) and power monotonicity on `0 < y / L ≤ 1`.
+
+@domain Targets
+@role short-gap-combination-target
+@status conditional
+@requires ShortGapContract
+@provides uniform_frequency_reduction, combined_short_gap_frequency, explicit_exponent_monotonicity, exponent_hierarchy_from_contracts, frequency_power_monotonicity
+@combines-with WHCert48Bridge, Freq47Core, SmallGapTransfer, MultiPrimeExponents
 -/
 
 namespace TwinPrimes.Targets.ShortGap

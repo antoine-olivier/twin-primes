@@ -9,6 +9,13 @@ Canonical interface structures for uniform gap-interior bounds and multidimensio
 - `MultidimBlockAlloc`: asymmetric Maynard–Tao–BFM block allocation (`m(d) = 8d² - 4d + 3`).
 
 No heavy proofs or domain-folder imports appear here.
+
+@domain Contracts
+@role contract
+@status verified
+@requires Mathlib.Data.Real.Basic, Mathlib.Tactic
+@provides InteriorDisagreementSpec, MultidimBlockAlloc, mdThresholdFormula
+@combines-with TwinPrimes.GapInteriors.GapInteriorUniform, TwinPrimes.GapInteriors.LimitPointsMultidim
 -/
 
 namespace TwinPrimes.Contracts.GapInterior

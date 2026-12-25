@@ -10,6 +10,13 @@ Canonical interface structures for bounded gaps between primes (`H₁ ≤ 94`):
 - `SignedEnergyBound`: off-diagonal signed energy `R(K')` and sieve score lower bound.
 
 No heavy proofs or domain-folder imports appear here.
+
+@domain Contracts
+@role bounded-gap-interface
+@status proved
+@requires none
+@provides AdmissibleTupleCert, ClippingMarginCert, SignedEnergyBound, marginMatchesEnergy
+@combines-with BoundedGapTarget, K11ClippingMargin, Admissible94, SignedEnergyCauchy
 -/
 
 namespace TwinPrimes.Contracts.BoundedGap

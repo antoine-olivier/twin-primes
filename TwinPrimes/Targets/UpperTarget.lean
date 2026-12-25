@@ -3,6 +3,13 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
+@domain: TwinUpperBound
+@role: target
+@status: conditional-on:UpperBoundCert,TwoBandCreditSpec
+@requires: TwinPrimes.Contracts.UpperSieveContract, Mathlib.Data.Real.Basic
+@provides: upper_below_315, upper_below_315_of_two_band, upper_below_315_threshold
+@combines-with: TwinPrimes.Contracts.UpperSieveContract, TwinPrimes.TwinUpperBound.TwinUpper316, TwinPrimes.TwinUpperBound.TwoBandExtended
+
 # Twin-Prime Upper Bound Combination Target
 
 Combines `UpperBoundCert` (`< 3.162910`) with `TwoBandCreditSpec` (signed credit on `Ω ≤ 3`)

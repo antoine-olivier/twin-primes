@@ -7,6 +7,13 @@ import Mathlib.Tactic
 
 Combines `ParityBarrierSpec` (`Ψ = P - 2 C₃`), `ThreeFamilyWeightSpec`, and `ChenLowerCert`
 (`p + 2 ∈ P₂` with factors `≥ X^0.31002`) into conditional twin-prime / parity-breaking lower bounds.
+
+@domain Targets
+@role target
+@status conditional
+@requires TwinPrimes.Contracts.ParityChenContract, Mathlib.Data.Real.Basic, Mathlib.Tactic
+@provides twin_lower_of_parity_and_chen, parity_energy_dominates_twin_loss, chen_and_three_family_compatible
+@combines-with TwinPrimes.ParityBarriers.ParityObstruction, TwinPrimes.ParityBarriers.ThreeFamilyWeight, TwinPrimes.ParityBarriers.TwinRemovalPrice, TwinPrimes.ChenSemiprimes.PascadiReturn
 -/
 
 namespace TwinPrimes.Targets.ParityChen

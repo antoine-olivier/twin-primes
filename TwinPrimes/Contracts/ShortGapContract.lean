@@ -11,6 +11,13 @@ Canonical interface structures for uniform short prime gap frequency:
   bounded above by a general real parameter `expUpper`).
 
 No heavy proofs or domain-folder imports appear here.
+
+@domain Contracts
+@role short-gap-interface
+@status proved
+@requires none
+@provides UniformPreSieve, ShortGapCert, MultiPrimeExponentBound, preSieveMatchesCert, singleGapExponent, fixedTupleExponent, uniformCeilingExponent
+@combines-with ShortGapTarget, WHCert48Bridge, SmallGapTransfer, MultiPrimeExponents
 -/
 
 namespace TwinPrimes.Contracts.ShortGap

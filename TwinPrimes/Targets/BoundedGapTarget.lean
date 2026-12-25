@@ -8,6 +8,13 @@ import Mathlib.Tactic
 Combines `ClippingMarginCert` (`44.9×` K11 margin gain) and `SignedEnergyBound` (`R(K')`)
 into conditional sieve-score positivity theorems, alongside the canonical `H₂₃` (`k = 23`,
 `diameter = 94`) `AdmissibleTupleCert` parameter witness.
+
+@domain Targets
+@role bounded-gap-combination-target
+@status conditional
+@requires BoundedGapContract
+@provides h23TupleCert, bounded_gap_positivity, bounded_gap_positivity_of_449_margin, clipping_margin_beats_baseline, k11_explicit_margin_ratio
+@combines-with K11ClippingMargin, K11ProjectionCauchy, Admissible94, SignedEnergyCauchy
 -/
 
 namespace TwinPrimes.Targets.BoundedGap
