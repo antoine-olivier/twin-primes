@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "871685ea900bdb4188149aa2acbf19473540caa34efa6d7d21a427e3a1029fb7",
+  "corpus_sha256": "c8e73900c68ad8373b0138acde20a8206de4c83ad599aeb6e9760223c1881549",
   "summary": {
-    "module_count": 190,
+    "module_count": 194,
     "domain_count": 17,
-    "theorem_count": 1394,
-    "lemma_count": 390,
+    "theorem_count": 1455,
+    "lemma_count": 429,
     "structure_count": 47,
-    "def_count": 813,
-    "print_axioms_count": 1122,
+    "def_count": 830,
+    "print_axioms_count": 1159,
     "hygiene": {
       "status": "pass",
       "sorry_count": 0,
@@ -171,12 +171,12 @@
     },
     {
       "domain": "H1Record156",
-      "module_count": 17,
-      "theorem_count": 179,
-      "lemma_count": 5,
+      "module_count": 18,
+      "theorem_count": 209,
+      "lemma_count": 6,
       "structure_count": 8,
-      "def_count": 101,
-      "print_axioms_count": 90,
+      "def_count": 104,
+      "print_axioms_count": 91,
       "modules": [
         "TwinPrimes/H1Record156/Admissible34.lean",
         "TwinPrimes/H1Record156/BareissPositiveDefinite.lean",
@@ -189,6 +189,7 @@
         "TwinPrimes/H1Record156/RestrictionCost.lean",
         "TwinPrimes/H1Record156/RowReplacementCauchy.lean",
         "TwinPrimes/H1Record156/SRowParameters81.lean",
+        "TwinPrimes/H1Record156/SchurOperatorBounds.lean",
         "TwinPrimes/H1Record156/ShellCorrectionBound.lean",
         "TwinPrimes/H1Record156/SieveAsymptoticBridge.lean",
         "TwinPrimes/H1Record156/SieveMajorantPositivity.lean",
@@ -199,12 +200,12 @@
     },
     {
       "domain": "ParityBarriers",
-      "module_count": 29,
-      "theorem_count": 193,
-      "lemma_count": 80,
+      "module_count": 30,
+      "theorem_count": 196,
+      "lemma_count": 83,
       "structure_count": 1,
-      "def_count": 117,
-      "print_axioms_count": 180,
+      "def_count": 118,
+      "print_axioms_count": 185,
       "modules": [
         "TwinPrimes/ParityBarriers/BilateralConjugateOpt.lean",
         "TwinPrimes/ParityBarriers/BlockRigidity.lean",
@@ -217,6 +218,7 @@
         "TwinPrimes/ParityBarriers/GramLift.lean",
         "TwinPrimes/ParityBarriers/J1Unilateral140.lean",
         "TwinPrimes/ParityBarriers/MobiusDegreeObstruction.lean",
+        "TwinPrimes/ParityBarriers/MobiusRDivisorIsolation.lean",
         "TwinPrimes/ParityBarriers/MobiusSelbergBurnside.lean",
         "TwinPrimes/ParityBarriers/MobiusSelbergThreshold.lean",
         "TwinPrimes/ParityBarriers/OddCorrelation.lean",
@@ -239,12 +241,12 @@
     },
     {
       "domain": "ShortGapFrequency",
-      "module_count": 41,
-      "theorem_count": 184,
-      "lemma_count": 121,
+      "module_count": 43,
+      "theorem_count": 212,
+      "lemma_count": 156,
       "structure_count": 11,
-      "def_count": 147,
-      "print_axioms_count": 167,
+      "def_count": 160,
+      "print_axioms_count": 198,
       "modules": [
         "TwinPrimes/ShortGapFrequency/AnalyticBridge47.lean",
         "TwinPrimes/ShortGapFrequency/BernsteinExponents.lean",
@@ -263,6 +265,7 @@
         "TwinPrimes/ShortGapFrequency/LowerBox.lean",
         "TwinPrimes/ShortGapFrequency/LowerMoments.lean",
         "TwinPrimes/ShortGapFrequency/MultiPrimeExponents.lean",
+        "TwinPrimes/ShortGapFrequency/MultiPrimeExponents12.lean",
         "TwinPrimes/ShortGapFrequency/MultiPrimeExponentsOptimal.lean",
         "TwinPrimes/ShortGapFrequency/MultiPrimeSieveBridge.lean",
         "TwinPrimes/ShortGapFrequency/NecessaryGaps47.lean",
@@ -283,6 +286,7 @@
         "TwinPrimes/ShortGapFrequency/SieveSpike.lean",
         "TwinPrimes/ShortGapFrequency/SieveSquare.lean",
         "TwinPrimes/ShortGapFrequency/SmallGapTransfer.lean",
+        "TwinPrimes/ShortGapFrequency/TiltedLinearExpExponents.lean",
         "TwinPrimes/ShortGapFrequency/UniformWHBridgeGen.lean",
         "TwinPrimes/ShortGapFrequency/UpperSieve47.lean",
         "TwinPrimes/ShortGapFrequency/WHCert48Bridge.lean",
@@ -3214,7 +3218,7 @@
       "path": "TwinPrimes/H1Record156/BareissPositiveDefinite.lean",
       "module": "TwinPrimes.H1Record156.BareissPositiveDefinite",
       "domain": "H1Record156",
-      "sha256": "97ec16b1342718971f58764f7d2ed7e949a09323d6fc414f6466b37997fb9b96",
+      "sha256": "5fb8f2428350b582e9eb20e69597ff6ac245ba4f8980e7556369ff6bd44afa54",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Data.Fintype.Basic",
@@ -3417,7 +3421,7 @@
       "path": "TwinPrimes/H1Record156/DivisorSumReduction.lean",
       "module": "TwinPrimes.H1Record156.DivisorSumReduction",
       "domain": "H1Record156",
-      "sha256": "b2881d4243b1ed29c89e50e6362b8d3e4ae649a310bd370a0401df9af712ad16",
+      "sha256": "80434cd307a82b99b8eb9e1c3213784e5be2027ef69bc3716d61673bc13fd69e",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
@@ -3425,8 +3429,8 @@
         "Mathlib.Tactic"
       ],
       "counts": {
-        "theorem": 18,
-        "lemma": 2,
+        "theorem": 20,
+        "lemma": 3,
         "structure": 0,
         "def": 3,
         "print_axioms": 2
@@ -3443,7 +3447,9 @@
         "chiP_sq_sum_range",
         "coprime_indicator_eq_chiP",
         "chiD",
-        "prod_coprime_indicator_eq_sum_chiD",
+        "chiD_empty",
+        "chiD_insert",
+        "chiD_abs_le_one",
         "discrepancy",
         "discrepancy_zero",
         "discrepancy_add",
@@ -3471,7 +3477,9 @@
           "chiP_sq_sum_range",
           "coprime_indicator_eq_chiP",
           "chiD",
-          "prod_coprime_indicator_eq_sum_chiD",
+          "chiD_empty",
+          "chiD_insert",
+          "chiD_abs_le_one",
           "discrepancy",
           "discrepancy_zero",
           "discrepancy_add",
@@ -3886,7 +3894,7 @@
       "path": "TwinPrimes/H1Record156/SRowParameters81.lean",
       "module": "TwinPrimes.H1Record156.SRowParameters81",
       "domain": "H1Record156",
-      "sha256": "7d0a57aeb3047ea8d6ba6fb477a6c893608a3a0948885fc2e929008d8e4c46f5",
+      "sha256": "cfae9b9914272fd3da54d54fafe9dc4774e5d7d4c24c23789a9d78c72b8db122",
       "imports": [
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
         "Mathlib.Algebra.Order.BigOperators.Group.Finset",
@@ -3950,6 +3958,65 @@
         ],
         "combines_with": [
           "ParametersAndRows"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SchurOperatorBounds.lean",
+      "module": "TwinPrimes.H1Record156.SchurOperatorBounds",
+      "domain": "H1Record156",
+      "sha256": "907142d9aed7fb4bf5d5e818b3c5f9e331b14cc1d732c8ae9f97d79d7df460d5",
+      "imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 28,
+        "lemma": 0,
+        "structure": 0,
+        "def": 3,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "q_op_bound",
+        "varpi_op_bound",
+        "cross_op_bound",
+        "exp_3527_gt_34",
+        "log_34_lt_3527",
+        "exp_694_gt_2",
+        "log_2_lt_694",
+        "lemma_13_3_const_sharp",
+        "lemma_13_3_const_105",
+        "schur_shell_bound",
+        "lemma_13_3_q_bound",
+        "lemma_13_3_varpi_bound",
+        "lemma_13_3_cross_shell_bound"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "schur-operator-bounds",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "q_op_bound",
+          "varpi_op_bound",
+          "cross_op_bound",
+          "exp_3527_gt_34",
+          "log_34_lt_3527",
+          "exp_694_gt_2",
+          "log_2_lt_694",
+          "lemma_13_3_const_sharp",
+          "lemma_13_3_const_105",
+          "schur_shell_bound",
+          "lemma_13_3_q_bound",
+          "lemma_13_3_varpi_bound",
+          "lemma_13_3_cross_shell_bound"
+        ],
+        "combines_with": [
+          "RestrictionCost"
         ]
       },
       "hygiene_issues": []
@@ -4093,9 +4160,11 @@
       "path": "TwinPrimes/H1Record156/SieveQuadratureBounds.lean",
       "module": "TwinPrimes.H1Record156.SieveQuadratureBounds",
       "domain": "H1Record156",
-      "sha256": "bc78f5fb54ac6d3868536527709a5aa23cd6d0e63b63aaf6ac97db7794954c8c",
+      "sha256": "b325b75661926a8819006834e4424c541fe790b603293affeff5540b7e0f5200",
       "imports": [
         "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Fintype.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
         "Mathlib.Algebra.Order.BigOperators.Group.Finset",
         "Mathlib.Tactic"
@@ -4134,7 +4203,7 @@
       "path": "TwinPrimes/H1Record156/SmoothCutoffConvolution.lean",
       "module": "TwinPrimes.H1Record156.SmoothCutoffConvolution",
       "domain": "H1Record156",
-      "sha256": "4fdfebace7a5b291fa7b333e2353a8d034b2acca03c736fefc4497395bdbb2b3",
+      "sha256": "9ec168cfdf441c1903318902addd53d6fe8e3dfb71d21d1163ff9291a0d001dd",
       "imports": [
         "Mathlib.Analysis.Real.Sqrt",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
@@ -4835,6 +4904,43 @@
           "TwinPrimes.ParityBarriers.ParityObstruction",
           "TwinPrimes.ParityBarriers.ConjugateBilateral"
         ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/MobiusRDivisorIsolation.lean",
+      "module": "TwinPrimes.ParityBarriers.MobiusRDivisorIsolation",
+      "domain": "ParityBarriers",
+      "sha256": "95429f4df12ff9430c4394539ae7e6321084193e27420315069c13c36d7e9e78",
+      "imports": [
+        "TwinPrimes.ParityBarriers.MobiusSelbergThreshold",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 3,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 5
+      },
+      "main_declarations": [
+        "mobiusRDivisorRow",
+        "mobiusDivisorRow_empty",
+        "mobiusDivisorRow_biUnion_factor",
+        "exists_code_zero_at",
+        "sum_mobiusRDivisorRow_eq_unit_indicator",
+        "no_r_divisor_erasure_at_or_above_threshold",
+        "no_r_divisor_erasure_untruncated"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
       },
       "hygiene_issues": []
     },
@@ -6800,6 +6906,114 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/ShortGapFrequency/MultiPrimeExponents12.lean",
+      "module": "TwinPrimes.ShortGapFrequency.MultiPrimeExponents12",
+      "domain": "ShortGapFrequency",
+      "sha256": "2dd5b358b0f5f1c40610b8053136f82f6403e60ea0afcf2ea48974142f25735a",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "TwinPrimes.Contracts.ShortGapContract"
+      ],
+      "counts": {
+        "theorem": 25,
+        "lemma": 31,
+        "structure": 0,
+        "def": 11,
+        "print_axioms": 24
+      },
+      "main_declarations": [
+        "log_12_eq",
+        "log_12_gt",
+        "log_12_lt",
+        "exp_one_third_gt",
+        "exp_neg_five_thirds_gt",
+        "prob_E0_gt",
+        "prob_E1_gt",
+        "p0_lb_add_p1_lb_le_one",
+        "log_656_gt",
+        "log_656_lt",
+        "log_k_le_linear_656",
+        "mean_E0_lt_X0",
+        "second_moment_E0_lt",
+        "mean_E1_lt_X1",
+        "popoviciu_var_le",
+        "D",
+        "h",
+        "hDeriv",
+        "h_lb",
+        "hasDerivAt_h",
+        "continuousOn_h",
+        "hDeriv_pos_on_Ici",
+        "h_strictMono_on_Icc",
+        "h_monoOn_Icc",
+        "hDeriv_strictMono_on_Ioi",
+        "h_ge_hlb",
+        "h_ge_hlb_Icc",
+        "r_nonneg",
+        "breakpoints12",
+        "breakpoints12_mono",
+        "u0",
+        "u1",
+        "lossE0",
+        "lossE1",
+        "cStar01",
+        "lossE0_le",
+        "lossE1_le",
+        "v0_gt_hlb",
+        "v1_gt_hlb",
+        "cStar01_gt",
+        "abelfubini_expectation_lower_16",
+        "abelfubini_h_E0_lower",
+        "abelfubini_h_E1_lower",
+        "abelfubini_e01_mixture_lower",
+        "k_ge_656_of_m_ge_1",
+        "fubini_gap_pos_all_m_12",
+        "multiPrime_12_witness"
+      ],
+      "metadata": {
+        "domain": "ShortGapFrequency",
+        "role": "optimal-uniform-12-multi-prime-exponents",
+        "status": "proved",
+        "requires": [
+          "ShortGapContract"
+        ],
+        "provides": [
+          "log_12_gt",
+          "exp_neg_five_thirds_gt",
+          "prob_E0_gt",
+          "prob_E1_gt",
+          "mean_E0_lt_X0",
+          "second_moment_E0_lt",
+          "mean_E1_lt_X1",
+          "popoviciu_var_le",
+          "h_strictMono_on_Icc",
+          "h_ge_hlb",
+          "r_nonneg",
+          "v0_gt_hlb",
+          "v1_gt_hlb",
+          "cStar01_gt",
+          "abelfubini_h_E0_lower",
+          "abelfubini_h_E1_lower",
+          "abelfubini_e01_mixture_lower",
+          "k_ge_656_of_m_ge_1",
+          "fubini_gap_pos_all_m_12",
+          "multiPrime_12_witness"
+        ],
+        "combines_with": [
+          "MultiPrimeExponentsOptimal",
+          "MultiPrimeExponents",
+          "ShortGapContract"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/ShortGapFrequency/MultiPrimeExponentsOptimal.lean",
       "module": "TwinPrimes.ShortGapFrequency.MultiPrimeExponentsOptimal",
       "domain": "ShortGapFrequency",
@@ -7860,6 +8074,64 @@
           "MultiPrimeExponents",
           "ShortGapContract",
           "ShortGapTarget"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ShortGapFrequency/TiltedLinearExpExponents.lean",
+      "module": "TwinPrimes.ShortGapFrequency.TiltedLinearExpExponents",
+      "domain": "ShortGapFrequency",
+      "sha256": "907ac928e6d9d0cab6f3f7fb11baec62347aa4bcc87828df94d25f3bacb33d4a",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "TwinPrimes.Contracts.ShortGapContract",
+        "TwinPrimes.ShortGapFrequency.LinearExpExponents",
+        "TwinPrimes.ShortGapFrequency.MultiPrimeSieveBridge"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 4,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 7
+      },
+      "main_declarations": [
+        "log_5_div_2_gt",
+        "exp_neg_78_div_100_lt",
+        "exp_neg_29_div_10_lt",
+        "exp_neg_187_div_100_lt",
+        "maynardTiltedLB",
+        "tilted_linear_exp_mk_gt_4m",
+        "tilted_beats_linear_exp_all_m",
+        "multiPrime_tilted_witness",
+        "multi_prime_frequency_tilted_all_m"
+      ],
+      "metadata": {
+        "domain": "ShortGapFrequency",
+        "role": "tilted-linear-exp-exponents-formal",
+        "status": "proved",
+        "requires": [
+          "ShortGapContract",
+          "LinearExpExponents",
+          "MultiPrimeSieveBridge"
+        ],
+        "provides": [
+          "maynardTiltedLB",
+          "tilted_linear_exp_mk_gt_4m",
+          "tilted_beats_linear_exp_all_m",
+          "multiPrime_tilted_witness",
+          "multi_prime_frequency_tilted_all_m"
+        ],
+        "combines_with": [
+          "MultiPrimeSieveBridge",
+          "SmallGapTransfer",
+          "LinearExpExponents"
         ]
       },
       "hygiene_issues": []
