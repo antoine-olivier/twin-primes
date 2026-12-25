@@ -42,11 +42,21 @@ Main theorems (100% finite combinatorics + ordered-ring arithmetic, `0 sorry`,
    Consequently, whenever `ϑ ≥ 1 - x_max`, every weight `w : Π_K → R` annihilating
    Selberg `Λ²` (or even signed linear rows) satisfies `w ⊤ = 0` (zero prime erasure).
 
+4. **Semiprime isolation for all `K ≥ 2` (`sum_selbergPairRow_semiprime_eq_indicator`,
+   `no_semiprime_erasure_untruncated`)**:
+   For any proper bipartition `τ = twoBlockPartition B₁` (`i₁ ∈ B₁`, `i₂ ∈ B₁ᶜ`),
+   summing the Selberg `Λ²` rows `(T₁ ∪ (B₁ᶜ \ T₂), B₁ᶜ)` over `T₁ ⊆ B₁ \ {i₁}` and
+   `T₂ ⊆ B₁ᶜ \ {i₂}` recovers the exact indicator `if π = τ then 1 else 0`.
+   Hence every vector `w` in the untruncated Selberg `Λ²` kernel satisfies `w τ = 0`
+   on all primes (`|π| = 1`) AND all semiprimes (`|π| = 2`), confining any kernel
+   (guaranteed for `K ≥ 12` by Burnside `B_K > 4^{K-1} + 2^{K-1}`) strictly to
+   composites with `|π| ≥ 3` prime factors.
+
 @domain ParityBarriers
 @role obstruction
 @status verified
 @requires TwinPrimes.ParityBarriers.MobiusDegreeObstruction, Mathlib.Data.Rat.Defs, Mathlib.Algebra.Order.BigOperators.Group.Finset, Mathlib.Tactic.Linarith
-@provides restrictU, collapseComplement, fiber_mobius_sum_eq_zero, pi_dependent_vanishes_of_complement_ge_two, complement_ge_two_of_sum_lt_one_sub_max, selberg_lcm_vanishes_below_threshold, selberg_individual_vanishes_below_half_threshold, sum_mobiusDivisorRow_avoiding_eq_prime_indicator, no_prime_erasure_at_or_above_threshold
+@provides restrictU, collapseComplement, fiber_mobius_sum_eq_zero, pi_dependent_vanishes_of_complement_ge_two, complement_ge_two_of_sum_lt_one_sub_max, selberg_lcm_vanishes_below_threshold, selberg_individual_vanishes_below_half_threshold, sum_mobiusDivisorRow_avoiding_eq_prime_indicator, no_prime_erasure_at_or_above_threshold, selbergPairRow, twoBlockPartition, sum_selbergPairRow_semiprime_eq_indicator, no_semiprime_erasure_untruncated
 @combines-with TwinPrimes.ParityBarriers.MobiusDegreeObstruction, TwinPrimes.ParityBarriers.RankKPeelingBound
 -/
 
@@ -588,6 +598,378 @@ theorem no_prime_erasure_at_or_above_threshold {K : ℕ} {R : Type*} [CommRing R
     linarith
   exact hker S hS_le
 
+/-! ### 5. Semiprime isolation (`|π| = 2`) by untruncated Selberg `Λ²` (all `K ≥ 2`) -/
+
+/-- Genuine Selberg `Λ²` matrix row for a pair of divisors `(S₁, S₂)`:
+`(-1)^{|blocks_π(S₁)| + |blocks_π(S₂)|}` when both `S₁` and `S₂` are block-unions of `π`,
+and `0` otherwise. -/
+def selbergPairRow {K : ℕ} (S₁ S₂ : Finset (Fin K)) (π : Setoid (Fin K)) : ℤ :=
+  mobiusDivisorRow S₁ π * mobiusDivisorRow S₂ π
+
+/-- The 2-block partition `{B₁, B₁ᶜ}` associated with a subset `B₁ : Finset (Fin K)`. -/
+def twoBlockPartition {K : ℕ} (B₁ : Finset (Fin K)) : Setoid (Fin K) where
+  r a b := a ∈ B₁ ↔ b ∈ B₁
+  iseqv := ⟨fun _ => Iff.rfl, fun h => h.symm, fun h1 h2 => h1.trans h2⟩
+
+lemma isBlockUnion_compl {K : ℕ} (π : Setoid (Fin K)) (B : Finset (Fin K)) :
+    isBlockUnion π Bᶜ ↔ isBlockUnion π B := by
+  constructor
+  · intro h i j hij
+    have hc := h i j hij
+    simp only [Finset.mem_compl] at hc
+    tauto
+  · intro h i j hij
+    simp only [Finset.mem_compl]
+    exact not_congr (h i j hij)
+
+lemma isBlockUnion_sdiff {K : ℕ} (π : Setoid (Fin K)) {A B : Finset (Fin K)}
+    (hA : isBlockUnion π A) (hB : isBlockUnion π B) :
+    isBlockUnion π (A \ B) := by
+  intro i j hij
+  simp only [Finset.mem_sdiff]
+  exact and_congr (hA i j hij) (not_congr (hB i j hij))
+
+lemma isBlockUnion_union {K : ℕ} (π : Setoid (Fin K)) {A B : Finset (Fin K)}
+    (hA : isBlockUnion π A) (hB : isBlockUnion π B) :
+    isBlockUnion π (A ∪ B) := by
+  intro i j hij
+  simp only [Finset.mem_union]
+  exact or_congr (hA i j hij) (hB i j hij)
+
+lemma isBlockUnion_inter {K : ℕ} (π : Setoid (Fin K)) {A B : Finset (Fin K)}
+    (hA : isBlockUnion π A) (hB : isBlockUnion π B) :
+    isBlockUnion π (A ∩ B) := by
+  intro i j hij
+  simp only [Finset.mem_inter]
+  exact and_congr (hA i j hij) (hB i j hij)
+
+lemma blocksIn_disjoint_of_blockUnion {K : ℕ} (π : Setoid (Fin K)) {A B : Finset (Fin K)}
+    (hA : isBlockUnion π A) (hdisj : Disjoint A B) :
+    Disjoint (blocksIn π A) (blocksIn π B) := by
+  rw [Finset.disjoint_left]
+  intro q hqA hqB
+  simp only [blocksIn, Finset.mem_filter, Finset.mem_univ, true_and] at hqA hqB
+  rcases hqA with ⟨a, ha, rfl⟩
+  rcases hqB with ⟨b, hb, hq⟩
+  have hrel : π a b := Quotient.exact hq.symm
+  have hbA : b ∈ A := (hA a b hrel).mp ha
+  exact Finset.disjoint_left.mp hdisj hbA hb
+
+lemma blocksIn_union {K : ℕ} (π : Setoid (Fin K)) (A B : Finset (Fin K)) :
+    blocksIn π (A ∪ B) = blocksIn π A ∪ blocksIn π B := by
+  ext q
+  simp only [blocksIn, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨a, ha | hb, rfl⟩
+    · exact Or.inl ⟨a, ha, rfl⟩
+    · exact Or.inr ⟨a, hb, rfl⟩
+  · rintro (⟨a, ha, rfl⟩ | ⟨a, ha, rfl⟩)
+    · exact ⟨a, Or.inl ha, rfl⟩
+    · exact ⟨a, Or.inr ha, rfl⟩
+
+/-- Factorization of the Selberg pair row `(T₁ ∪ (B₁ᶜ \ T₂), B₁ᶜ)` on any `π`. -/
+lemma selbergPairRow_semiprime_factor {K : ℕ} (π : Setoid (Fin K))
+    (B₁ T₁ T₂ : Finset (Fin K)) (hT₁ : T₁ ⊆ B₁) (hT₂ : T₂ ⊆ B₁ᶜ) :
+    selbergPairRow (T₁ ∪ (B₁ᶜ \ T₂)) B₁ᶜ π =
+      (if isBlockUnion π B₁ then 1 else 0) *
+        mobiusDivisorRow T₁ π * mobiusDivisorRow T₂ π := by
+  unfold selbergPairRow mobiusDivisorRow
+  by_cases hB₁ : isBlockUnion π B₁
+  · have hB₂ : isBlockUnion π B₁ᶜ := (isBlockUnion_compl π B₁).mpr hB₁
+    have hiff :
+        isBlockUnion π (T₁ ∪ (B₁ᶜ \ T₂)) ↔ isBlockUnion π T₁ ∧ isBlockUnion π T₂ := by
+      constructor
+      · intro hU
+        have hT₁_eq : (T₁ ∪ (B₁ᶜ \ T₂)) ∩ B₁ = T₁ := by
+          ext a
+          simp only [Finset.mem_inter, Finset.mem_union, Finset.mem_sdiff, Finset.mem_compl]
+          constructor
+          · rintro ⟨h1 | ⟨hna, _⟩, ha⟩
+            · exact h1
+            · exact False.elim (hna ha)
+          · intro ha
+            exact ⟨Or.inl ha, hT₁ ha⟩
+        have hS₂_eq : (T₁ ∪ (B₁ᶜ \ T₂)) ∩ B₁ᶜ = B₁ᶜ \ T₂ := by
+          ext a
+          simp only [Finset.mem_inter, Finset.mem_union, Finset.mem_sdiff, Finset.mem_compl]
+          constructor
+          · rintro ⟨h1 | h2, hna⟩
+            · exact False.elim (hna (hT₁ h1))
+            · exact h2
+          · rintro ⟨hna, hnt⟩
+            exact ⟨Or.inr ⟨hna, hnt⟩, hna⟩
+        have hT₁_bu : isBlockUnion π T₁ := by
+          rw [← hT₁_eq]
+          exact isBlockUnion_inter π hU hB₁
+        have hS₂_bu : isBlockUnion π (B₁ᶜ \ T₂) := by
+          rw [← hS₂_eq]
+          exact isBlockUnion_inter π hU hB₂
+        have hT₂_eq : B₁ᶜ \ (B₁ᶜ \ T₂) = T₂ := by
+          ext a
+          simp only [Finset.mem_sdiff, Finset.mem_compl]
+          constructor
+          · rintro ⟨hna, hnot⟩
+            by_contra hnt
+            exact hnot ⟨hna, hnt⟩
+          · intro ha
+            have hna : a ∉ B₁ := Finset.mem_compl.mp (hT₂ ha)
+            exact ⟨hna, fun h => h.2 ha⟩
+        have hT₂_bu : isBlockUnion π T₂ := by
+          rw [← hT₂_eq]
+          exact isBlockUnion_sdiff π hB₂ hS₂_bu
+        exact ⟨hT₁_bu, hT₂_bu⟩
+      · rintro ⟨h1, h2⟩
+        exact isBlockUnion_union π h1 (isBlockUnion_sdiff π hB₂ h2)
+    by_cases h12 : isBlockUnion π T₁ ∧ isBlockUnion π T₂
+    · have hU : isBlockUnion π (T₁ ∪ (B₁ᶜ \ T₂)) := hiff.mpr h12
+      simp only [hB₁, hB₂, hU, h12.1, h12.2, ↓reduceIte, one_mul]
+      have hdisj1 : Disjoint T₁ (B₁ᶜ \ T₂) := by
+        rw [Finset.disjoint_left]
+        intro a ha1 ha2
+        exact (Finset.mem_compl.mp (Finset.mem_sdiff.mp ha2).1) (hT₁ ha1)
+      have hcard1 :
+          (blocksIn π (T₁ ∪ (B₁ᶜ \ T₂))).card
+          = (blocksIn π T₁).card + (blocksIn π (B₁ᶜ \ T₂)).card := by
+        rw [blocksIn_union, Finset.card_union_of_disjoint
+          (blocksIn_disjoint_of_blockUnion π h12.1 hdisj1)]
+      have hB₂_eq : B₁ᶜ = T₂ ∪ (B₁ᶜ \ T₂) := by
+        ext a
+        simp only [Finset.mem_union, Finset.mem_sdiff, Finset.mem_compl]
+        by_cases ha : a ∈ T₂
+        · exact ⟨fun _ => Or.inl ha, fun _ => Finset.mem_compl.mp (hT₂ ha)⟩
+        · exact ⟨fun h => Or.inr ⟨h, ha⟩, fun h => by rcases h with h1 | h2; exact False.elim (ha h1); exact h2.1⟩
+      have hdisj2 : Disjoint T₂ (B₁ᶜ \ T₂) := Finset.disjoint_sdiff
+      have hcard2 :
+          (blocksIn π B₁ᶜ).card
+          = (blocksIn π T₂).card + (blocksIn π (B₁ᶜ \ T₂)).card := by
+        conv_lhs => rw [hB₂_eq]
+        rw [blocksIn_union, Finset.card_union_of_disjoint
+          (blocksIn_disjoint_of_blockUnion π h12.2 hdisj2)]
+      rw [hcard1, hcard2, pow_add, pow_add]
+      have hsq : ((-1 : ℤ) ^ (blocksIn π (B₁ᶜ \ T₂)).card) *
+          ((-1 : ℤ) ^ (blocksIn π (B₁ᶜ \ T₂)).card) = 1 := by
+        rw [← pow_add, ← two_mul, pow_mul]
+        simp
+      calc
+        (-1 : ℤ) ^ (blocksIn π T₁).card * (-1 : ℤ) ^ (blocksIn π (B₁ᶜ \ T₂)).card *
+            ((-1 : ℤ) ^ (blocksIn π T₂).card * (-1 : ℤ) ^ (blocksIn π (B₁ᶜ \ T₂)).card)
+            = (-1 : ℤ) ^ (blocksIn π T₁).card * (-1 : ℤ) ^ (blocksIn π T₂).card *
+              (((-1 : ℤ) ^ (blocksIn π (B₁ᶜ \ T₂)).card) *
+                ((-1 : ℤ) ^ (blocksIn π (B₁ᶜ \ T₂)).card)) := by
+              rw [mul_mul_mul_comm]
+        _ = (-1 : ℤ) ^ (blocksIn π T₁).card * (-1 : ℤ) ^ (blocksIn π T₂).card := by
+              rw [hsq, mul_one]
+    · have hnU : ¬ isBlockUnion π (T₁ ∪ (B₁ᶜ \ T₂)) := fun h => h12 (hiff.mp h)
+      by_cases h1 : isBlockUnion π T₁
+      · have h2 : ¬ isBlockUnion π T₂ := fun h2 => h12 ⟨h1, h2⟩
+        simp [hB₁, hB₂, hnU, h1, h2]
+      · simp [hB₁, hB₂, hnU, h1]
+  · have hnB₂ : ¬ isBlockUnion π B₁ᶜ := fun h => hB₁ ((isBlockUnion_compl π B₁).mp h)
+    simp [hB₁, hnB₂]
+
+/-- Restricted prime-indicator sum inside a block-union `B`:
+summing `mobiusDivisorRow T π` over all `T ⊆ B \ {i₀}` equals `1` iff all elements of `B`
+lie in the same `π`-block as `i₀`, and `0` otherwise. -/
+lemma sum_mobiusDivisorRow_in_block {K : ℕ} (π : Setoid (Fin K))
+    (B : Finset (Fin K)) (i₀ : Fin K) (hi₀ : i₀ ∈ B) (hB : isBlockUnion π B) :
+    ∑ T ∈ (B.erase i₀).powerset, mobiusDivisorRow T π =
+      if (blocksIn π B).erase (Quotient.mk π i₀) = ∅ then 1 else 0 := by
+  let Q' : Finset (Quotient π) := (blocksIn π B).erase (Quotient.mk π i₀)
+  have hfilter :
+      (∑ T ∈ (B.erase i₀).powerset, mobiusDivisorRow T π)
+      = ∑ T ∈ (B.erase i₀).powerset.filter (fun T => isBlockUnion π T),
+          (-1 : ℤ) ^ (blocksIn π T).card := by
+    rw [Finset.sum_filter]
+    refine Finset.sum_congr rfl fun T _ => rfl
+  rw [hfilter]
+  have hbij :
+      (∑ T ∈ (B.erase i₀).powerset.filter (fun T => isBlockUnion π T),
+        (-1 : ℤ) ^ (blocksIn π T).card)
+      = ∑ C ∈ Q'.powerset, (-1 : ℤ) ^ C.card := by
+    refine Finset.sum_bij (fun T _ => blocksIn π T) ?_ ?_ ?_ ?_
+    · intro T hT
+      rcases Finset.mem_filter.mp hT with ⟨hTpow, hbu⟩
+      rw [Finset.mem_powerset]
+      intro q hq
+      simp only [blocksIn, Finset.mem_filter, Finset.mem_univ, true_and] at hq
+      rcases hq with ⟨a, ha, rfl⟩
+      have haB : a ∈ B := (Finset.mem_erase.mp (Finset.mem_powerset.mp hTpow ha)).2
+      refine Finset.mem_erase.mpr ⟨?_, ?_⟩
+      · intro heq
+        have hrel : π a i₀ := Quotient.exact heq
+        have hi₀T : i₀ ∈ T := (hbu a i₀ hrel).mp ha
+        exact (Finset.mem_erase.mp (Finset.mem_powerset.mp hTpow hi₀T)).1 rfl
+      · simp only [blocksIn, Finset.mem_filter, Finset.mem_univ, true_and]
+        exact ⟨a, haB, rfl⟩
+    · intro T₁ hT₁ T₂ hT₂ heq
+      rw [← unionOfBlocks_blocksIn π (Finset.mem_filter.mp hT₁).2,
+          ← unionOfBlocks_blocksIn π (Finset.mem_filter.mp hT₂).2, heq]
+    · intro C hC
+      refine ⟨unionOfBlocks π C, ?_, blocksIn_unionOfBlocks π C⟩
+      refine Finset.mem_filter.mpr ⟨?_, isBlockUnion_unionOfBlocks π C⟩
+      rw [Finset.mem_powerset]
+      intro a ha
+      simp only [unionOfBlocks, Finset.mem_filter, Finset.mem_univ, true_and] at ha
+      have hmem := Finset.mem_erase.mp (Finset.mem_powerset.mp hC ha)
+      refine Finset.mem_erase.mpr ⟨?_, ?_⟩
+      · intro heq; subst heq; exact hmem.1 rfl
+      · simp only [blocksIn, Finset.mem_filter, Finset.mem_univ, true_and] at hmem
+        rcases hmem.2 with ⟨b, hbB, hq⟩
+        exact (hB b a (Quotient.exact hq)).mp hbB
+    · intro _ _
+      rfl
+  rw [hbij, sum_powerset_neg_one_pow]
+
+/-- **Exact semiprime-indicator identity on `Π_K` (all `K ≥ 2`)**:
+For any proper bipartition `twoBlockPartition B₁` (`i₁ ∈ B₁`, `i₂ ∈ B₁ᶜ`), summing the
+Selberg `Λ²` rows `(T₁ ∪ (B₁ᶜ \ T₂), B₁ᶜ)` over all `T₁ ⊆ B₁ \ {i₁}` and `T₂ ⊆ B₁ᶜ \ {i₂}`
+recovers the exact indicator of `twoBlockPartition B₁`. -/
+theorem sum_selbergPairRow_semiprime_eq_indicator {K : ℕ}
+    (B₁ : Finset (Fin K)) (i₁ i₂ : Fin K) (hi₁ : i₁ ∈ B₁) (hi₂ : i₂ ∈ B₁ᶜ)
+    (π : Setoid (Fin K)) :
+    ∑ T₁ ∈ (B₁.erase i₁).powerset, ∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset,
+      selbergPairRow (T₁ ∪ (B₁ᶜ \ T₂)) B₁ᶜ π =
+        if π = twoBlockPartition B₁ then 1 else 0 := by
+  have hfac :
+      (∑ T₁ ∈ (B₁.erase i₁).powerset, ∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset,
+        selbergPairRow (T₁ ∪ (B₁ᶜ \ T₂)) B₁ᶜ π)
+      = (if isBlockUnion π B₁ then 1 else 0) *
+          (∑ T₁ ∈ (B₁.erase i₁).powerset, mobiusDivisorRow T₁ π) *
+          (∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset, mobiusDivisorRow T₂ π) := by
+    calc
+      (∑ T₁ ∈ (B₁.erase i₁).powerset, ∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset,
+          selbergPairRow (T₁ ∪ (B₁ᶜ \ T₂)) B₁ᶜ π)
+          = ∑ T₁ ∈ (B₁.erase i₁).powerset, ∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset,
+              ((if isBlockUnion π B₁ then 1 else 0) * mobiusDivisorRow T₁ π) *
+                mobiusDivisorRow T₂ π := by
+            refine Finset.sum_congr rfl fun T₁ hT₁ => Finset.sum_congr rfl fun T₂ hT₂ => ?_
+            have hsub1 : T₁ ⊆ B₁ :=
+              (Finset.mem_powerset.mp hT₁).trans (Finset.erase_subset i₁ B₁)
+            have hsub2 : T₂ ⊆ B₁ᶜ :=
+              (Finset.mem_powerset.mp hT₂).trans (Finset.erase_subset i₂ B₁ᶜ)
+            exact selbergPairRow_semiprime_factor π B₁ T₁ T₂ hsub1 hsub2
+      _ = ∑ T₁ ∈ (B₁.erase i₁).powerset,
+            ((if isBlockUnion π B₁ then 1 else 0) * mobiusDivisorRow T₁ π) *
+              (∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset, mobiusDivisorRow T₂ π) := by
+            refine Finset.sum_congr rfl fun T₁ _ => (Finset.mul_sum _ _ _).symm
+      _ = (∑ T₁ ∈ (B₁.erase i₁).powerset,
+            (if isBlockUnion π B₁ then 1 else 0) * mobiusDivisorRow T₁ π) *
+              (∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset, mobiusDivisorRow T₂ π) :=
+            (Finset.sum_mul _ _ _).symm
+      _ = (if isBlockUnion π B₁ then 1 else 0) *
+            (∑ T₁ ∈ (B₁.erase i₁).powerset, mobiusDivisorRow T₁ π) *
+            (∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset, mobiusDivisorRow T₂ π) := by
+            rw [← Finset.mul_sum]
+  rw [hfac]
+  by_cases hB₁ : isBlockUnion π B₁
+  · have hB₂ : isBlockUnion π B₁ᶜ := (isBlockUnion_compl π B₁).mpr hB₁
+    rw [if_pos hB₁, one_mul,
+      sum_mobiusDivisorRow_in_block π B₁ i₁ hi₁ hB₁,
+      sum_mobiusDivisorRow_in_block π B₁ᶜ i₂ hi₂ hB₂]
+    have hiff :
+        ((blocksIn π B₁).erase (Quotient.mk π i₁) = ∅ ∧
+         (blocksIn π B₁ᶜ).erase (Quotient.mk π i₂) = ∅) ↔
+        π = twoBlockPartition B₁ := by
+      constructor
+      · rintro ⟨hQ₁, hQ₂⟩
+        apply Setoid.ext
+        intro a b
+        change π a b ↔ (a ∈ B₁ ↔ b ∈ B₁)
+        constructor
+        · exact hB₁ a b
+        · intro hmem
+          by_cases ha : a ∈ B₁
+          · have hb : b ∈ B₁ := hmem.mp ha
+            have hqa : Quotient.mk π a = Quotient.mk π i₁ := by
+              by_contra hne
+              have hm : Quotient.mk π a ∈ (blocksIn π B₁).erase (Quotient.mk π i₁) :=
+                Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, a, ha, rfl⟩⟩
+              rw [hQ₁] at hm; exact Finset.notMem_empty _ hm
+            have hqb : Quotient.mk π b = Quotient.mk π i₁ := by
+              by_contra hne
+              have hm : Quotient.mk π b ∈ (blocksIn π B₁).erase (Quotient.mk π i₁) :=
+                Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, b, hb, rfl⟩⟩
+              rw [hQ₁] at hm; exact Finset.notMem_empty _ hm
+            exact Quotient.exact (hqa.trans hqb.symm)
+          · have hb : b ∉ B₁ := fun hb => ha (hmem.mpr hb)
+            have ha' : a ∈ B₁ᶜ := Finset.mem_compl.mpr ha
+            have hb' : b ∈ B₁ᶜ := Finset.mem_compl.mpr hb
+            have hqa : Quotient.mk π a = Quotient.mk π i₂ := by
+              by_contra hne
+              have hm : Quotient.mk π a ∈ (blocksIn π B₁ᶜ).erase (Quotient.mk π i₂) :=
+                Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, a, ha', rfl⟩⟩
+              rw [hQ₂] at hm; exact Finset.notMem_empty _ hm
+            have hqb : Quotient.mk π b = Quotient.mk π i₂ := by
+              by_contra hne
+              have hm : Quotient.mk π b ∈ (blocksIn π B₁ᶜ).erase (Quotient.mk π i₂) :=
+                Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, b, hb', rfl⟩⟩
+              rw [hQ₂] at hm; exact Finset.notMem_empty _ hm
+            exact Quotient.exact (hqa.trans hqb.symm)
+      · intro heq
+        subst heq
+        constructor <;> (
+          ext q
+          simp only [Finset.mem_erase, blocksIn, Finset.mem_filter, Finset.mem_univ, true_and,
+            Finset.notMem_empty, iff_false, not_and, not_not]
+          rintro hne ⟨a, ha, rfl⟩
+          exact hne (Quotient.sound (by
+            change a ∈ B₁ ↔ _ ∈ B₁
+            try simp [ha, hi₁]
+            try simp [Finset.mem_compl.mp ha, Finset.mem_compl.mp hi₂])))
+    by_cases htop : π = twoBlockPartition B₁
+    · obtain ⟨h1, h2⟩ := hiff.mpr htop
+      simp [htop, h1, h2]
+    · have hnot : ¬ ((blocksIn π B₁).erase (Quotient.mk π i₁) = ∅ ∧
+          (blocksIn π B₁ᶜ).erase (Quotient.mk π i₂) = ∅) :=
+        fun h => htop (hiff.mp h)
+      by_cases h1 : (blocksIn π B₁).erase (Quotient.mk π i₁) = ∅
+      · have h2 : (blocksIn π B₁ᶜ).erase (Quotient.mk π i₂) ≠ ∅ := fun h2 => hnot ⟨h1, h2⟩
+        simp [htop, h1, h2]
+      · simp [htop, h1]
+  · have hne : π ≠ twoBlockPartition B₁ := by
+      intro heq
+      subst heq
+      exact hB₁ (fun i j hij => hij)
+    simp [hB₁, hne]
+
+/-- **No semiprime erasure by untruncated Selberg `Λ²` (all `K ≥ 2`, any commutative ring `R`)**:
+If `w : Π_K → R` annihilates every Selberg `Λ²` pair row `selbergPairRow S₁ S₂`, then
+`w (twoBlockPartition B₁) = 0` for every proper 2-block partition (`|π| = 2`).
+Combined with `no_prime_erasure_at_or_above_threshold`, any kernel vector (such as those
+forced by Burnside for `K ≥ 12`) is strictly supported on composites with `|π| ≥ 3`. -/
+theorem no_semiprime_erasure_untruncated {K : ℕ} {R : Type*} [CommRing R]
+    (B₁ : Finset (Fin K)) (i₁ i₂ : Fin K) (hi₁ : i₁ ∈ B₁) (hi₂ : i₂ ∈ B₁ᶜ)
+    (w : Setoid (Fin K) → R)
+    (hker : ∀ S₁ S₂ : Finset (Fin K),
+      ∑ π : Setoid (Fin K), w π * (selbergPairRow S₁ S₂ π : R) = 0) :
+    w (twoBlockPartition B₁) = 0 := by
+  have hsum_eq :
+      w (twoBlockPartition B₁) =
+        ∑ π : Setoid (Fin K), w π * (if π = twoBlockPartition B₁ then (1 : R) else 0) := by
+    simp
+  rw [hsum_eq]
+  have hind :
+      ∀ π : Setoid (Fin K),
+        (if π = twoBlockPartition B₁ then (1 : R) else 0) =
+        ∑ T₁ ∈ (B₁.erase i₁).powerset, ∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset,
+          (selbergPairRow (T₁ ∪ (B₁ᶜ \ T₂)) B₁ᶜ π : R) := by
+    intro π
+    have hZ := sum_selbergPairRow_semiprime_eq_indicator B₁ i₁ i₂ hi₁ hi₂ π
+    have hcast :
+        (∑ T₁ ∈ (B₁.erase i₁).powerset, ∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset,
+          (selbergPairRow (T₁ ∪ (B₁ᶜ \ T₂)) B₁ᶜ π : R))
+        = ((∑ T₁ ∈ (B₁.erase i₁).powerset, ∑ T₂ ∈ (B₁ᶜ.erase i₂).powerset,
+          selbergPairRow (T₁ ∪ (B₁ᶜ \ T₂)) B₁ᶜ π : ℤ) : R) := by
+      simp_rw [Int.cast_sum]
+    rw [hcast, hZ]
+    by_cases h : π = twoBlockPartition B₁ <;> simp [h]
+  simp_rw [hind, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun T₁ _ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun T₂ _ => ?_
+  exact hker (T₁ ∪ (B₁ᶜ \ T₂)) B₁ᶜ
+
 #print axioms collapseComplement_ne_bot
 #print axioms le_collapseComplement_iff
 #print axioms sum_lowerSet_collapseComplement
@@ -598,6 +980,9 @@ theorem no_prime_erasure_at_or_above_threshold {K : ℕ} {R : Type*} [CommRing R
 #print axioms selberg_individual_vanishes_below_half_threshold
 #print axioms sum_mobiusDivisorRow_avoiding_eq_prime_indicator
 #print axioms no_prime_erasure_at_or_above_threshold
+#print axioms selbergPairRow_semiprime_factor
+#print axioms sum_selbergPairRow_semiprime_eq_indicator
+#print axioms no_semiprime_erasure_untruncated
 
 end
 
