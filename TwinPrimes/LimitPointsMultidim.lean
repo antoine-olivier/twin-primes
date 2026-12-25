@@ -144,4 +144,46 @@ theorem integral_geometry_density_bound (T_pow_d d_fact K_max vol_L : ℝ)
   calc d_fact / K_max = d_fact * (1 / K_max) := by ring
     _ ≤ d_fact * (vol_L / T_pow_d) := mul_le_mul_of_nonneg_left h2 (le_of_lt hdf)
 
+/-- Lemma 1 (`J_2 / I_K` factorization for truncated product weights):
+from `J_2 ≤ R^2 * I_0`, `I_0 * (1 - p) ≤ I_K ≤ I_0`, and `R * I_0 * (1 - q) ≤ J_1`
+(where `I_0 = K^{-K} I_2^K` and `R = K^{-1} I_1^2 / I_2`), deduce
+`J_2 / I_K ≤ (1 / ((1 - p) * (1 - q)^2)) * (J_1 / I_K)^2`. -/
+theorem j2_factorization_bound (I0 R IK J1 J2 p q : ℝ)
+    (hR : 0 ≤ R) (hIK : 0 < IK)
+    (hp : p < 1) (hq : q < 1)
+    (hJ2 : J2 ≤ R ^ 2 * I0)
+    (hIK_lo : I0 * (1 - p) ≤ IK)
+    (hIK_hi : IK ≤ I0)
+    (hJ1_lo : R * I0 * (1 - q) ≤ J1) :
+    J2 / IK ≤ (1 / ((1 - p) * (1 - q) ^ 2)) * (J1 / IK) ^ 2 := by
+  have h1p : 0 < 1 - p := by linarith
+  have h1q : 0 < 1 - q := by linarith
+  have hden : 0 < (1 - p) * (1 - q) ^ 2 := by positivity
+  -- First, R * (1 - q) ≤ J1 / IK since IK ≤ I0
+  have hR_le : R * (1 - q) ≤ J1 / IK := by
+    rw [le_div_iff₀ hIK]
+    have hmul : R * (1 - q) * IK ≤ R * (1 - q) * I0 := by
+      have hRq : 0 ≤ R * (1 - q) := by positivity
+      exact mul_le_mul_of_nonneg_left hIK_hi hRq
+    linarith
+  have hR2_le : R ^ 2 * (1 - q) ^ 2 ≤ (J1 / IK) ^ 2 := by
+    have hsq : (R * (1 - q)) ^ 2 ≤ (J1 / IK) ^ 2 := by
+      exact pow_le_pow_left₀ (by positivity) hR_le 2
+    linarith [show (R * (1 - q)) ^ 2 = R ^ 2 * (1 - q) ^ 2 by ring]
+  -- Second, J2 / IK ≤ R^2 / (1 - p)
+  have hJ2_le : J2 / IK ≤ R ^ 2 / (1 - p) := by
+    rw [div_le_div_iff₀ hIK h1p]
+    have h1 : J2 * (1 - p) ≤ R ^ 2 * I0 * (1 - p) :=
+      mul_le_mul_of_nonneg_right hJ2 (le_of_lt h1p)
+    have h2 : R ^ 2 * (I0 * (1 - p)) ≤ R ^ 2 * IK :=
+      mul_le_mul_of_nonneg_left hIK_lo (sq_nonneg R)
+    linarith
+  -- Combine
+  calc J2 / IK
+      ≤ R ^ 2 / (1 - p) := hJ2_le
+    _ = (1 / ((1 - p) * (1 - q) ^ 2)) * (R ^ 2 * (1 - q) ^ 2) := by
+        field_simp
+    _ ≤ (1 / ((1 - p) * (1 - q) ^ 2)) * (J1 / IK) ^ 2 :=
+        mul_le_mul_of_nonneg_left hR2_le (by positivity)
+
 end LimitPointsMultidim
