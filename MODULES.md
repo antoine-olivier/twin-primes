@@ -7,10 +7,10 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 ## Summary
 
 - **Modules**: **194** across **17** domains
-- **Theorems**: **1455** (`lemma`: 429, `structure`: 47, `def`: 830)
+- **Theorems**: **1455** (`lemma`: 430, `structure`: 47, `def`: 830)
 - **Axiom checks (`#print axioms`)**: **1159**
 - **Hygiene gate**: **PASS** (`0` sorry, `0` axiom decls, `0` native_decide, `0` local paths)
-- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `c8e73900c68a`)
+- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `dfdafabd77c6`)
 
 ## Domains
 
@@ -27,7 +27,7 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 | [`GapInteriors`](#gapinteriors) | 5 | 20 | 0 | 0 | 2 | 20 |
 | [`H1Record156`](#h1record156) | 18 | 209 | 6 | 8 | 104 | 91 |
 | [`ParityBarriers`](#paritybarriers) | 30 | 196 | 83 | 1 | 118 | 185 |
-| [`ShortGapFrequency`](#shortgapfrequency) | 43 | 212 | 156 | 11 | 160 | 198 |
+| [`ShortGapFrequency`](#shortgapfrequency) | 43 | 212 | 157 | 11 | 160 | 198 |
 | [`SignedSumReduction`](#signedsumreduction) | 3 | 13 | 33 | 0 | 21 | 13 |
 | [`Targets`](#targets) | 4 | 15 | 0 | 0 | 1 | 15 |
 | [`TwinUpperBound`](#twinupperbound) | 35 | 378 | 0 | 12 | 196 | 262 |
@@ -255,7 +255,7 @@ Folder: [`TwinPrimes/ShortGapFrequency/`](TwinPrimes/ShortGapFrequency/) · 43 m
 | [`SieveSpike.lean`](TwinPrimes/ShortGapFrequency/SieveSpike.lean) | sieve-spike-divisor-expansion | proved | 1 | 5 | 0 | 3 | 1 | `spike`, `charge`, `envelope`, `spike_ge`, +5 more |
 | [`SieveSquare.lean`](TwinPrimes/ShortGapFrequency/SieveSquare.lean) | sieve-selberg-square-bound | proved | 2 | 3 | 1 | 4 | 2 | `feat`, `mass`, `normSum`, `Local`, +6 more |
 | [`SmallGapTransfer.lean`](TwinPrimes/ShortGapFrequency/SmallGapTransfer.lean) | combinatorial-exponent-transfer | proved | 5 | 0 | 0 | 0 | 5 | `choose_le_mul_choose_succ`, `sum_G_le_exact_plus_overfull`, `good_windows_lower_bound`, `card_le_mul_of_fiber_le`, +1 more |
-| [`TiltedLinearExpExponents.lean`](TwinPrimes/ShortGapFrequency/TiltedLinearExpExponents.lean) | tilted-linear-exp-exponents-formal | proved | 3 | 4 | 0 | 2 | 7 | `log_5_div_2_gt`, `exp_neg_78_div_100_lt`, `exp_neg_29_div_10_lt`, `exp_neg_187_div_100_lt`, +5 more |
+| [`TiltedLinearExpExponents.lean`](TwinPrimes/ShortGapFrequency/TiltedLinearExpExponents.lean) | tilted-linear-exp-exponents-formal | proved | 3 | 5 | 0 | 2 | 7 | `log_5_div_2_gt`, `exp_neg_78_div_100_lt`, `exp_neg_29_div_10_lt`, `exp_neg_187_div_100_lt`, +6 more |
 | [`UniformWHBridgeGen.lean`](TwinPrimes/ShortGapFrequency/UniformWHBridgeGen.lean) | general-uniform-wh-bridge | conditional | 9 | 0 | 3 | 3 | 12 | `MultiPrimeShortGapCert`, `MultiPrimeShortGapCert.toShortGapCert`, `toShortGapCert_spec`, `MomentBudget`, +11 more |
 | [`UpperSieve47.lean`](TwinPrimes/ShortGapFrequency/UpperSieve47.lean) | upper-sieve-majorant | conditional | 2 | 0 | 0 | 0 | 2 | `upper_sieve`, `frequency_of_weights` |
 | [`WHCert48Bridge.lean`](TwinPrimes/ShortGapFrequency/WHCert48Bridge.lean) | presieve-contract-bridge | conditional | 13 | 0 | 1 | 1 | 13 | `wh_tail_sum_le_half_eps`, `cert48_ratio_gt`, `cert48_margin_preserved_of_wh_budget`, `cert48_margin_preserved_of_half_eps`, +11 more |

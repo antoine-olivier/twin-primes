@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "c8e73900c68ad8373b0138acde20a8206de4c83ad599aeb6e9760223c1881549",
+  "corpus_sha256": "dfdafabd77c6a08dcf3874a7f7d3fd70f2848b8ab17ae18eee12b65a65f80237",
   "summary": {
     "module_count": 194,
     "domain_count": 17,
     "theorem_count": 1455,
-    "lemma_count": 429,
+    "lemma_count": 430,
     "structure_count": 47,
     "def_count": 830,
     "print_axioms_count": 1159,
@@ -243,7 +243,7 @@
       "domain": "ShortGapFrequency",
       "module_count": 43,
       "theorem_count": 212,
-      "lemma_count": 156,
+      "lemma_count": 157,
       "structure_count": 11,
       "def_count": 160,
       "print_axioms_count": 198,
@@ -3421,7 +3421,7 @@
       "path": "TwinPrimes/H1Record156/DivisorSumReduction.lean",
       "module": "TwinPrimes.H1Record156.DivisorSumReduction",
       "domain": "H1Record156",
-      "sha256": "80434cd307a82b99b8eb9e1c3213784e5be2027ef69bc3716d61673bc13fd69e",
+      "sha256": "6d0b105aa667348c88ef6479b8c2f7c0ffb54ad217a6704cdf6abbef88885d68",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
@@ -8082,7 +8082,7 @@
       "path": "TwinPrimes/ShortGapFrequency/TiltedLinearExpExponents.lean",
       "module": "TwinPrimes.ShortGapFrequency.TiltedLinearExpExponents",
       "domain": "ShortGapFrequency",
-      "sha256": "907ac928e6d9d0cab6f3f7fb11baec62347aa4bcc87828df94d25f3bacb33d4a",
+      "sha256": "ce915562fa8e0ddfc87a32c05ddf18d36ebe24e354066103dc689801733c250f",
       "imports": [
         "Mathlib.Tactic",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
@@ -8096,7 +8096,7 @@
       ],
       "counts": {
         "theorem": 3,
-        "lemma": 4,
+        "lemma": 5,
         "structure": 0,
         "def": 2,
         "print_axioms": 7
@@ -8106,6 +8106,7 @@
         "exp_neg_78_div_100_lt",
         "exp_neg_29_div_10_lt",
         "exp_neg_187_div_100_lt",
+        "rpow_51_lt_inv_2000",
         "maynardTiltedLB",
         "tilted_linear_exp_mk_gt_4m",
         "tilted_beats_linear_exp_all_m",
