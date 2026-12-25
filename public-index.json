@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "ad1ac5e53fcfc56bb61f3ee5256dccbd68a6c037f88a51d82133177839d1b9ab",
+  "corpus_sha256": "871685ea900bdb4188149aa2acbf19473540caa34efa6d7d21a427e3a1029fb7",
   "summary": {
-    "module_count": 171,
-    "domain_count": 16,
-    "theorem_count": 1226,
-    "lemma_count": 347,
-    "structure_count": 46,
-    "def_count": 740,
-    "print_axioms_count": 985,
+    "module_count": 190,
+    "domain_count": 17,
+    "theorem_count": 1394,
+    "lemma_count": 390,
+    "structure_count": 47,
+    "def_count": 813,
+    "print_axioms_count": 1122,
     "hygiene": {
       "status": "pass",
       "sorry_count": 0,
@@ -33,6 +33,19 @@
       ]
     },
     {
+      "domain": "AnalyticFoundations",
+      "module_count": 2,
+      "theorem_count": 18,
+      "lemma_count": 5,
+      "structure_count": 0,
+      "def_count": 3,
+      "print_axioms_count": 12,
+      "modules": [
+        "TwinPrimes/AnalyticFoundations/LargeSieveAdditive.lean",
+        "TwinPrimes/AnalyticFoundations/VaughanIdentity.lean"
+      ]
+    },
+    {
       "domain": "BilinearCauchy",
       "module_count": 3,
       "theorem_count": 34,
@@ -48,12 +61,12 @@
     },
     {
       "domain": "BoundedGapSieve",
-      "module_count": 19,
-      "theorem_count": 122,
-      "lemma_count": 72,
+      "module_count": 23,
+      "theorem_count": 159,
+      "lemma_count": 75,
       "structure_count": 1,
-      "def_count": 85,
-      "print_axioms_count": 116,
+      "def_count": 103,
+      "print_axioms_count": 153,
       "modules": [
         "TwinPrimes/BoundedGapSieve/Admissible94.lean",
         "TwinPrimes/BoundedGapSieve/AngularInverse.lean",
@@ -66,7 +79,11 @@
         "TwinPrimes/BoundedGapSieve/K11DenseElimination.lean",
         "TwinPrimes/BoundedGapSieve/K11DoubleInversion.lean",
         "TwinPrimes/BoundedGapSieve/K11LeafClassification.lean",
+        "TwinPrimes/BoundedGapSieve/K11Margin46x.lean",
+        "TwinPrimes/BoundedGapSieve/K11Margin46xCert.lean",
         "TwinPrimes/BoundedGapSieve/K11MobiusVanishing.lean",
+        "TwinPrimes/BoundedGapSieve/K11ModeFactorization.lean",
+        "TwinPrimes/BoundedGapSieve/K11PretentiousRepulsion.lean",
         "TwinPrimes/BoundedGapSieve/K11ProjectionCauchy.lean",
         "TwinPrimes/BoundedGapSieve/K11RectangularContraction.lean",
         "TwinPrimes/BoundedGapSieve/K11RectangularObstruction.lean",
@@ -154,43 +171,53 @@
     },
     {
       "domain": "H1Record156",
-      "module_count": 11,
-      "theorem_count": 128,
-      "lemma_count": 3,
-      "structure_count": 7,
-      "def_count": 78,
-      "print_axioms_count": 66,
+      "module_count": 17,
+      "theorem_count": 179,
+      "lemma_count": 5,
+      "structure_count": 8,
+      "def_count": 101,
+      "print_axioms_count": 90,
       "modules": [
         "TwinPrimes/H1Record156/Admissible34.lean",
+        "TwinPrimes/H1Record156/BareissPositiveDefinite.lean",
         "TwinPrimes/H1Record156/ConsecutivePrimeLiminf.lean",
         "TwinPrimes/H1Record156/DistributionInterfaces.lean",
+        "TwinPrimes/H1Record156/DivisorSumReduction.lean",
+        "TwinPrimes/H1Record156/MainTheorem156.lean",
         "TwinPrimes/H1Record156/MajorantLimitBound.lean",
         "TwinPrimes/H1Record156/ParametersAndRows.lean",
         "TwinPrimes/H1Record156/RestrictionCost.lean",
         "TwinPrimes/H1Record156/RowReplacementCauchy.lean",
+        "TwinPrimes/H1Record156/SRowParameters81.lean",
         "TwinPrimes/H1Record156/ShellCorrectionBound.lean",
         "TwinPrimes/H1Record156/SieveAsymptoticBridge.lean",
         "TwinPrimes/H1Record156/SieveMajorantPositivity.lean",
+        "TwinPrimes/H1Record156/SieveQuadratureBounds.lean",
+        "TwinPrimes/H1Record156/SmoothCutoffConvolution.lean",
         "TwinPrimes/H1Record156/Verify156ExactCert.lean"
       ]
     },
     {
       "domain": "ParityBarriers",
-      "module_count": 23,
-      "theorem_count": 137,
-      "lemma_count": 47,
+      "module_count": 29,
+      "theorem_count": 193,
+      "lemma_count": 80,
       "structure_count": 1,
-      "def_count": 89,
-      "print_axioms_count": 122,
+      "def_count": 117,
+      "print_axioms_count": 180,
       "modules": [
+        "TwinPrimes/ParityBarriers/BilateralConjugateOpt.lean",
         "TwinPrimes/ParityBarriers/BlockRigidity.lean",
         "TwinPrimes/ParityBarriers/CarrySquare.lean",
         "TwinPrimes/ParityBarriers/CentralQuadratic.lean",
         "TwinPrimes/ParityBarriers/CommonWeight.lean",
         "TwinPrimes/ParityBarriers/ConjugateBilateral.lean",
         "TwinPrimes/ParityBarriers/DisjointBlocks.lean",
+        "TwinPrimes/ParityBarriers/FactorTreeDefect.lean",
         "TwinPrimes/ParityBarriers/GramLift.lean",
+        "TwinPrimes/ParityBarriers/J1Unilateral140.lean",
         "TwinPrimes/ParityBarriers/MobiusDegreeObstruction.lean",
+        "TwinPrimes/ParityBarriers/MobiusSelbergBurnside.lean",
         "TwinPrimes/ParityBarriers/MobiusSelbergThreshold.lean",
         "TwinPrimes/ParityBarriers/OddCorrelation.lean",
         "TwinPrimes/ParityBarriers/ParityObstruction.lean",
@@ -198,7 +225,9 @@
         "TwinPrimes/ParityBarriers/Rank4DivisorTest.lean",
         "TwinPrimes/ParityBarriers/Rank4ThresholdCert.lean",
         "TwinPrimes/ParityBarriers/Rank5LowerBound.lean",
+        "TwinPrimes/ParityBarriers/Rank5PushCert.lean",
         "TwinPrimes/ParityBarriers/RankKPeelingBound.lean",
+        "TwinPrimes/ParityBarriers/SelbergPiKObstruction.lean",
         "TwinPrimes/ParityBarriers/SevenBands.lean",
         "TwinPrimes/ParityBarriers/SignedResidues.lean",
         "TwinPrimes/ParityBarriers/SignedTrees.lean",
@@ -291,14 +320,15 @@
     },
     {
       "domain": "TwinUpperBound",
-      "module_count": 34,
-      "theorem_count": 372,
+      "module_count": 35,
+      "theorem_count": 378,
       "lemma_count": 0,
       "structure_count": 12,
-      "def_count": 195,
-      "print_axioms_count": 256,
+      "def_count": 196,
+      "print_axioms_count": 262,
       "modules": [
         "TwinPrimes/TwinUpperBound/AffineCellCover.lean",
+        "TwinPrimes/TwinUpperBound/BoxSeparationDischarge.lean",
         "TwinPrimes/TwinUpperBound/BuchstabSlices.lean",
         "TwinPrimes/TwinUpperBound/ChordKernel1.lean",
         "TwinPrimes/TwinUpperBound/ChordKernel2.lean",
@@ -512,6 +542,109 @@
         ],
         "combines_with": [
           "Rigidity"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/AnalyticFoundations/LargeSieveAdditive.lean",
+      "module": "TwinPrimes.AnalyticFoundations.LargeSieveAdditive",
+      "domain": "AnalyticFoundations",
+      "sha256": "487c9ede86fd999bec29e2275669c9a33d8920f870a4ba38f7453268b2c060e0",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 5,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 5
+      },
+      "main_declarations": [
+        "duality_principle",
+        "gallagher_sobolev",
+        "trigPoly",
+        "parseval_trigPoly",
+        "additive_large_sieve",
+        "additive_large_sieve_dual"
+      ],
+      "metadata": {
+        "domain": "AnalyticFoundations",
+        "role": "additive-large-sieve",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "duality_principle",
+          "gallagher_sobolev",
+          "trigPoly",
+          "parseval_trigPoly",
+          "additive_large_sieve",
+          "additive_large_sieve_dual"
+        ],
+        "combines_with": [
+          "VaughanIdentity",
+          "LargeSieveMultiplicative",
+          "BombieriVinogradov"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/AnalyticFoundations/VaughanIdentity.lean",
+      "module": "TwinPrimes.AnalyticFoundations.VaughanIdentity",
+      "domain": "AnalyticFoundations",
+      "sha256": "5e6e40b866d448a75903bf03f23e7b5869f981c2198afc66fab6e01727e254c7",
+      "imports": [
+        "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 13,
+        "lemma": 0,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 7
+      },
+      "main_declarations": [
+        "truncLe",
+        "truncGt",
+        "truncLe_apply",
+        "truncGt_apply",
+        "truncLe_eq_zero_of_lt",
+        "truncGt_eq_zero_of_le",
+        "truncLe_add_truncGt",
+        "vaughan_identity",
+        "truncGt_mul_zeta_eq_zero_of_le",
+        "truncGt_moebius_mul_zeta_eq_zero",
+        "sum_vonMangoldt_smul_vaughan",
+        "sum_vonMangoldt_mul_vaughan",
+        "sum_vonMangoldt_complex_vaughan"
+      ],
+      "metadata": {
+        "domain": "AnalyticFoundations",
+        "role": "vaughan-identity",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "truncLe",
+          "truncGt",
+          "truncLe_add_truncGt",
+          "vaughan_identity",
+          "truncGt_mul_zeta_eq_zero_of_le",
+          "truncGt_moebius_mul_zeta_eq_zero",
+          "sum_vonMangoldt_smul_vaughan",
+          "sum_vonMangoldt_mul_vaughan",
+          "sum_vonMangoldt_complex_vaughan"
+        ],
+        "combines_with": [
+          "LargeSieveAdditive",
+          "BombieriVinogradov"
         ]
       },
       "hygiene_issues": []
@@ -1085,7 +1218,7 @@
       "path": "TwinPrimes/BoundedGapSieve/K11DenseElimination.lean",
       "module": "TwinPrimes.BoundedGapSieve.K11DenseElimination",
       "domain": "BoundedGapSieve",
-      "sha256": "8ac86de79d8977d019b2303b1fcb321ddce6426880461540df67ac36fd62cc83",
+      "sha256": "03cdf05d3ffd6f70c8ff0d3a404476011216718125c958d40764120a36708663",
       "imports": [
         "Mathlib.Data.Finset.Card",
         "Mathlib.Data.Finset.Basic",
@@ -1281,6 +1414,124 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/BoundedGapSieve/K11Margin46x.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11Margin46x",
+      "domain": "BoundedGapSieve",
+      "sha256": "153713fdb1beccb805d90cb1c0917ed9253b2a0621755b54a892a1e8f845ff16",
+      "imports": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic",
+        "TwinPrimes.BoundedGapSieve.K11ClippingMargin"
+      ],
+      "counts": {
+        "theorem": 8,
+        "lemma": 2,
+        "structure": 0,
+        "def": 7,
+        "print_axioms": 8
+      },
+      "main_declarations": [
+        "M_glob",
+        "clipMargin45x_quad",
+        "clipMargin45x_secant",
+        "clipMargin46x_quad",
+        "clipMargin46x_secant",
+        "theta5978493Margin",
+        "theta5978417Margin",
+        "rank_taylor_M_glob",
+        "rank_taylor_M_glob_neg_22",
+        "clipMargin45x_cert",
+        "clipMargin46x_cert",
+        "theta5978493_cert",
+        "theta5978492_neg_cert",
+        "theta5978417_cert",
+        "theta5978416_neg_cert"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "margin-push-46x-and-theta-ceilings",
+        "status": "proved",
+        "requires": [
+          "K11ClippingMargin"
+        ],
+        "provides": [
+          "M_glob",
+          "clipMargin45x_quad",
+          "clipMargin45x_secant",
+          "clipMargin46x_quad",
+          "clipMargin46x_secant",
+          "theta5978493Margin",
+          "theta5978417Margin",
+          "rank_taylor_M_glob",
+          "rank_taylor_M_glob_neg_22",
+          "clipMargin45x_cert",
+          "clipMargin46x_cert",
+          "theta5978493_cert",
+          "theta5978492_neg_cert",
+          "theta5978417_cert",
+          "theta5978416_neg_cert"
+        ],
+        "combines_with": [
+          "K11ClippingMargin",
+          "K11Margin46xCert",
+          "K11ProjectionCauchy"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/BoundedGapSieve/K11Margin46xCert.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11Margin46xCert",
+      "domain": "BoundedGapSieve",
+      "sha256": "e5cdef11f9a4dd7ecca26431ec2cc45b4a65084b71465326b49953f30c328f44",
+      "imports": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic",
+        "TwinPrimes.BoundedGapSieve.K11ClippingMargin"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 0,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 5
+      },
+      "main_declarations": [
+        "clipMargin46x",
+        "clipMarginPava41",
+        "denseMaskCostPlusK11",
+        "clipMargin46x_cauchy_and_net",
+        "clipMargin46x_ratio_vs_baseline",
+        "clipMarginPava41_and_dense_budget",
+        "expTaylor18",
+        "rank_taylor_M_table",
+        "dense_extended_grids_cert"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "margin-46x-and-dense-grid-cert",
+        "status": "proved",
+        "requires": [
+          "K11ClippingMargin"
+        ],
+        "provides": [
+          "clipMargin46x",
+          "clipMarginPava41",
+          "denseMaskCostPlusK11",
+          "clipMargin46x_cauchy_and_net",
+          "clipMargin46x_ratio_vs_baseline",
+          "rank_taylor_M_table",
+          "dense_extended_grids_cert"
+        ],
+        "combines_with": [
+          "K11ClippingMargin",
+          "K11LeafClassification",
+          "K11RectangularObstruction"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/BoundedGapSieve/K11MobiusVanishing.lean",
       "module": "TwinPrimes.BoundedGapSieve.K11MobiusVanishing",
       "domain": "BoundedGapSieve",
@@ -1338,6 +1589,145 @@
           "K11DoubleInversion",
           "K11ProjectionCauchy",
           "K11ClippingMargin"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/BoundedGapSieve/K11ModeFactorization.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11ModeFactorization",
+      "domain": "BoundedGapSieve",
+      "sha256": "05031c4826486d3417a14633daf150e6e9e75a758a389f2fde8b19be4e7b8c92",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Tactic",
+        "TwinPrimes.BoundedGapSieve.K11DoubleInversion",
+        "TwinPrimes.BoundedGapSieve.K11RectangularObstruction"
+      ],
+      "counts": {
+        "theorem": 10,
+        "lemma": 1,
+        "structure": 0,
+        "def": 3,
+        "print_axioms": 10
+      },
+      "main_declarations": [
+        "spectralSum",
+        "spectral_decomp_split",
+        "truncation_linf_bound",
+        "truncation_cauchy_schwarz",
+        "coupledHom",
+        "coupledHom_apply",
+        "bilinear_mode_factorization",
+        "rankOneKernel",
+        "rectSum_rankOneKernel",
+        "rectSum_mode_lift",
+        "H_coupled_eq_zero_of_rp_le",
+        "H_coupled_eq_zero_of_r_le",
+        "spectral_H_eq_zero_of_rp_le",
+        "spectral_H_eq_zero_of_r_le"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "mode-spectral-factorization",
+        "status": "proved",
+        "requires": [
+          "K11DoubleInversion",
+          "K11RectangularObstruction"
+        ],
+        "provides": [
+          "spectralSum",
+          "spectral_decomp_split",
+          "truncation_linf_bound",
+          "truncation_cauchy_schwarz",
+          "coupledHom",
+          "bilinear_mode_factorization",
+          "rankOneKernel",
+          "rectSum_mode_lift",
+          "H_coupled_eq_zero_of_rp_le",
+          "H_coupled_eq_zero_of_r_le",
+          "spectral_H_eq_zero_of_rp_le",
+          "spectral_H_eq_zero_of_r_le"
+        ],
+        "combines_with": [
+          "K11ProjectionCauchy",
+          "K11MobiusVanishing",
+          "K11ClippingMargin"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/BoundedGapSieve/K11PretentiousRepulsion.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11PretentiousRepulsion",
+      "domain": "BoundedGapSieve",
+      "sha256": "99d1fe87f292a976da35d1c790dd57f14c5c762e4b3ba662f33165887caf1b3c",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 14,
+        "lemma": 0,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 14
+      },
+      "main_declarations": [
+        "pretDistSq",
+        "pretDist",
+        "pretDistSq_nonneg",
+        "pretDist_nonneg",
+        "pretDistSq_symm",
+        "pretDist_symm",
+        "pretDistSq_eq_half_sq_of_norm_one",
+        "pretDist_triangle",
+        "pretDistSq_mul_right",
+        "pretDist_mul_right",
+        "pret_repulsion_pair",
+        "pretPairs",
+        "closePairs",
+        "pretPairs_fiber_sq_le_closePairs",
+        "pretPairs_card_sq_le_alpha",
+        "angle_sep_one_sub_re",
+        "filtered_char_pretDist_one_lb",
+        "filtered_char_vs_aligned_model"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "pretentious-repulsion",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "pretDistSq",
+          "pretDist",
+          "pretDistSq_nonneg",
+          "pretDist_nonneg",
+          "pretDist_symm",
+          "pretDistSq_eq_half_sq_of_norm_one",
+          "pretDist_triangle",
+          "pretDist_mul_right",
+          "pret_repulsion_pair",
+          "pretPairs",
+          "closePairs",
+          "pretPairs_fiber_sq_le_closePairs",
+          "pretPairs_card_sq_le_alpha",
+          "angle_sep_one_sub_re",
+          "filtered_char_pretDist_one_lb",
+          "filtered_char_vs_aligned_model"
+        ],
+        "combines_with": [
+          "K11ProjectionCauchy",
+          "K11RectangularObstruction",
+          "BoundedGapContract",
+          "BoundedGapTarget"
         ]
       },
       "hygiene_issues": []
@@ -2821,6 +3211,84 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record156/BareissPositiveDefinite.lean",
+      "module": "TwinPrimes.H1Record156.BareissPositiveDefinite",
+      "domain": "H1Record156",
+      "sha256": "97ec16b1342718971f58764f7d2ed7e949a09323d6fc414f6466b37997fb9b96",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Fintype.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 12,
+        "lemma": 0,
+        "structure": 0,
+        "def": 7,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "qform",
+        "IsSymmFn",
+        "IsPD",
+        "IsPSDFn",
+        "isPD_implies_isPSDFn",
+        "schurComplement",
+        "schur_complement_qform_eq",
+        "isPD_of_schur_complement",
+        "qform_const_mul",
+        "isPD_of_pos_mul",
+        "bareissStep",
+        "bareissStep_eq_mul_schurComplement",
+        "isPD_of_bareissStep",
+        "IsSkewSymmFn",
+        "skew_symm_bilinear_add_eq_zero",
+        "skew_symm_qform_eq_zero",
+        "qform_add_skew_symm",
+        "deletion_block_quad_eq",
+        "deletion_block_quad_nonneg"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "bareiss-schur-positive-definiteness",
+        "status": "proved",
+        "requires": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Data.Fintype.Basic",
+          "Mathlib.Algebra.BigOperators.Fin",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "Mathlib.Tactic"
+        ],
+        "provides": [
+          "qform",
+          "IsSymmFn",
+          "IsPD",
+          "IsPSDFn",
+          "isPD_implies_isPSDFn",
+          "schurComplement",
+          "schur_complement_qform_eq",
+          "isPD_of_schur_complement",
+          "qform_const_mul",
+          "isPD_of_pos_mul",
+          "bareissStep",
+          "bareissStep_eq_mul_schurComplement",
+          "isPD_of_bareissStep",
+          "IsSkewSymmFn",
+          "skew_symm_bilinear_add_eq_zero",
+          "skew_symm_qform_eq_zero",
+          "qform_add_skew_symm",
+          "deletion_block_quad_eq",
+          "deletion_block_quad_nonneg"
+        ],
+        "combines_with": [
+          "SieveMajorantPositivity"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/ConsecutivePrimeLiminf.lean",
       "module": "TwinPrimes.H1Record156.ConsecutivePrimeLiminf",
       "domain": "H1Record156",
@@ -2877,7 +3345,7 @@
       "path": "TwinPrimes/H1Record156/DistributionInterfaces.lean",
       "module": "TwinPrimes.H1Record156.DistributionInterfaces",
       "domain": "H1Record156",
-      "sha256": "14c0be5efe62373d61a2d14cfcedfae9e8ecf3090e8225cb410f55ef6d91ce6a",
+      "sha256": "242ee94389124f2b317733fce53b7024ff2baa7609124ddb563df408e568d85d",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
@@ -2941,6 +3409,143 @@
         "combines_with": [
           "TwinPrimes.Contracts.BoundedGap",
           "TwinPrimes.Targets.BoundedGap"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/DivisorSumReduction.lean",
+      "module": "TwinPrimes.H1Record156.DivisorSumReduction",
+      "domain": "H1Record156",
+      "sha256": "b2881d4243b1ed29c89e50e6362b8d3e4ae649a310bd370a0401df9af712ad16",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 18,
+        "lemma": 2,
+        "structure": 0,
+        "def": 3,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "chiP",
+        "chiP_of_dvd",
+        "chiP_zero",
+        "chiP_of_not_dvd",
+        "chiP_periodic",
+        "chiP_mod",
+        "chiP_abs_le_one",
+        "chiP_sum_range_eq_zero",
+        "chiP_sq_sum_range",
+        "coprime_indicator_eq_chiP",
+        "chiD",
+        "prod_coprime_indicator_eq_sum_chiD",
+        "discrepancy",
+        "discrepancy_zero",
+        "discrepancy_add",
+        "discrepancy_smul",
+        "discrepancy_sum",
+        "abs_discrepancy_sum_le",
+        "weighted_discrepancy_sum_le",
+        "abs_weighted_discrepancy_sum_le",
+        "weighted_discrepancy_sum_le_of_bounds"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "divisor-sum-reduction",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "chiP",
+          "chiP_of_dvd",
+          "chiP_zero",
+          "chiP_of_not_dvd",
+          "chiP_periodic",
+          "chiP_mod",
+          "chiP_abs_le_one",
+          "chiP_sum_range_eq_zero",
+          "chiP_sq_sum_range",
+          "coprime_indicator_eq_chiP",
+          "chiD",
+          "prod_coprime_indicator_eq_sum_chiD",
+          "discrepancy",
+          "discrepancy_zero",
+          "discrepancy_add",
+          "discrepancy_smul",
+          "discrepancy_sum",
+          "abs_discrepancy_sum_le",
+          "weighted_discrepancy_sum_le",
+          "abs_weighted_discrepancy_sum_le",
+          "weighted_discrepancy_sum_le_of_bounds"
+        ],
+        "combines_with": [
+          "TwinPrimes.H1Record156"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/MainTheorem156.lean",
+      "module": "TwinPrimes.H1Record156.MainTheorem156",
+      "domain": "H1Record156",
+      "sha256": "ab098771a5eec83b455b3eb5fe4d7f1283424757e2778b06d1da66f260bd0026",
+      "imports": [
+        "TwinPrimes.H1Record156.Admissible34",
+        "TwinPrimes.H1Record156.ParametersAndRows",
+        "TwinPrimes.H1Record156.SieveMajorantPositivity",
+        "TwinPrimes.H1Record156.ConsecutivePrimeLiminf",
+        "TwinPrimes.H1Record156.DistributionInterfaces",
+        "TwinPrimes.H1Record156.RowReplacementCauchy",
+        "TwinPrimes.H1Record156.RestrictionCost",
+        "TwinPrimes.H1Record156.ShellCorrectionBound",
+        "TwinPrimes.H1Record156.MajorantLimitBound",
+        "TwinPrimes.H1Record156.Verify156ExactCert",
+        "TwinPrimes.H1Record156.SieveAsymptoticBridge"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 0,
+        "structure": 1,
+        "def": 1,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "h34PrimeCount",
+        "Liu156AnalyticInputs",
+        "liu156_final_margin_pos",
+        "liu156_infinitely_many_prime_pairs",
+        "primeGapLiminf_le_156"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "main-theorem-assembly",
+        "status": "conditional",
+        "requires": [
+          "Admissible34",
+          "ParametersAndRows",
+          "SieveMajorantPositivity",
+          "ConsecutivePrimeLiminf",
+          "DistributionInterfaces",
+          "RowReplacementCauchy",
+          "RestrictionCost",
+          "ShellCorrectionBound",
+          "MajorantLimitBound",
+          "Verify156ExactCert",
+          "SieveAsymptoticBridge"
+        ],
+        "provides": [
+          "h34PrimeCount",
+          "Liu156AnalyticInputs",
+          "liu156_final_margin_pos",
+          "liu156_infinitely_many_prime_pairs",
+          "primeGapLiminf_le_156"
+        ],
+        "combines_with": [
+          "TwinPrimes.H1Record156"
         ]
       },
       "hygiene_issues": []
@@ -3152,7 +3757,7 @@
       "path": "TwinPrimes/H1Record156/RestrictionCost.lean",
       "module": "TwinPrimes.H1Record156.RestrictionCost",
       "domain": "H1Record156",
-      "sha256": "a01849eaac43cd0d8521351cac7abd3e2d84c2f76812ed961172717e74171d8d",
+      "sha256": "34097851227e0f9253ea33b59c113aa5b8cd0cb63572e358611c7a553b946015",
       "imports": [
         "Mathlib.Analysis.InnerProductSpace.Basic",
         "Mathlib.Analysis.Real.Sqrt",
@@ -3216,7 +3821,7 @@
       "path": "TwinPrimes/H1Record156/RowReplacementCauchy.lean",
       "module": "TwinPrimes.H1Record156.RowReplacementCauchy",
       "domain": "H1Record156",
-      "sha256": "f2e09e61d478e5124ab55e31fa84e701c62fa2cd218348f797f560b188c273fb",
+      "sha256": "87342ce3a2511d2c918fabf237b721be3876f22f0d6e9c110ace3708ef978544",
       "imports": [
         "Mathlib.Analysis.Real.Sqrt",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
@@ -3225,11 +3830,11 @@
         "Mathlib.Tactic"
       ],
       "counts": {
-        "theorem": 16,
+        "theorem": 17,
         "lemma": 0,
         "structure": 0,
         "def": 2,
-        "print_axioms": 16
+        "print_axioms": 17
       },
       "main_declarations": [
         "two_mul_ge_neg_weighted_sq",
@@ -3249,7 +3854,8 @@
         "price_splitting",
         "cor_11_8_split",
         "cor_11_8_split_expanded",
-        "lem_11_7_P_functional_nonneg_of_prop_11_6"
+        "lem_11_7_P_functional_nonneg_of_prop_11_6",
+        "lem_11_7_P_functional_le_add_of_prop_11_6"
       ],
       "metadata": {
         "domain": "H1Record156",
@@ -3277,10 +3883,82 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record156/SRowParameters81.lean",
+      "module": "TwinPrimes.H1Record156.SRowParameters81",
+      "domain": "H1Record156",
+      "sha256": "7d0a57aeb3047ea8d6ba6fb477a6c893608a3a0948885fc2e929008d8e4c46f5",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 9,
+        "lemma": 0,
+        "structure": 0,
+        "def": 11,
+        "print_axioms": 9
+      },
+      "main_declarations": [
+        "sRowInts",
+        "sRowInts_length",
+        "sRowInts_strictly_increasing",
+        "sRowInts_bounds",
+        "sRowT",
+        "sRowOmega",
+        "sRowCostJ",
+        "sRowOmega_pos",
+        "sRowCostJ_pos",
+        "sRowOmega_telescope",
+        "mixtureWeightSum",
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "m1",
+        "m2",
+        "terminal_const_le_270018",
+        "terminal_const_exact_ceil",
+        "terminal_const_exact_floor"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "s-row-parameters-81-and-terminal-constant",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "sRowInts",
+          "sRowInts_length",
+          "sRowInts_strictly_increasing",
+          "sRowInts_bounds",
+          "sRowT",
+          "sRowOmega",
+          "sRowCostJ",
+          "sRowOmega_pos",
+          "sRowCostJ_pos",
+          "sRowOmega_telescope",
+          "mixtureWeightSum",
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "m1",
+          "m2",
+          "terminal_const_le_270018",
+          "terminal_const_exact_ceil",
+          "terminal_const_exact_floor"
+        ],
+        "combines_with": [
+          "ParametersAndRows"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/ShellCorrectionBound.lean",
       "module": "TwinPrimes.H1Record156.ShellCorrectionBound",
       "domain": "H1Record156",
-      "sha256": "d211ef4457b6a916e518755c230766bfaed89a38b90515b2e6ef488e1205734c",
+      "sha256": "f4217896d65a38bed9a0aac25517f14ede2e86b2f864493657a7735b95e61ae6",
       "imports": [
         "Mathlib.Analysis.Real.Sqrt",
         "Mathlib.Algebra.Order.BigOperators.Group.Finset",
@@ -3296,7 +3974,7 @@
       "main_declarations": [
         "A_bound",
         "B_bound",
-        "mC_bound",
+        "mC_shell_bound",
         "loss16_1",
         "sq_le_sq_add_sqrt_of_triangle",
         "shell_sum_mono",
@@ -3326,12 +4004,11 @@
       "path": "TwinPrimes/H1Record156/SieveAsymptoticBridge.lean",
       "module": "TwinPrimes.H1Record156.SieveAsymptoticBridge",
       "domain": "H1Record156",
-      "sha256": "632fc2d53706d02f4db27ea61b6f334d144a6d9a19706c6788f2b5206b45a16a",
+      "sha256": "c8a26196bc11e6782938365bfe124b3e20c455ed8c683eb738b9445c0288eb99",
       "imports": [
-        "Mathlib.Data.Real.EReal",
+        "Mathlib.Data.EReal.Basic",
         "Mathlib.Order.LiminfLimsup",
-        "Mathlib.Topology.MetricSpace.Pseudo.Defs",
-        "Mathlib.Topology.Order.Basic",
+        "Mathlib.Topology.Instances.Real.Lemmas",
         "Mathlib.Tactic.Linarith"
       ],
       "counts": {
@@ -3413,6 +4090,90 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record156/SieveQuadratureBounds.lean",
+      "module": "TwinPrimes.H1Record156.SieveQuadratureBounds",
+      "domain": "H1Record156",
+      "sha256": "bc78f5fb54ac6d3868536527709a5aa23cd6d0e63b63aaf6ac97db7794954c8c",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 0,
+        "structure": 0,
+        "def": 0,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "quadrature_shell_error_bound",
+        "shell_enclosure_diff",
+        "ellipsoid_cauchy_schwarz",
+        "prop_13_12_trace_ellipsoid_bound"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "sieve-quadrature-ellipsoid-bounds",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "quadrature_shell_error_bound",
+          "shell_enclosure_diff",
+          "ellipsoid_cauchy_schwarz",
+          "prop_13_12_trace_ellipsoid_bound"
+        ],
+        "combines_with": [
+          "TwinPrimes.H1Record156"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SmoothCutoffConvolution.lean",
+      "module": "TwinPrimes.H1Record156.SmoothCutoffConvolution",
+      "domain": "H1Record156",
+      "sha256": "4fdfebace7a5b291fa7b333e2353a8d034b2acca03c736fefc4497395bdbb2b3",
+      "imports": [
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 0,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "minorantK0",
+        "minorantK0_ge_floor",
+        "minorantK0_upper_from_components",
+        "weighted_ratio_cauchy_schwarz",
+        "weighted_ratio_am_gm"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "smooth-cutoff-convolution-minorant-cauchy",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "minorantK0",
+          "minorantK0_ge_floor",
+          "minorantK0_upper_from_components",
+          "weighted_ratio_cauchy_schwarz",
+          "weighted_ratio_am_gm"
+        ],
+        "combines_with": [
+          "TwinPrimes.H1Record156.RowReplacementCauchy"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/Verify156ExactCert.lean",
       "module": "TwinPrimes.H1Record156.Verify156ExactCert",
       "domain": "H1Record156",
@@ -3487,6 +4248,73 @@
           "D0_256_upper_le"
         ],
         "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/BilateralConjugateOpt.lean",
+      "module": "TwinPrimes.ParityBarriers.BilateralConjugateOpt",
+      "domain": "ParityBarriers",
+      "sha256": "701345f97fa0a026d011302caef9afe62a8131ca58ea4bb0c5edc5ff88a3b6cc",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 12,
+        "lemma": 0,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 12
+      },
+      "main_declarations": [
+        "rampWeight",
+        "rampSigma",
+        "conjugate_five_ninths_cell_optimal",
+        "conjugate_five_ninths_multiband_optimal",
+        "hinge_weight_c3_ge_two",
+        "conjugate_ramp_c3_eq_two",
+        "conjugate_ramp_bilateral_identity",
+        "conjugate_ramp_bilateral_le_N",
+        "bilateral_gamma_U2_le_N",
+        "bilateral_gamma_one_le_N",
+        "cubic_three_mark_family_le_N",
+        "cubic_vertex_A_le_N",
+        "cubic_vertex_B_le_N",
+        "cubic_vertex_C_le_N"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "optimality-and-families",
+        "status": "verified",
+        "requires": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Data.Fintype.BigOperators",
+          "Mathlib.Tactic"
+        ],
+        "provides": [
+          "rampWeight",
+          "rampSigma",
+          "conjugate_five_ninths_cell_optimal",
+          "conjugate_five_ninths_multiband_optimal",
+          "hinge_weight_c3_ge_two",
+          "conjugate_ramp_c3_eq_two",
+          "conjugate_ramp_bilateral_identity",
+          "conjugate_ramp_bilateral_le_N",
+          "bilateral_gamma_U2_le_N",
+          "bilateral_gamma_one_le_N",
+          "cubic_three_mark_family_le_N",
+          "cubic_vertex_A_le_N",
+          "cubic_vertex_B_le_N",
+          "cubic_vertex_C_le_N"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.ConjugateBilateral",
+          "TwinPrimes.ParityBarriers.ParityObstruction"
+        ]
       },
       "hygiene_issues": []
     },
@@ -3774,6 +4602,61 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/ParityBarriers/FactorTreeDefect.lean",
+      "module": "TwinPrimes.ParityBarriers.FactorTreeDefect",
+      "domain": "ParityBarriers",
+      "sha256": "c4dbb8036ac4bdb3cc4bb91d0bc43dc89029e5d41097a5791befa3d5f310b4db",
+      "imports": [
+        "Mathlib.Data.Nat.MaxPowDiv",
+        "Mathlib.Data.Nat.Factors",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 2,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 6
+      },
+      "main_declarations": [
+        "Delta2Plus",
+        "Delta2Minus",
+        "v2_succ_ge_one_of_odd_prime",
+        "v2_pred_ge_one_of_odd_prime",
+        "v2_succ_eq_one_of_mod4_one",
+        "tree_defect_le_one_sub_bigOmega",
+        "twin_iff_zero_tree_defect_mod4",
+        "cramer_cofactor_rigidity"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "factor-tree-defect-and-rigidity",
+        "status": "verified",
+        "requires": [
+          "Mathlib.Data.Nat.MaxPowDiv",
+          "Mathlib.Data.Nat.Factors",
+          "Mathlib.Data.Nat.Prime.Basic",
+          "Mathlib.Tactic"
+        ],
+        "provides": [
+          "Delta2Plus",
+          "Delta2Minus",
+          "v2_succ_ge_one_of_odd_prime",
+          "v2_pred_ge_one_of_odd_prime",
+          "v2_succ_eq_one_of_mod4_one",
+          "tree_defect_le_one_sub_bigOmega",
+          "twin_iff_zero_tree_defect_mod4",
+          "cramer_cofactor_rigidity"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.CarrySquare",
+          "TwinPrimes.ParityBarriers.SignedTrees"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/ParityBarriers/GramLift.lean",
       "module": "TwinPrimes.ParityBarriers.GramLift",
       "domain": "ParityBarriers",
@@ -3806,6 +4689,62 @@
         "combines_with": [
           "ParityChenContract",
           "ParityChenTarget"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/J1Unilateral140.lean",
+      "module": "TwinPrimes.ParityBarriers.J1Unilateral140",
+      "domain": "ParityBarriers",
+      "sha256": "7dafea642215ae713c26fffd1fcb7e97e1e61bc6d9420e4e6f4c95a5cd735dd5",
+      "imports": [
+        "Mathlib.Tactic",
+        "TwinPrimes.ParityBarriers.Rank4ThresholdCert"
+      ],
+      "counts": {
+        "theorem": 10,
+        "lemma": 0,
+        "structure": 0,
+        "def": 0,
+        "print_axioms": 10
+      },
+      "main_declarations": [
+        "j1_unilateral_threshold_gt_140",
+        "j1_unilateral_dyadic_cert_bounds",
+        "j1_unilateral_threshold_unrounded_dyadic",
+        "j1_unilateral_rounded_cost_gap",
+        "log_two_lt_69315",
+        "j1_cs_denom_bounds",
+        "j1_cs_floor_gt_140",
+        "j1_cs_floor_normalized_gt_140",
+        "j1_cs_algebraic_floor",
+        "j1_cs_continuum_floor"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "reduction",
+        "status": "verified",
+        "requires": [
+          "Mathlib.Tactic",
+          "TwinPrimes.ParityBarriers.Rank4ThresholdCert"
+        ],
+        "provides": [
+          "j1_unilateral_threshold_gt_140",
+          "j1_unilateral_dyadic_cert_bounds",
+          "j1_unilateral_threshold_unrounded_dyadic",
+          "j1_unilateral_rounded_cost_gap",
+          "log_two_lt_69315",
+          "j1_cs_denom_bounds",
+          "j1_cs_floor_gt_140",
+          "j1_cs_floor_normalized_gt_140",
+          "j1_cs_algebraic_floor",
+          "j1_cs_continuum_floor"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.ParityObstruction",
+          "TwinPrimes.ParityBarriers.Rank4ThresholdCert",
+          "TwinPrimes.ParityBarriers.Rank4DivisorTest"
         ]
       },
       "hygiene_issues": []
@@ -3896,6 +4835,51 @@
           "TwinPrimes.ParityBarriers.ParityObstruction",
           "TwinPrimes.ParityBarriers.ConjugateBilateral"
         ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/MobiusSelbergBurnside.lean",
+      "module": "TwinPrimes.ParityBarriers.MobiusSelbergBurnside",
+      "domain": "ParityBarriers",
+      "sha256": "1bcd4bb407ee4d596a6da5cedd0f159dca2900d705e24b6d4df24b6745b99d2c",
+      "imports": [
+        "TwinPrimes.ParityBarriers.MobiusSelbergThreshold",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 6,
+        "structure": 0,
+        "def": 5,
+        "print_axioms": 9
+      },
+      "main_declarations": [
+        "bell",
+        "twoBlockPartition_compl",
+        "no_semiprime_erasure_at_or_above_threshold",
+        "selbergPairRow_swap",
+        "blocksIn_card_add_compl",
+        "mobiusDivisorRow_compl",
+        "selbergPairRow_compl",
+        "selbergPairRow_image_card_le",
+        "setoidCongr",
+        "setoidFinSuccToFun",
+        "setoidFinSuccInvFun",
+        "setoidFinSuccEquiv",
+        "card_setoid_fin_eq_bell",
+        "bell_12_gt_burnside",
+        "exists_nonzero_ker_of_card_lt",
+        "exists_nonzero_kernel_of_burnside",
+        "exists_composite_only_selberg_kernel_12"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
       },
       "hygiene_issues": []
     },
@@ -4344,6 +5328,79 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/ParityBarriers/Rank5PushCert.lean",
+      "module": "TwinPrimes.ParityBarriers.Rank5PushCert",
+      "domain": "ParityBarriers",
+      "sha256": "a47092609c439b40680d4b5ad39040b03cf53bcfc608926ecbe081d6e6ba54b8",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "counts": {
+        "theorem": 10,
+        "lemma": 3,
+        "structure": 0,
+        "def": 14,
+        "print_axioms": 9
+      },
+      "main_declarations": [
+        "pi5Terms",
+        "isStrictlySorted",
+        "isPairwiseDisjoint",
+        "pi5ValidPartition",
+        "pi5RankSum",
+        "isSublist",
+        "sublists",
+        "properNonemptySublists",
+        "pi5DivCoeff",
+        "bitCount",
+        "isPi5Size4Div",
+        "pi5AllProperDivisors",
+        "maskWeight",
+        "divWeight",
+        "pi5_structure",
+        "pi5_erasure_balance",
+        "pi5_visible_divisors_cancel",
+        "pi5_size4_div_gt_theta",
+        "pi5_le_theta_cancel",
+        "rank5_push_79_125_gt_one",
+        "delta3_push_load_le_one",
+        "delta5_push_bands_le_one",
+        "pascadi_five_eighths_lt_rank5_push"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "reduction",
+        "status": "verified",
+        "requires": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Ring"
+        ],
+        "provides": [
+          "pi5_structure",
+          "pi5_erasure_balance",
+          "pi5_visible_divisors_cancel",
+          "pi5_size4_div_gt_theta",
+          "pi5_le_theta_cancel",
+          "rank5_push_79_125_gt_one",
+          "delta3_push_load_le_one",
+          "delta5_push_bands_le_one",
+          "pascadi_five_eighths_lt_rank5_push"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.Rank5LowerBound",
+          "TwinPrimes.ParityBarriers.Rank4DivisorTest",
+          "TwinPrimes.ParityBarriers.Rank4ThresholdCert",
+          "TwinPrimes.ParityBarriers.ParityObstruction"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/ParityBarriers/RankKPeelingBound.lean",
       "module": "TwinPrimes.ParityBarriers.RankKPeelingBound",
       "domain": "ParityBarriers",
@@ -4422,6 +5479,90 @@
           "TwinPrimes.ParityBarriers.Rank4DivisorTest",
           "TwinPrimes.ParityBarriers.Rank5LowerBound",
           "TwinPrimes.ParityBarriers.ParityObstruction"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/SelbergPiKObstruction.lean",
+      "module": "TwinPrimes.ParityBarriers.SelbergPiKObstruction",
+      "domain": "ParityBarriers",
+      "sha256": "4c72e07347bea7dedc4e3d29094cde5046022bb4f7f1722d95ab6d3dca024d84",
+      "imports": [
+        "TwinPrimes.ParityBarriers.MobiusDegreeObstruction",
+        "TwinPrimes.ParityBarriers.MobiusSelbergThreshold",
+        "Mathlib.Data.Fintype.CardEmbedding",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.Algebra.Polynomial.Eval.Defs",
+        "Mathlib.Data.Finset.SymmDiff",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "counts": {
+        "theorem": 12,
+        "lemma": 22,
+        "structure": 0,
+        "def": 5,
+        "print_axioms": 12
+      },
+      "main_declarations": [
+        "selberg_atom_sign_identity",
+        "selberg_atom_sign_identity_fin",
+        "vennRegion",
+        "selbergKernel",
+        "selbergForm",
+        "selberg_kernel_entry",
+        "selberg_bilinear_kernel_factorization",
+        "mobiusBot_top_eq",
+        "selberg_balanced_vanishing_below_half",
+        "selbergLinearWeight",
+        "selberg_affine_balanced_closed_form",
+        "selberg_balanced_nonzero",
+        "selberg_rank3_balanced_nonzero",
+        "selberg_rank4_balanced_nonzero",
+        "selberg_rank5_balanced_nonzero",
+        "selberg_b5_balanced_nonzero"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "obstruction",
+        "status": "verified",
+        "requires": [
+          "TwinPrimes.ParityBarriers.MobiusDegreeObstruction",
+          "TwinPrimes.ParityBarriers.MobiusSelbergThreshold",
+          "Mathlib.Data.Fintype.CardEmbedding",
+          "Mathlib.Data.Nat.Factorial.Basic",
+          "Mathlib.Algebra.Polynomial.Roots",
+          "Mathlib.Algebra.Polynomial.Eval.Defs",
+          "Mathlib.Data.Finset.SymmDiff",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "provides": [
+          "selberg_atom_sign_identity",
+          "selberg_atom_sign_identity_fin",
+          "selbergKernel",
+          "selbergForm",
+          "selberg_kernel_entry",
+          "selberg_bilinear_kernel_factorization",
+          "mobiusBot_top_eq",
+          "selberg_balanced_vanishing_below_half",
+          "selbergLinearWeight",
+          "selberg_affine_balanced_closed_form",
+          "selberg_balanced_nonzero",
+          "selberg_rank3_balanced_nonzero",
+          "selberg_rank4_balanced_nonzero",
+          "selberg_rank5_balanced_nonzero",
+          "selberg_b5_balanced_nonzero"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.MobiusDegreeObstruction",
+          "TwinPrimes.ParityBarriers.MobiusSelbergThreshold",
+          "TwinPrimes.ParityBarriers.RankKPeelingBound",
+          "TwinPrimes.ParityBarriers.Rank5LowerBound"
         ]
       },
       "hygiene_issues": []
@@ -5143,7 +6284,7 @@
       "path": "TwinPrimes/ShortGapFrequency/Exp47AnalyticClosure.lean",
       "module": "TwinPrimes.ShortGapFrequency.Exp47AnalyticClosure",
       "domain": "ShortGapFrequency",
-      "sha256": "1dee88b7b992887d6ab617c5aae3a54628d86e5e0b7b3c546d54c41a22462d22",
+      "sha256": "24bfabf1870228643d95494e90d49803f3fc4f51ffd673cd314d100776a2be41",
       "imports": [
         "TwinPrimes.ShortGapFrequency.ShortInterval47",
         "TwinPrimes.ShortGapFrequency.WHCert48Bridge"
@@ -5444,7 +6585,7 @@
       "path": "TwinPrimes/ShortGapFrequency/LinearExpExponents.lean",
       "module": "TwinPrimes.ShortGapFrequency.LinearExpExponents",
       "domain": "ShortGapFrequency",
-      "sha256": "9783d66fb39aefc4893409fe876401889d54525e257ed88a119cc3eb62a2b445",
+      "sha256": "a8a1b6f3238bcc292a316fca04bbac6a532853ce3f09a96e2267fba6b262dbbe",
       "imports": [
         "Mathlib.Tactic",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
@@ -7382,6 +8523,53 @@
           "SignedMajorant",
           "FifthCutShift",
           "Volume"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/TwinUpperBound/BoxSeparationDischarge.lean",
+      "module": "TwinPrimes.TwinUpperBound.BoxSeparationDischarge",
+      "domain": "TwinUpperBound",
+      "sha256": "642c0b33e4f57033472e51aad98bde4989ce3ed5c3512924d379092232dc140c",
+      "imports": [
+        "TwinPrimes.TwinUpperBound.TwinUpper316"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 0,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 6
+      },
+      "main_declarations": [
+        "disjoint_prime_pair_mul_inj",
+        "small_divisor_merge_injective",
+        "disjoint_prime_box_coeff_le_one",
+        "trilinearLevel",
+        "trilinear_level_le_five_eighths",
+        "trilinear_level_gt_three_fifths_iff",
+        "zoom_beats_pascadi_3203"
+      ],
+      "metadata": {
+        "domain": "TwinUpperBound",
+        "role": "box-separation-discharge",
+        "status": "proved",
+        "requires": [
+          "TwinUpper316"
+        ],
+        "provides": [
+          "disjoint_prime_pair_mul_inj",
+          "small_divisor_merge_injective",
+          "disjoint_prime_box_coeff_le_one",
+          "trilinear_level_le_five_eighths",
+          "trilinear_level_gt_three_fifths_iff",
+          "zoom_beats_pascadi_3203"
+        ],
+        "combines_with": [
+          "TwinUpper316",
+          "FixedCutoffBridge",
+          "SignedWindowIdentity"
         ]
       },
       "hygiene_issues": []
