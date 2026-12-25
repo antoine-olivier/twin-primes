@@ -21,7 +21,7 @@ Formal Lean 4 certification of the combinatorial and analytic core of
    deduce `vol_L / vol_Delta ≥ d! / K_max`.
 -/
 
-namespace LimitPointsMultidim
+namespace TwinPrimes.Gaps.LimitPointsMultidim
 
 /-- Quadratic Paley-Zygmund lower bound on `1_{t >= 1}` for heavy outer blocks `B_1, B_m`. -/
 theorem outer_block_quadratic_ineq (t : ℕ) (γ : ℝ) (hγ : 0 < γ) :
@@ -186,4 +186,13 @@ theorem j2_factorization_bound (I0 R IK J1 J2 p q : ℝ)
     _ ≤ (1 / ((1 - p) * (1 - q) ^ 2)) * (J1 / IK) ^ 2 :=
         mul_le_mul_of_nonneg_left hR2_le (by positivity)
 
-end LimitPointsMultidim
+#print axioms outer_block_quadratic_ineq
+#print axioms inner_block_linear_quad_ineq
+#print axioms pigeonhole_consecutive_singletons
+#print axioms asymmetric_block_threshold
+#print axioms d2_pure_bv_m27
+#print axioms d2_merikoski_m26
+#print axioms integral_geometry_density_bound
+#print axioms j2_factorization_bound
+
+end TwinPrimes.Gaps.LimitPointsMultidim

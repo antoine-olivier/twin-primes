@@ -10,7 +10,7 @@ Formal Lean 4 verification of the analytic chain proving `M_k > 4 * m` for all
 `mu = 1 - 1 / (4 * m)`, matching `research/2026-12-25-explicit-am-theorem.md`.
 -/
 
-namespace MultiPrimeExponents
+namespace TwinPrimes.ShortGaps.MultiPrimeExponents
 
 /-- `4 * m + 1 < log(1 + exp(4 * m + 1))` for every real `m`. -/
 theorem log_one_add_exp_gt (m : ℝ) :
@@ -133,4 +133,11 @@ theorem step4_conclusion (m M_main loss : ℝ)
     rw [div_le_iff₀ (by positivity)]; nlinarith
   linarith
 
-end MultiPrimeExponents
+#print axioms log_one_add_exp_gt
+#print axioms exp_one_lt_27183
+#print axioms step1_main_term
+#print axioms step2_margin
+#print axioms step3_chebyshev_loss
+#print axioms step4_conclusion
+
+end TwinPrimes.ShortGaps.MultiPrimeExponents

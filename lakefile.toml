@@ -14,3 +14,35 @@ rev = "bbcd1968ee6950abe88b85dba6995da346c4b2a8"
 [[lean_lib]]
 name = "TwinPrimes"
 globs = ["TwinPrimes.+"]
+
+[[lean_lib]]
+name = "TwinPrimesContracts"
+globs = ["TwinPrimes.Contracts.+"]
+
+[[lean_lib]]
+name = "TwinPrimesTargets"
+globs = ["TwinPrimes.Targets.+"]
+
+[[lean_lib]]
+name = "TwinPrimesUpper"
+globs = ["TwinPrimes.Upper.+"]
+
+[[lean_lib]]
+name = "TwinPrimesShortGaps"
+globs = ["TwinPrimes.ShortGaps.+"]
+
+[[lean_lib]]
+name = "TwinPrimesGaps"
+globs = ["TwinPrimes.Gaps.+"]
+
+[[lean_lib]]
+name = "TwinPrimesChen"
+globs = ["TwinPrimes.Chen.+"]
+
+[[lean_lib]]
+name = "TwinPrimesParity"
+globs = ["TwinPrimes.Parity.+"]
+
+[[lean_lib]]
+name = "TwinPrimesSieve"
+globs = ["TwinPrimes.Sieve.+"]

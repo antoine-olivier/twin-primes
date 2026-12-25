@@ -14,7 +14,7 @@ Formal Lean 4 proof of the combinatorial transfer from `research/gap-tuples.md`
 4. `small_gap_frequency_transfer`: final frequency lower bound in `(N / log N) * (y / log N)^(k-1)`.
 -/
 
-namespace SmallGapTransfer
+namespace TwinPrimes.ShortGaps.SmallGapTransfer
 
 open Finset
 
@@ -120,4 +120,10 @@ theorem small_gap_frequency_transfer (k : ℕ) (hk : 1 ≤ k)
     linarith
   exact le_of_mul_le_mul_right h2 hy
 
-end SmallGapTransfer
+#print axioms choose_le_mul_choose_succ
+#print axioms sum_G_le_exact_plus_overfull
+#print axioms good_windows_lower_bound
+#print axioms card_le_mul_of_fiber_le
+#print axioms small_gap_frequency_transfer
+
+end TwinPrimes.ShortGaps.SmallGapTransfer

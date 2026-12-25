@@ -20,7 +20,7 @@ Theorems proved (0 `sorry`, standard axioms only):
    yielding `F_r <= C * min (X / L) (R * X / L^2)` uniformly in `R > 0`.
 -/
 
-namespace GapInteriorUniform
+namespace TwinPrimes.Gaps.GapInteriorUniform
 
 open Finset
 
@@ -195,4 +195,11 @@ theorem uniform_nr_bound_three_regimes
     rw [hmin]
     exact le_trans h_triv (mul_le_mul_of_nonneg_right hC_ge_pnt (le_of_lt hXL_pos))
 
-end GapInteriorUniform
+#print axioms markov_fourth_moment_card
+#print axioms disagreement_fourth_moment_bound
+#print axioms dyadic_shell_geometric_sum
+#print axioms disjoint_large_gaps_card
+#print axioms card_filter_le_add_disagreement
+#print axioms uniform_nr_bound_three_regimes
+
+end TwinPrimes.Gaps.GapInteriorUniform

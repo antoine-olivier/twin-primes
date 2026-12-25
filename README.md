@@ -59,7 +59,9 @@ Take two identical shifts, both zero. At 2, both indices point to a prime. How m
 ### Explore the evidence
 
 - [Research library](research/README.md) connects papers, calculations and limits of current methods.
-- [Lean index](MODULES.md) lists all 39 modules and the latest build report.
+- [Lean index](MODULES.md) lists all 142 modules across 15 domains (machine-readable index: [public-index.json](public-index.json)).
+- [Combination map](COMBINATION-MAP.md) connects conditional theorems across tracks via [domain contracts](TwinPrimes/Contracts/).
+- [Atlas & hygiene check](scripts/build_atlas.py): run `python scripts/build_atlas.py --check` to verify zero-drift index determinism and static hygiene.
 - [Reproduce the build](CONTRIBUTING.md#reproduce-the-build) and report a discrepancy.
 
 A checked implication can still depend on an open hypothesis. Read the theorem's inputs before using its conclusion.

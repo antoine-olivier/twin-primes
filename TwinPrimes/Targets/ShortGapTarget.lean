@@ -1,0 +1,84 @@
+import TwinPrimes.Contracts.ShortGapContract
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
+
+/-!
+# Uniform Short Gap Combination Target
+
+Combines `UniformPreSieve`, `ShortGapCert`, and `MultiPrimeExponentBound` into:
+1. Conditional uniform frequency reduction (`k ↦ k - 1`).
+2. Combined short-gap frequency theorem matching `UniformPreSieve` with `ShortGapCert`.
+3. Explicit exponent monotonicity (`47 ≤ 49 ≤ 1879`) and power monotonicity on `0 < y / L ≤ 1`.
+-/
+
+namespace TwinPrimes.Targets.ShortGap
+
+open TwinPrimes.Contracts.ShortGap
+
+/-- Combinatorial transfer reducing good-window exponent `k` to prime-frequency exponent `k - 1`. -/
+theorem uniform_frequency_reduction (u : UniformPreSieve) :
+    (u.a / 2) * (u.N / u.L) * (u.y / u.L) ^ (u.k - 1) - 1 ≤ u.P_card := by
+  have hk1 : u.k = (u.k - 1) + 1 := (Nat.sub_add_cancel u.hk_pos).symm
+  have hpow : (u.y / u.L) ^ u.k = (u.y / u.L) ^ (u.k - 1) * (u.y / u.L) := by
+    conv_lhs => rw [hk1]
+    exact pow_succ (u.y / u.L) (u.k - 1)
+  have hS : (u.a / 2) * u.N * ((u.y / u.L) ^ (u.k - 1) * (u.y / u.L)) ≤ u.S_card := by
+    rw [← hpow, ← u.hlam_eq]
+    exact u.h_good_windows
+  have hy0 : u.y ≠ 0 := u.hy_pos.ne'
+  have hL0 : u.L ≠ 0 := u.hL_pos.ne'
+  have heq : ((u.a / 2) * (u.N / u.L) * (u.y / u.L) ^ (u.k - 1) - 1) * u.y =
+      (u.a / 2) * u.N * ((u.y / u.L) ^ (u.k - 1) * (u.y / u.L)) - u.y := by
+    field_simp
+  have hmul : ((u.a / 2) * (u.N / u.L) * (u.y / u.L) ^ (u.k - 1) - 1) * u.y ≤ u.P_card * u.y := by
+    rw [heq]
+    exact le_trans (sub_le_sub_right hS u.y) u.h_fiber
+  exact le_of_mul_le_mul_right hmul u.hy_pos
+
+#print axioms uniform_frequency_reduction
+
+/-- Combined short-gap frequency bound transferring `UniformPreSieve` onto `ShortGapCert`. -/
+theorem combined_short_gap_frequency (u : UniformPreSieve) (c : ShortGapCert)
+    (h_match : preSieveMatchesCert u c) :
+    c.coeff * (c.N / c.L) * (c.y / c.L) ^ c.exponent - 1 ≤ c.P_card := by
+  rcases h_match with ⟨h1, h2, h3, h4, h5, h6⟩
+  rw [h1, h2, h3, h4, h5, h6]
+  exact uniform_frequency_reduction u
+
+#print axioms combined_short_gap_frequency
+
+/-- Explicit monotonicity of the canonical short-gap exponents: `47 ≤ 49 ≤ 1879`. -/
+theorem explicit_exponent_monotonicity :
+    singleGapExponent ≤ fixedTupleExponent ∧ fixedTupleExponent ≤ uniformCeilingExponent := by
+  unfold singleGapExponent fixedTupleExponent uniformCeilingExponent
+  norm_num
+
+#print axioms explicit_exponent_monotonicity
+
+/-- Contract-level exponent hierarchy linking 48-site frequency (`47`), `A(1) = 49`, and `1879`. -/
+theorem exponent_hierarchy_from_contracts (u : UniformPreSieve) (c : ShortGapCert)
+    (m : MultiPrimeExponentBound)
+    (h_match : preSieveMatchesCert u c) (hk : u.k = 48) (hm1 : m.m = 1)
+    (h_ceil : m.exponentBound ≤ uniformCeilingExponent) :
+    c.exponent = 47 ∧ m.exponentBound = 49 ∧
+      c.exponent ≤ m.exponentBound ∧ m.exponentBound ≤ uniformCeilingExponent := by
+  have he : c.exponent = u.k - 1 := h_match.1
+  have hm : m.exponentBound = 49 := m.h_base_m1 hm1
+  refine ⟨by omega, hm, by omega, h_ceil⟩
+
+#print axioms exponent_hierarchy_from_contracts
+
+/-- Power monotonicity across `47 ≤ 49 ≤ 1879` for normalized window ratio `0 < y / L ≤ 1`. -/
+theorem frequency_power_monotonicity (c : ShortGapCert) (hc : c.exponent = 47) :
+    (c.y / c.L) ^ uniformCeilingExponent ≤ (c.y / c.L) ^ fixedTupleExponent ∧
+      (c.y / c.L) ^ fixedTupleExponent ≤ (c.y / c.L) ^ c.exponent := by
+  have hpos : 0 ≤ c.y / c.L := le_of_lt (div_pos c.hy_pos c.hL_pos)
+  have hle1 : c.y / c.L ≤ 1 := (div_le_one c.hL_pos).mpr c.hy_le_L
+  constructor
+  · exact pow_le_pow_of_le_one hpos hle1 (by unfold fixedTupleExponent uniformCeilingExponent; norm_num)
+  · rw [hc]
+    exact pow_le_pow_of_le_one hpos hle1 (by unfold fixedTupleExponent; norm_num)
+
+#print axioms frequency_power_monotonicity
+
+end TwinPrimes.Targets.ShortGap

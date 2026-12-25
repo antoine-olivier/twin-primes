@@ -16,7 +16,7 @@ All analytic distribution estimates (Bombieri-Vinogradov, BFI/Rosser transfers,
 and asymptotic Buchstab constants) remain external hypotheses.
 -/
 
-namespace ParityObstruction
+namespace TwinPrimes.Parity.ParityObstruction
 
 /-- Pillar 1 (J2f): Exact algebraic surplus identity for `U = D + H`, `D = P + C`.
 If `[U,U] = u^2`, `[U,H] = u*h` (with `h = u - d`), and `[P,U] = u`, then
@@ -128,4 +128,15 @@ theorem j1_rank3_detection_bound (TF TG H_F H_G D_err : ℝ)
   have h1 := (abs_le.mp hdiff).1
   linarith
 
-end ParityObstruction
+#print axioms coupling_surplus_identity
+#print axioms coupling_rho_lower_bound
+#print axioms coupling_rho_numeric_j2f
+#print axioms coupling_rho_gain_h1h1
+#print axioms coupling_parity_ceiling
+#print axioms bilateral_psi_identity
+#print axioms bilateral_twin_lower_bound
+#print axioms bilateral_s0_s1_le_N
+#print axioms bilateral_m2_separation_029
+#print axioms j1_rank3_detection_bound
+
+end TwinPrimes.Parity.ParityObstruction
