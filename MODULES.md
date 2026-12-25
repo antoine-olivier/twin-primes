@@ -6,11 +6,11 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 
 ## Summary
 
-- **Modules**: **199** across **17** domains
-- **Theorems**: **1483** (`lemma`: 438, `structure`: 51, `def`: 836)
-- **Axiom checks (`#print axioms`)**: **1186**
+- **Modules**: **200** across **17** domains
+- **Theorems**: **1495** (`lemma`: 465, `structure`: 51, `def`: 850)
+- **Axiom checks (`#print axioms`)**: **1201**
 - **Hygiene gate**: **PASS** (`0` sorry, `0` axiom decls, `0` native_decide, `0` local paths)
-- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `8392e76538be`)
+- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `f5a214e1d63b`)
 
 ## Domains
 
@@ -26,7 +26,7 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 | [`FlipperWeights`](#flipperweights) | 5 | 60 | 10 | 0 | 7 | 60 |
 | [`GapInteriors`](#gapinteriors) | 5 | 20 | 0 | 0 | 2 | 20 |
 | [`H1Record156`](#h1record156) | 18 | 209 | 6 | 8 | 104 | 91 |
-| [`ParityBarriers`](#paritybarriers) | 30 | 196 | 83 | 1 | 118 | 185 |
+| [`ParityBarriers`](#paritybarriers) | 31 | 208 | 110 | 1 | 132 | 200 |
 | [`ShortGapFrequency`](#shortgapfrequency) | 43 | 212 | 156 | 11 | 160 | 198 |
 | [`SignedSumReduction`](#signedsumreduction) | 3 | 13 | 33 | 0 | 21 | 13 |
 | [`Targets`](#targets) | 4 | 16 | 0 | 0 | 1 | 16 |
@@ -180,7 +180,7 @@ Folder: [`TwinPrimes/H1Record156/`](TwinPrimes/H1Record156/) · 18 modules · 20
 
 ## ParityBarriers
 
-Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 30 modules · 196 theorems · 185 axiom checks
+Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 31 modules · 208 theorems · 200 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -210,6 +210,7 @@ Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 30 modules
 | [`SevenBands.lean`](TwinPrimes/ParityBarriers/SevenBands.lean) | seven-band-weight-budget | proved | 3 | 0 | 0 | 0 | 3 | `budgets`, `margin`, `blend` |
 | [`SignedResidues.lean`](TwinPrimes/ParityBarriers/SignedResidues.lean) | affine-involution-residue-forcing | proved | 2 | 0 | 0 | 0 | 2 | `translation`, `forced` |
 | [`SignedTrees.lean`](TwinPrimes/ParityBarriers/SignedTrees.lean) | signed-reflection-tree-obstruction | proved | 5 | 0 | 0 | 2 | 4 | `flip`, `signed`, `branches`, `pathRestriction`, +3 more |
+| [`SymmetricKernelRank.lean`](TwinPrimes/ParityBarriers/SymmetricKernelRank.lean) | obstruction | verified | 12 | 27 | 0 | 14 | 15 | `multisetBinom`, `partIncidence`, `partIncidenceLin`, `smallPartPartitions`, +38 more |
 | [`ThreeFamilyWeight.lean`](TwinPrimes/ParityBarriers/ThreeFamilyWeight.lean) | obstruction | verified | 1 | 0 | 0 | 0 | 1 | `exists_corrected_weight` |
 | [`TwinRemovalPrice.lean`](TwinPrimes/ParityBarriers/TwinRemovalPrice.lean) | obstruction | verified | 1 | 0 | 0 | 0 | 1 | `twin_removal_price` |
 | [`TwoCorrections.lean`](TwinPrimes/ParityBarriers/TwoCorrections.lean) | two-correction-moment-identities | proved | 6 | 0 | 0 | 4 | 3 | `initial`, `primeStep`, `corrected`, `defect`, +6 more |
