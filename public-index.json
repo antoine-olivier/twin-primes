@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "238e3bdb943ea10c4b901b12527986fd5b4da4c50426187da5a97a1bf66adeb3",
+  "corpus_sha256": "f93a17a0c487f5872ddb97047049fd6a056c1377619bd04f00ca1c561a9e9333",
   "summary": {
-    "module_count": 147,
+    "module_count": 158,
     "domain_count": 15,
-    "theorem_count": 970,
-    "lemma_count": 253,
-    "structure_count": 33,
-    "def_count": 606,
-    "print_axioms_count": 786,
+    "theorem_count": 1076,
+    "lemma_count": 323,
+    "structure_count": 39,
+    "def_count": 656,
+    "print_axioms_count": 892,
     "hygiene": {
       "status": "pass",
       "sorry_count": 0,
@@ -48,12 +48,12 @@
     },
     {
       "domain": "BoundedGapSieve",
-      "module_count": 15,
-      "theorem_count": 83,
-      "lemma_count": 30,
-      "structure_count": 0,
-      "def_count": 59,
-      "print_axioms_count": 77,
+      "module_count": 19,
+      "theorem_count": 122,
+      "lemma_count": 72,
+      "structure_count": 1,
+      "def_count": 85,
+      "print_axioms_count": 116,
       "modules": [
         "TwinPrimes/BoundedGapSieve/Admissible94.lean",
         "TwinPrimes/BoundedGapSieve/AngularInverse.lean",
@@ -63,9 +63,13 @@
         "TwinPrimes/BoundedGapSieve/ExponentGate.lean",
         "TwinPrimes/BoundedGapSieve/FiveSteps.lean",
         "TwinPrimes/BoundedGapSieve/K11ClippingMargin.lean",
+        "TwinPrimes/BoundedGapSieve/K11DenseElimination.lean",
         "TwinPrimes/BoundedGapSieve/K11DoubleInversion.lean",
+        "TwinPrimes/BoundedGapSieve/K11LeafClassification.lean",
         "TwinPrimes/BoundedGapSieve/K11MobiusVanishing.lean",
         "TwinPrimes/BoundedGapSieve/K11ProjectionCauchy.lean",
+        "TwinPrimes/BoundedGapSieve/K11RectangularContraction.lean",
+        "TwinPrimes/BoundedGapSieve/K11RectangularObstruction.lean",
         "TwinPrimes/BoundedGapSieve/OverlapPrice.lean",
         "TwinPrimes/BoundedGapSieve/PrefixWidth.lean",
         "TwinPrimes/BoundedGapSieve/ScorePerturbation.lean",
@@ -134,27 +138,28 @@
     },
     {
       "domain": "GapInteriors",
-      "module_count": 4,
-      "theorem_count": 16,
+      "module_count": 5,
+      "theorem_count": 20,
       "lemma_count": 0,
       "structure_count": 0,
-      "def_count": 1,
-      "print_axioms_count": 16,
+      "def_count": 2,
+      "print_axioms_count": 20,
       "modules": [
         "TwinPrimes/GapInteriors/EmptyGridBlock.lean",
         "TwinPrimes/GapInteriors/GapInteriorUniform.lean",
         "TwinPrimes/GapInteriors/LimitPointsMultidim.lean",
-        "TwinPrimes/GapInteriors/PairStrictKernel.lean"
+        "TwinPrimes/GapInteriors/PairStrictKernel.lean",
+        "TwinPrimes/GapInteriors/UnifiedShortGapLimitPoints.lean"
       ]
     },
     {
       "domain": "ParityBarriers",
-      "module_count": 22,
-      "theorem_count": 128,
-      "lemma_count": 32,
+      "module_count": 23,
+      "theorem_count": 135,
+      "lemma_count": 39,
       "structure_count": 1,
-      "def_count": 80,
-      "print_axioms_count": 109,
+      "def_count": 87,
+      "print_axioms_count": 119,
       "modules": [
         "TwinPrimes/ParityBarriers/BlockRigidity.lean",
         "TwinPrimes/ParityBarriers/CarrySquare.lean",
@@ -164,6 +169,7 @@
         "TwinPrimes/ParityBarriers/DisjointBlocks.lean",
         "TwinPrimes/ParityBarriers/GramLift.lean",
         "TwinPrimes/ParityBarriers/MobiusDegreeObstruction.lean",
+        "TwinPrimes/ParityBarriers/MobiusSelbergThreshold.lean",
         "TwinPrimes/ParityBarriers/OddCorrelation.lean",
         "TwinPrimes/ParityBarriers/ParityObstruction.lean",
         "TwinPrimes/ParityBarriers/PartitionMass.lean",
@@ -182,19 +188,21 @@
     },
     {
       "domain": "ShortGapFrequency",
-      "module_count": 34,
-      "theorem_count": 108,
-      "lemma_count": 87,
-      "structure_count": 6,
-      "def_count": 127,
-      "print_axioms_count": 90,
+      "module_count": 39,
+      "theorem_count": 164,
+      "lemma_count": 108,
+      "structure_count": 11,
+      "def_count": 143,
+      "print_axioms_count": 143,
       "modules": [
         "TwinPrimes/ShortGapFrequency/AnalyticBridge47.lean",
+        "TwinPrimes/ShortGapFrequency/BernsteinExponents.lean",
         "TwinPrimes/ShortGapFrequency/BilinearForms47.lean",
         "TwinPrimes/ShortGapFrequency/BoundaryTerms47.lean",
         "TwinPrimes/ShortGapFrequency/CellModel.lean",
         "TwinPrimes/ShortGapFrequency/Cert48Signed.lean",
         "TwinPrimes/ShortGapFrequency/Completion49.lean",
+        "TwinPrimes/ShortGapFrequency/DistinctGapLengths.lean",
         "TwinPrimes/ShortGapFrequency/FourierDecay49.lean",
         "TwinPrimes/ShortGapFrequency/Freq47Core.lean",
         "TwinPrimes/ShortGapFrequency/GapFromRows.lean",
@@ -202,6 +210,8 @@
         "TwinPrimes/ShortGapFrequency/LowerBox.lean",
         "TwinPrimes/ShortGapFrequency/LowerMoments.lean",
         "TwinPrimes/ShortGapFrequency/MultiPrimeExponents.lean",
+        "TwinPrimes/ShortGapFrequency/MultiPrimeExponentsOptimal.lean",
+        "TwinPrimes/ShortGapFrequency/MultiPrimeSieveBridge.lean",
         "TwinPrimes/ShortGapFrequency/NecessaryGaps47.lean",
         "TwinPrimes/ShortGapFrequency/PrimeRows.lean",
         "TwinPrimes/ShortGapFrequency/Progressions.lean",
@@ -220,6 +230,7 @@
         "TwinPrimes/ShortGapFrequency/SieveSpike.lean",
         "TwinPrimes/ShortGapFrequency/SieveSquare.lean",
         "TwinPrimes/ShortGapFrequency/SmallGapTransfer.lean",
+        "TwinPrimes/ShortGapFrequency/UniformWHBridgeGen.lean",
         "TwinPrimes/ShortGapFrequency/UpperSieve47.lean",
         "TwinPrimes/ShortGapFrequency/WHCert48Bridge.lean",
         "TwinPrimes/ShortGapFrequency/WindowIncidence.lean"
@@ -1047,6 +1058,79 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/BoundedGapSieve/K11DenseElimination.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11DenseElimination",
+      "domain": "BoundedGapSieve",
+      "sha256": "8ac86de79d8977d019b2303b1fcb321ddce6426880461540df67ac36fd62cc83",
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 15,
+        "lemma": 11,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 15
+      },
+      "main_declarations": [
+        "largeLeaves",
+        "smallLeaves",
+        "smallMass",
+        "NoCut",
+        "leaf_lt_low",
+        "add_small_preserves_low",
+        "at_least_three_large",
+        "exact_three_large_of_a_gt_tenth",
+        "at_most_five_large_of_a_gt_one_fourteenth",
+        "triangle_small_mass_bound",
+        "fourth_leaf_gt_four_a",
+        "dense_row1_cert",
+        "dense_row2_cert",
+        "dense_row3_cert",
+        "dense_row4_cert",
+        "optimal_ceilings_d_zero_cert",
+        "optimal_ceilings_upper_bounds",
+        "dense_ceilings_monotone_order",
+        "extension_A4_iff_polymath"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "dense-divisibility-elimination",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "NoCut",
+          "largeLeaves",
+          "smallLeaves",
+          "smallMass",
+          "leaf_lt_low",
+          "add_small_preserves_low",
+          "at_least_three_large",
+          "exact_three_large_of_a_gt_tenth",
+          "at_most_five_large_of_a_gt_one_fourteenth",
+          "triangle_small_mass_bound",
+          "fourth_leaf_gt_four_a",
+          "dense_row1_cert",
+          "dense_row2_cert",
+          "dense_row3_cert",
+          "dense_row4_cert",
+          "optimal_ceilings_d_zero_cert"
+        ],
+        "combines_with": [
+          "K11ClippingMargin",
+          "K11LeafClassification",
+          "K11DoubleInversion",
+          "K11ProjectionCauchy"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/BoundedGapSieve/K11DoubleInversion.lean",
       "module": "TwinPrimes.BoundedGapSieve.K11DoubleInversion",
       "domain": "BoundedGapSieve",
@@ -1101,6 +1185,73 @@
           "K11MobiusVanishing",
           "K11ProjectionCauchy",
           "K11ClippingMargin"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/BoundedGapSieve/K11LeafClassification.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11LeafClassification",
+      "domain": "BoundedGapSieve",
+      "sha256": "d538d43f95eaff90fa542c5dddb63f18c30447b4222bf3eea8813b547e289dfe",
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 7,
+        "lemma": 12,
+        "structure": 0,
+        "def": 7,
+        "print_axioms": 7
+      },
+      "main_declarations": [
+        "largeLeaves",
+        "smallLeaves",
+        "smallMass",
+        "NoCut",
+        "IsTypeIII",
+        "IsTriangle4",
+        "IsAllLow5",
+        "a_lt_half_of_noCut",
+        "leaf_lt_low",
+        "add_small_lt_low",
+        "large_card_ge_three",
+        "no_cut_gt_one_tenth",
+        "no_cut_between_one_fourteenth_one_tenth",
+        "line3_thresholds_cert"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "leaf-no-cut-classification",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "largeLeaves",
+          "smallLeaves",
+          "smallMass",
+          "NoCut",
+          "IsTypeIII",
+          "IsTriangle4",
+          "IsAllLow5",
+          "a_lt_half_of_noCut",
+          "leaf_lt_low",
+          "add_small_lt_low",
+          "large_card_ge_three",
+          "no_cut_gt_one_tenth",
+          "no_cut_between_one_fourteenth_one_tenth",
+          "line3_thresholds_cert"
+        ],
+        "combines_with": [
+          "K11ClippingMargin",
+          "K11DoubleInversion",
+          "K11ProjectionCauchy",
+          "BoundedGapContract",
+          "BoundedGapTarget"
         ]
       },
       "hygiene_issues": []
@@ -1226,6 +1377,163 @@
           "K11DoubleInversion",
           "K11ClippingMargin",
           "SignedEnergyCauchy"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/BoundedGapSieve/K11RectangularContraction.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11RectangularContraction",
+      "domain": "BoundedGapSieve",
+      "sha256": "825984562421fd4403568e20de272701b4b56148f2037eb7a07e8b3aa693b821",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.Data.Nat.Squarefree",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 13,
+        "lemma": 18,
+        "structure": 1,
+        "def": 11,
+        "print_axioms": 13
+      },
+      "main_declarations": [
+        "rectSum",
+        "penalized",
+        "rowMargin",
+        "colMargin",
+        "IsMinSubrect",
+        "exists_min_subrect",
+        "penalized_min_ineq",
+        "row_margin_le_neg_p",
+        "col_margin_le_neg_q",
+        "rectSum_ge_min",
+        "ForcedDelResult",
+        "chooseMinSubrect",
+        "chooseMinSubrect_spec",
+        "forcedDeletion",
+        "forcedDeletion_invariants",
+        "neg_le_inv_mul_sq_of_lt_neg",
+        "list_map_sum_le",
+        "list_map_sum_mul",
+        "forcedDeletion_bounds",
+        "prefixSum",
+        "prefixMax",
+        "dyadicBlock",
+        "prefixMax_nonneg",
+        "abs_prefixSum_le_prefixMax",
+        "dyadic_partition_spec",
+        "prefixSum_eq_sum_dyadicBlock",
+        "l2_add_le",
+        "l2_finset_sum_le",
+        "dyadic_prefix_max_bound",
+        "isChain_subset_head_forall",
+        "increasing_chain_prefix_list",
+        "list_nodup_sum_le_finset",
+        "forcedDeletion_dyadic_row_bound",
+        "prod_sub_eq_sum_powerset",
+        "primeFactors_prod_primes",
+        "cardFactors_eq_card_primeFactors_of_squarefree",
+        "moebius_eq_neg_one_pow_card_primeFactors",
+        "prod_sub_eq_sum_divisors_moebius",
+        "unitResidueFactor",
+        "avg_units_mod_prime",
+        "moebius_unit_projection",
+        "sum_divisors_moebius_quotient",
+        "moebius_sub_mean_eq_zero"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "rectangular-contraction-and-unit-projection",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "rectSum",
+          "penalized",
+          "rowMargin",
+          "colMargin",
+          "exists_min_subrect",
+          "penalized_min_ineq",
+          "row_margin_le_neg_p",
+          "col_margin_le_neg_q",
+          "rectSum_ge_min",
+          "forcedDeletion",
+          "forcedDeletion_invariants",
+          "forcedDeletion_bounds",
+          "dyadic_prefix_max_bound",
+          "forcedDeletion_dyadic_row_bound",
+          "prod_sub_eq_sum_powerset",
+          "prod_sub_eq_sum_divisors_moebius",
+          "moebius_unit_projection",
+          "moebius_sub_mean_eq_zero"
+        ],
+        "combines_with": [
+          "K11ProjectionCauchy",
+          "K11MobiusVanishing",
+          "K11ClippingMargin",
+          "K11DoubleInversion"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/BoundedGapSieve/K11RectangularObstruction.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11RectangularObstruction",
+      "domain": "BoundedGapSieve",
+      "sha256": "cd817985205faa4f10d1f54a9e020a9b5d956cee99329a46407f5d6a56d894cc",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic",
+        "TwinPrimes.BoundedGapSieve.K11ClippingMargin"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 1,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "rectSum",
+        "SatisfiesC",
+        "OpNormLe",
+        "minimaxCap",
+        "minimax_rect_bounds",
+        "rankOne_attains_minimax",
+        "rankOne_beats_clipMargin2",
+        "sign_flip_A_obstruction"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "signed-rectangular-obstruction",
+        "status": "proved",
+        "requires": [
+          "K11ClippingMargin"
+        ],
+        "provides": [
+          "rectSum",
+          "SatisfiesC",
+          "OpNormLe",
+          "minimaxCap",
+          "minimax_rect_bounds",
+          "rankOne_attains_minimax",
+          "rankOne_beats_clipMargin2",
+          "sign_flip_A_obstruction"
+        ],
+        "combines_with": [
+          "K11RectangularContraction",
+          "K11ProjectionCauchy",
+          "BoundedGapContract",
+          "BoundedGapTarget"
         ]
       },
       "hygiene_issues": []
@@ -2384,6 +2692,57 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/GapInteriors/UnifiedShortGapLimitPoints.lean",
+      "module": "TwinPrimes.GapInteriors.UnifiedShortGapLimitPoints",
+      "domain": "GapInteriors",
+      "sha256": "6396d6b195ecb7b8935ea911ecce46006e5746b74e825d5536adc63686113801",
+      "imports": [
+        "Mathlib.Tactic",
+        "TwinPrimes.ShortGapFrequency.MultiPrimeSieveBridge",
+        "TwinPrimes.ShortGapFrequency.BernsteinExponents",
+        "TwinPrimes.ShortGapFrequency.WHCert48Bridge",
+        "TwinPrimes.GapInteriors.LimitPointsMultidim"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 0,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "bvBlockCount",
+        "bv_asymmetric_block_count_suffices",
+        "d2_density_bv_explicit",
+        "d2_density_merikoski_explicit",
+        "unified_front02_front06_bv_theorem"
+      ],
+      "metadata": {
+        "domain": "GapInteriors",
+        "role": "unified-front02-front06-bridge",
+        "status": "proved",
+        "requires": [
+          "MultiPrimeSieveBridge",
+          "BernsteinExponents",
+          "WHCert48Bridge",
+          "LimitPointsMultidim"
+        ],
+        "provides": [
+          "bv_asymmetric_block_count_suffices",
+          "d2_density_bv_explicit",
+          "d2_density_merikoski_explicit",
+          "unified_front02_front06_bv_theorem"
+        ],
+        "combines_with": [
+          "MultiPrimeSieveBridge",
+          "LimitPointsMultidim",
+          "BernsteinExponents",
+          "WHCert48Bridge"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/ParityBarriers/BlockRigidity.lean",
       "module": "TwinPrimes.ParityBarriers.BlockRigidity",
       "domain": "ParityBarriers",
@@ -2788,6 +3147,75 @@
           "TwinPrimes.ParityBarriers.Rank4DivisorTest",
           "TwinPrimes.ParityBarriers.ParityObstruction",
           "TwinPrimes.ParityBarriers.ConjugateBilateral"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/MobiusSelbergThreshold.lean",
+      "module": "TwinPrimes.ParityBarriers.MobiusSelbergThreshold",
+      "domain": "ParityBarriers",
+      "sha256": "3ebdaf3db9908222b9e27ebd9cbe477c541172e200d0029f372b0832f67698f9",
+      "imports": [
+        "TwinPrimes.ParityBarriers.MobiusDegreeObstruction",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "counts": {
+        "theorem": 7,
+        "lemma": 7,
+        "structure": 0,
+        "def": 7,
+        "print_axioms": 10
+      },
+      "main_declarations": [
+        "restrictU",
+        "collapseComplement",
+        "collapseComplement_ne_bot",
+        "le_collapseComplement_iff",
+        "restrictionFiber",
+        "fiberMobiusSum",
+        "sum_lowerSet_collapseComplement",
+        "fiber_mobius_sum_eq_zero",
+        "pi_dependent_vanishes_of_complement_ge_two",
+        "complement_ge_two_of_sum_lt_one_sub_max",
+        "selberg_lcm_vanishes_below_threshold",
+        "selberg_individual_vanishes_below_half_threshold",
+        "blocksIn",
+        "mobiusDivisorRow",
+        "sum_powerset_neg_one_pow",
+        "unionOfBlocks",
+        "isBlockUnion_unionOfBlocks",
+        "blocksIn_unionOfBlocks",
+        "unionOfBlocks_blocksIn",
+        "sum_mobiusDivisorRow_avoiding_eq_prime_indicator",
+        "no_prime_erasure_at_or_above_threshold"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "obstruction",
+        "status": "verified",
+        "requires": [
+          "TwinPrimes.ParityBarriers.MobiusDegreeObstruction",
+          "Mathlib.Data.Rat.Defs",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Tactic.Linarith"
+        ],
+        "provides": [
+          "restrictU",
+          "collapseComplement",
+          "fiber_mobius_sum_eq_zero",
+          "pi_dependent_vanishes_of_complement_ge_two",
+          "complement_ge_two_of_sum_lt_one_sub_max",
+          "selberg_lcm_vanishes_below_threshold",
+          "selberg_individual_vanishes_below_half_threshold",
+          "sum_mobiusDivisorRow_avoiding_eq_prime_indicator",
+          "no_prime_erasure_at_or_above_threshold"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.MobiusDegreeObstruction",
+          "TwinPrimes.ParityBarriers.RankKPeelingBound"
         ]
       },
       "hygiene_issues": []
@@ -3600,6 +4028,62 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/ShortGapFrequency/BernsteinExponents.lean",
+      "module": "TwinPrimes.ShortGapFrequency.BernsteinExponents",
+      "domain": "ShortGapFrequency",
+      "sha256": "63153ff47bd552a564c49bd56ea33c86e241209aedd79e41d17d10f535aa90ac",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "TwinPrimes.Contracts.ShortGapContract",
+        "TwinPrimes.ShortGapFrequency.WHCert48Bridge"
+      ],
+      "counts": {
+        "theorem": 10,
+        "lemma": 0,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 7
+      },
+      "main_declarations": [
+        "maynardBernsteinLB",
+        "log_eight_gt",
+        "two_lt_log_four_m",
+        "log_one_add_R_gt",
+        "exp_four_m_add_one_gt_999",
+        "r_gt_999_1000",
+        "main_term_gt",
+        "log_40m_add_1_lt",
+        "bernstein_mk_gt_4m",
+        "ten_log_lt_six_sq",
+        "bernstein_beats_chebyshev_all_m",
+        "multiPrime_bernstein_witness"
+      ],
+      "metadata": {
+        "domain": "ShortGapFrequency",
+        "role": "bernstein-multi-prime-exponents",
+        "status": "proved",
+        "requires": [
+          "ShortGapContract",
+          "WHCert48Bridge"
+        ],
+        "provides": [
+          "bernstein_mk_gt_4m",
+          "ten_log_lt_six_sq",
+          "multiPrime_bernstein_witness",
+          "bernstein_beats_chebyshev_all_m"
+        ],
+        "combines_with": [
+          "MultiPrimeExponents",
+          "SmallGapTransfer",
+          "WHCert48Bridge",
+          "ShortGapContract"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/ShortGapFrequency/BilinearForms47.lean",
       "module": "TwinPrimes.ShortGapFrequency.BilinearForms47",
       "domain": "ShortGapFrequency",
@@ -3836,6 +4320,57 @@
         "combines_with": [
           "AnalyticBridge47",
           "FourierDecay49"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ShortGapFrequency/DistinctGapLengths.lean",
+      "module": "TwinPrimes.ShortGapFrequency.DistinctGapLengths",
+      "domain": "ShortGapFrequency",
+      "sha256": "1ddab901af0ff667ce5c18c687cbbfb688dc712f8b6e2393cc70ece2350225c9",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "counts": {
+        "theorem": 8,
+        "lemma": 0,
+        "structure": 1,
+        "def": 1,
+        "print_axioms": 6
+      },
+      "main_declarations": [
+        "DistinctGapLengthsCert",
+        "anchoredPatternsWithDiff",
+        "pattern_length_multiplicity",
+        "pattern_length_multiplicity_succ",
+        "distinct_lengths_pigeonhole",
+        "distinct_lengths_pigeonhole_real",
+        "distinctGapLengthsCert_of_pigeonhole",
+        "distinctGapLengthsCert_of_pattern_counts"
+      ],
+      "metadata": {
+        "domain": "ShortGapFrequency",
+        "role": "distinct-gap-lengths-combinatorics",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "DistinctGapLengthsCert",
+          "anchoredPatternsWithDiff",
+          "pattern_length_multiplicity",
+          "pattern_length_multiplicity_succ",
+          "distinct_lengths_pigeonhole",
+          "distinct_lengths_pigeonhole_real",
+          "distinctGapLengthsCert_of_pigeonhole",
+          "distinctGapLengthsCert_of_pattern_counts"
+        ],
+        "combines_with": [
+          "MultiPrimeSieveBridge",
+          "SmallGapTransfer",
+          "UniformWHBridgeGen"
         ]
       },
       "hygiene_issues": []
@@ -4220,6 +4755,158 @@
           "SmallGapTransfer",
           "ShortGapContract",
           "ShortGapTarget"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ShortGapFrequency/MultiPrimeExponentsOptimal.lean",
+      "module": "TwinPrimes.ShortGapFrequency.MultiPrimeExponentsOptimal",
+      "domain": "ShortGapFrequency",
+      "sha256": "53a30f7a39adab0c5e01191a95949719de94b01b1dccd9e751335abc46967ab0",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "TwinPrimes.Contracts.ShortGapContract"
+      ],
+      "counts": {
+        "theorem": 17,
+        "lemma": 21,
+        "structure": 0,
+        "def": 8,
+        "print_axioms": 16
+      },
+      "main_declarations": [
+        "log_16_eq",
+        "log_16_gt",
+        "log_16_lt",
+        "exp_neg_one_gt",
+        "prob_E0_gt_exp_neg_one",
+        "mean_E0_lt_X0",
+        "second_moment_E0_lt_k",
+        "D",
+        "h",
+        "hDeriv",
+        "h_lb",
+        "hasDerivAt_h",
+        "continuousOn_h",
+        "hDeriv_pos_on_Ici",
+        "h_strictMono_on_Icc",
+        "h_monoOn_Icc",
+        "hDeriv_strictMono_on_Ioi",
+        "h_ge_hlb",
+        "h_ge_hlb_Icc",
+        "r_nonneg",
+        "uniformBreakpoints",
+        "uniformBreakpoints_mono",
+        "lossE0",
+        "cStar",
+        "c_star_pos",
+        "abelfubini_expectation_lower",
+        "abelfubini_h_expectation_lower",
+        "k_ge_874_of_m_ge_1",
+        "fubini_gap_pos_all_m",
+        "multiPrime_optimal_witness"
+      ],
+      "metadata": {
+        "domain": "ShortGapFrequency",
+        "role": "optimal-uniform-multi-prime-exponents",
+        "status": "proved",
+        "requires": [
+          "ShortGapContract"
+        ],
+        "provides": [
+          "log_16_gt",
+          "exp_neg_one_gt",
+          "prob_E0_gt_exp_neg_one",
+          "mean_E0_lt_X0",
+          "second_moment_E0_lt_k",
+          "h_strictMono_on_Icc",
+          "h_ge_hlb",
+          "r_nonneg",
+          "c_star_pos",
+          "abelfubini_expectation_lower",
+          "k_ge_874_of_m_ge_1",
+          "fubini_gap_pos_all_m",
+          "multiPrime_optimal_witness"
+        ],
+        "combines_with": [
+          "MultiPrimeExponents",
+          "BernsteinExponents",
+          "MultiPrimeSieveBridge",
+          "ShortGapContract"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ShortGapFrequency/MultiPrimeSieveBridge.lean",
+      "module": "TwinPrimes.ShortGapFrequency.MultiPrimeSieveBridge",
+      "domain": "ShortGapFrequency",
+      "sha256": "4a2d38677c718166f6cfddebae70c1cf5506b2be4375a89f52a1e535f2fbb5ee",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "TwinPrimes.ShortGapFrequency.SmallGapTransfer",
+        "TwinPrimes.ShortGapFrequency.BernsteinExponents",
+        "TwinPrimes.ShortGapFrequency.WHCert48Bridge",
+        "TwinPrimes.Contracts.ShortGapContract"
+      ],
+      "counts": {
+        "theorem": 12,
+        "lemma": 0,
+        "structure": 1,
+        "def": 2,
+        "print_axioms": 12
+      },
+      "main_declarations": [
+        "exists_sparse_residue_class",
+        "card_filter_ne_mod_ge",
+        "exists_admissible_subset",
+        "subset_admissible_of_avoids",
+        "admissible_ktuples_card_ge",
+        "singularFactor",
+        "singularLowerBound",
+        "singularLowerBound_pos",
+        "singularLowerBound_le",
+        "singular_series_trunc_uniform_lb",
+        "MultiPrimeSieveInputs",
+        "good_windows_per_tuple_lb",
+        "sum_good_tuples_lb",
+        "multi_prime_frequency_of_sieve_and_upper",
+        "multi_prime_frequency_bernstein_all_m"
+      ],
+      "metadata": {
+        "domain": "ShortGapFrequency",
+        "role": "general-km-sieve-bridge",
+        "status": "proved",
+        "requires": [
+          "SmallGapTransfer",
+          "BernsteinExponents",
+          "WHCert48Bridge",
+          "ShortGapContract"
+        ],
+        "provides": [
+          "exists_admissible_subset",
+          "admissible_ktuples_card_ge",
+          "singular_series_trunc_uniform_lb",
+          "good_windows_per_tuple_lb",
+          "sum_good_tuples_lb",
+          "multi_prime_frequency_of_sieve_and_upper",
+          "multi_prime_frequency_bernstein_all_m"
+        ],
+        "combines_with": [
+          "SmallGapTransfer",
+          "BernsteinExponents",
+          "WHCert48Bridge",
+          "ShortGapContract"
         ]
       },
       "hygiene_issues": []
@@ -5133,6 +5820,76 @@
           "MultiPrimeExponents",
           "ShortGapContract",
           "ShortGapTarget"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ShortGapFrequency/UniformWHBridgeGen.lean",
+      "module": "TwinPrimes.ShortGapFrequency.UniformWHBridgeGen",
+      "domain": "ShortGapFrequency",
+      "sha256": "cc45fe05fda22478a774593025b5bb64b476a6f9e916df597c5a5e5774a361dd",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "TwinPrimes.Contracts.ShortGapContract",
+        "TwinPrimes.ShortGapFrequency.SmallGapTransfer",
+        "TwinPrimes.ShortGapFrequency.WHCert48Bridge",
+        "TwinPrimes.ShortGapFrequency.BernsteinExponents"
+      ],
+      "counts": {
+        "theorem": 9,
+        "lemma": 0,
+        "structure": 3,
+        "def": 3,
+        "print_axioms": 12
+      },
+      "main_declarations": [
+        "MultiPrimeShortGapCert",
+        "MultiPrimeShortGapCert.toShortGapCert",
+        "toShortGapCert_spec",
+        "MomentBudget",
+        "wh_margin_preserved_gen",
+        "momentBudget_of_wh_tail",
+        "UniformWHMomentInputsGen",
+        "good_windows_per_pattern_wh_gen",
+        "lower_bound_of_wh_gen",
+        "multiPrimeShortGapCert_of_smallGapTransfer",
+        "multiPrimeShortGapCert_of_wh_gen",
+        "cert_m1_k50_eq_49",
+        "m_add_one_le_ceil_16_exp",
+        "multiPrime_exp16_witness",
+        "cert_exp16_all_m"
+      ],
+      "metadata": {
+        "domain": "ShortGapFrequency",
+        "role": "general-uniform-wh-bridge",
+        "status": "conditional",
+        "requires": [
+          "ShortGapContract",
+          "SmallGapTransfer",
+          "WHCert48Bridge",
+          "BernsteinExponents"
+        ],
+        "provides": [
+          "MultiPrimeShortGapCert",
+          "MomentBudget",
+          "wh_margin_preserved_gen",
+          "momentBudget_of_wh_tail",
+          "UniformWHMomentInputsGen",
+          "good_windows_per_pattern_wh_gen",
+          "lower_bound_of_wh_gen",
+          "multiPrimeShortGapCert_of_wh_gen",
+          "multiPrimeShortGapCert_of_smallGapTransfer",
+          "cert_m1_k50_eq_49",
+          "cert_exp16_all_m",
+          "multiPrime_exp16_witness"
+        ],
+        "combines_with": [
+          "DistinctGapLengths",
+          "MultiPrimeSieveBridge",
+          "ShortGapContract"
         ]
       },
       "hygiene_issues": []
