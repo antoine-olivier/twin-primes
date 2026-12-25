@@ -5,38 +5,52 @@ import Mathlib.Tactic
 /-!
 # Bounded Gap Combination Target (H₁ ≤ 94)
 
-Combines `AdmissibleTupleCert` (`H₁ ≤ 94`), `ClippingMarginCert` (`44.9×` K11 margin gain),
-and `SignedEnergyBound` (`R(K')`) into conditional bounded-gap positivity theorems.
+Combines `ClippingMarginCert` (`44.9×` K11 margin gain) and `SignedEnergyBound` (`R(K')`)
+into conditional sieve-score positivity theorems, alongside the canonical `H₂₃` (`k = 23`,
+`diameter = 94`) `AdmissibleTupleCert` parameter witness.
 -/
 
 namespace TwinPrimes.Targets.BoundedGap
 
 open TwinPrimes.Contracts.BoundedGap
 
-/-- Conditional bounded-gap positivity theorem combining tuple admissibility (`diameter ≤ 94`),
-the clipped kernel margin, and the signed off-diagonal energy `R(K')`. -/
-theorem bounded_gap_positivity (t : AdmissibleTupleCert) (c : ClippingMarginCert)
-    (e : SignedEnergyBound)
+/-- Canonical quantitative tuple parameters for `H₂₃` (`k = 23`, `diameter = 94`). -/
+def h23TupleCert : AdmissibleTupleCert where
+  k := 23
+  diameter := 94
+  hk := by decide
+  hdiam_le := le_rfl
+
+/-- Conditional sieve-score positivity theorem combining the clipped kernel margin
+with the signed off-diagonal energy `R(K')` to prove `0 < e.sieveScore` whenever
+`-c.clippedMargin < e.offDiagEnergy`.
+
+Scope: proves strict positivity `0 < e.baseSurplus + e.offDiagEnergy ≤ e.sieveScore`
+from the clipping margin and signed energy bound; connecting `0 < e.sieveScore` to a
+specific admissible tuple of diameter `≤ 94` is external to the algebraic contract. -/
+theorem bounded_gap_positivity (c : ClippingMarginCert) (e : SignedEnergyBound)
     (h_match : marginMatchesEnergy c e)
     (h_energy : -c.clippedMargin < e.offDiagEnergy) :
-    0 < e.sieveScore ∧ t.diameter ≤ 94 := by
+    0 < e.sieveScore := by
   have h_surplus : c.clippedMargin ≤ e.baseSurplus := h_match
   have h_score : e.baseSurplus + e.offDiagEnergy ≤ e.sieveScore := e.h_score_ge
-  exact ⟨by linarith, t.hdiam_le⟩
+  linarith
 
 #print axioms bounded_gap_positivity
 
-/-- Bounded-gap positivity inherited directly from the `44.9×` clipping margin gain
-over the baseline margin whenever `offDiagEnergy > -44.9 * baselineMargin`. -/
-theorem bounded_gap_positivity_of_449_margin (t : AdmissibleTupleCert) (c : ClippingMarginCert)
-    (e : SignedEnergyBound)
+/-- Strict sieve-score positivity inherited directly from the `44.9×` clipping margin gain
+over the baseline margin whenever `offDiagEnergy > -44.9 * baselineMargin`.
+
+Scope: combines the `44.9×` clipping margin ratio with the signed energy bound to prove
+`0 < e.sieveScore`. -/
+theorem bounded_gap_positivity_of_449_margin (c : ClippingMarginCert) (e : SignedEnergyBound)
     (h_match : marginMatchesEnergy c e)
     (h_energy : -((449 : ℝ) / 10 * c.baselineMargin) < e.offDiagEnergy) :
-    0 < e.sieveScore ∧ t.diameter ≤ 94 := by
+    0 < e.sieveScore := by
   have h_ratio : (449 : ℝ) / 10 * c.baselineMargin ≤ c.clippedMargin := c.h_clip_ratio
   have h_surplus : c.clippedMargin ≤ e.baseSurplus := h_match
   have h_score : e.baseSurplus + e.offDiagEnergy ≤ e.sieveScore := e.h_score_ge
-  exact ⟨by linarith, t.hdiam_le⟩
+  linarith
 
 #print axioms bounded_gap_positivity_of_449_margin
 

@@ -7,7 +7,7 @@ import Mathlib.Tactic
 /-!
 # Exact double-inversion vanishing of the phase-weighted symbol `H_j(t)`
 
-Formalizes the two-level inclusion–exclusion / Möbius inversion from `g94k` §2
+Formalizes the two-level inclusion–exclusion / Möbius inversion for the K=11 phase-weighted kernel
 for a completely multiplicative phase homomorphism `z : ℕ →* R` into a commutative
 ring `R` (e.g. `z_d = exp(-i π j log_X d)` in `ℂ`):
 

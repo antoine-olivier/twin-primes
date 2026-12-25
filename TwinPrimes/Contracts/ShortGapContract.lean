@@ -7,7 +7,8 @@ import Mathlib.Tactic
 Canonical interface structures for uniform short prime gap frequency:
 - `UniformPreSieve`: uniform `W_H` pre-sieve and combinatorial transfer inputs.
 - `ShortGapCert`: certified uniform short-gap frequency bound on `236 ≤ h ≤ log X`.
-- `MultiPrimeExponentBound`: explicit multi-prime exponent bound `A(m) ≤ 6 * m^2 * exp(4m)`.
+- `MultiPrimeExponentBound`: interface for multi-prime exponent bounds (`A(1) = 49`,
+  bounded above by a general real parameter `expUpper`).
 
 No heavy proofs or domain-folder imports appear here.
 -/
@@ -53,7 +54,9 @@ structure ShortGapCert where
   hy_le_L : y ≤ L
   h_freq : coeff * (N / L) * (y / L) ^ exponent - 1 ≤ P_card
 
-/-- Explicit multi-prime exponent bound (`A(1) = 49`, `A(m) ≤ 6 * m^2 * exp(4m)`). -/
+/-- Interface for a multi-prime exponent bound `exponentBound ≤ expUpper` with `m = 1 ↦ 49`.
+Here `expUpper : ℝ` is a general upper-bound parameter (instantiated, for example,
+to `49` at `m = 1` or to `6 * m^2 * exp(4m)` in `MultiPrimeExponents`). -/
 structure MultiPrimeExponentBound where
   m : ℕ
   hm_pos : 1 ≤ m

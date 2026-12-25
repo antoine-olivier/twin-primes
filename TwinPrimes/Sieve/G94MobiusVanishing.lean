@@ -393,7 +393,7 @@ lemma pairCount_eq_sub {B Z e t : ℕ} (ht : Squarefree t) (hBt : B < t) (hZt : 
   rw [heq, hall_card, hbad_card]
   norm_cast
 
-/-- **Formula (5) of G94 §3**: exact rewrite of `C(B, Z, t)` via divisor sums. -/
+/-- Exact divisor-sum rewrite of the filtered sieve weight `C(B, Z, t)`. -/
 theorem C_eq_alt (B Z t : ℕ) (ht : Squarefree t) (hBt : B < t) (hZt : Z ^ 2 < t) :
     C B Z t =
       (2 : ℤ) ^ (omega t - 1) * ∑ e ∈ t.divisors.filter (· ≤ B), (moebius e : ℤ) -

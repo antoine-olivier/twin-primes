@@ -8,7 +8,7 @@ import Mathlib.Tactic
 /-!
 # Orthogonal-projection Cauchy–Schwarz bound and Selberg weight norm
 
-Formalizes the two structural lemmas of `g94s` §2:
+Formalizes the two structural lemmas for the orthogonal-projection signed-sum Cauchy bound:
 
 1. **Finite-dimensional orthogonal-projection Cauchy–Schwarz lower bound**:
    for `U = C + F` and any orthogonal projection `P` (idempotent and symmetric),

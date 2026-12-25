@@ -7,7 +7,8 @@ import Mathlib.Tactic
 
 Combines `UniformPreSieve`, `ShortGapCert`, and `MultiPrimeExponentBound` into:
 1. Conditional uniform frequency reduction (`k ↦ k - 1`).
-2. Combined short-gap frequency theorem matching `UniformPreSieve` with `ShortGapCert`.
+2. Constructing `ShortGapCert` from `UniformPreSieve` and transferring the frequency
+   lower bound monotonically to any target exponent `exp' ≥ c.exponent`.
 3. Explicit exponent monotonicity (`47 ≤ 49 ≤ 1879`) and power monotonicity on `0 < y / L ≤ 1`.
 -/
 
@@ -37,13 +38,46 @@ theorem uniform_frequency_reduction (u : UniformPreSieve) :
 
 #print axioms uniform_frequency_reduction
 
-/-- Combined short-gap frequency bound transferring `UniformPreSieve` onto `ShortGapCert`. -/
-theorem combined_short_gap_frequency (u : UniformPreSieve) (c : ShortGapCert)
-    (h_match : preSieveMatchesCert u c) :
-    c.coeff * (c.N / c.L) * (c.y / c.L) ^ c.exponent - 1 ≤ c.P_card := by
-  rcases h_match with ⟨h1, h2, h3, h4, h5, h6⟩
-  rw [h1, h2, h3, h4, h5, h6]
-  exact uniform_frequency_reduction u
+/-- Construct a `ShortGapCert` from a `UniformPreSieve` witness via `uniform_frequency_reduction`
+and monotonically transfer its frequency lower bound to any target exponent `exp' ≥ c.exponent`
+using `0 < c.y / c.L ≤ 1`. -/
+theorem combined_short_gap_frequency (u : UniformPreSieve) (h : ℕ)
+    (hh : 236 ≤ h) (hk : 48 ≤ u.k) (hyL : u.y ≤ u.L) :
+    ∃ c : ShortGapCert,
+      preSieveMatchesCert u c ∧
+      c.h = h ∧
+      ∀ exp' : ℕ, c.exponent ≤ exp' →
+        c.coeff * (c.N / c.L) * (c.y / c.L) ^ exp' - 1 ≤ c.P_card := by
+  let c : ShortGapCert := {
+    h := h
+    exponent := u.k - 1
+    coeff := u.a / 2
+    N := u.N
+    L := u.L
+    y := u.y
+    P_card := u.P_card
+    hh_ge := hh
+    h_exp_ge := by omega
+    hcoeff_pos := by linarith [u.ha_pos]
+    hL_pos := u.hL_pos
+    hy_pos := u.hy_pos
+    hy_le_L := hyL
+    h_freq := uniform_frequency_reduction u
+  }
+  refine ⟨c, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, ?_⟩
+  intro exp' hexp
+  have hpos : 0 ≤ c.y / c.L := le_of_lt (div_pos c.hy_pos c.hL_pos)
+  have hle1 : c.y / c.L ≤ 1 := (div_le_one c.hL_pos).mpr c.hy_le_L
+  have hpow : (c.y / c.L) ^ exp' ≤ (c.y / c.L) ^ c.exponent :=
+    pow_le_pow_of_le_one hpos hle1 hexp
+  have hpref_nonneg : 0 ≤ c.coeff * (c.N / c.L) := by
+    have hcoeff_nn : 0 ≤ c.coeff := le_of_lt c.hcoeff_pos
+    have hNL_nn : 0 ≤ c.N / c.L := div_nonneg u.hN_nonneg (le_of_lt c.hL_pos)
+    exact mul_nonneg hcoeff_nn hNL_nn
+  have hmul : c.coeff * (c.N / c.L) * (c.y / c.L) ^ exp' ≤
+      c.coeff * (c.N / c.L) * (c.y / c.L) ^ c.exponent :=
+    mul_le_mul_of_nonneg_left hpow hpref_nonneg
+  exact le_trans (sub_le_sub_right hmul 1) c.h_freq
 
 #print axioms combined_short_gap_frequency
 

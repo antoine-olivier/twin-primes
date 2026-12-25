@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-!
 # Negative-square clipping inequality and rational margin certificates
 
-Formalizes two exact components of the `g94x` margin improvements:
+Formalizes two exact components of the refined negative-square clipping margin improvements:
 
 1. **Negative-square clipping bound `L_c`**: for any vectors `f, g` in a real inner
    product space with `‖f‖^2 ≤ A` and `‖g‖^2 ≤ B` and scalar `b ≥ 0`,
@@ -14,8 +14,8 @@ Formalizes two exact components of the `g94x` margin improvements:
    `L_c(b, A, B) = b^2 * A` if `B ≥ b^2 * A`, and `2 * b * √(A * B) - B` otherwise.
 2. **Exact rational margin comparisons**: verified over `ℚ` comparing the clipping
    margins (`107482718905 / 10^15 ≈ 10.05×` and `480569365253 / 10^15 ≈ 44.9×`)
-   against the `g94k` baseline (`10694708536 / 10^15`), together with the Cauchy
-   square ceilings, the 18-term Taylor rank-constant check `M = 3.24`, and the
+   against the K=11 signed-sum baseline (`10694708536 / 10^15`), together with the Cauchy
+   square ceilings, the 19-term (degree-18) Taylor rank-constant check `M = 3.24`, and the
    refined kernel threshold table.
 
 Scope: exact algebraic and rational certificates; analytic sieve and profile
@@ -93,19 +93,19 @@ theorem clipping_inner_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 
 
 /-! ## Exact rational margin certificates -/
 
-/-- `g94k` baseline margin: `10694708536 / 10^15`. -/
+/-- K=11 signed-sum baseline margin: `10694708536 / 10^15`. -/
 def baselineMargin : ℚ := 10694708536 / 10 ^ 15
 
-/-- `g94x` first clipping margin: `107482718905 / 10^15`. -/
+/-- First refined clipping margin: `107482718905 / 10^15`. -/
 def clipMargin1 : ℚ := 107482718905 / 10 ^ 15
 
-/-- `g94x` second clipping margin (whole + right rank cuts): `480569365253 / 10^15`. -/
+/-- Second refined clipping margin (whole + right rank cuts): `480569365253 / 10^15`. -/
 def clipMargin2 : ℚ := 480569365253 / 10 ^ 15
 
-/-- `g94x` threshold margin at ceiling `0.598193`: `170865407 / 10^15`. -/
+/-- Refined clipping threshold margin at ceiling `0.598193`: `170865407 / 10^15`. -/
 def theta598193Margin : ℚ := 170865407 / 10 ^ 15
 
-/-- `g94x` second-kernel threshold margin at ceiling `0.5978625`: `14409927 / 10^15`. -/
+/-- Refined clipping second-kernel threshold margin at ceiling `0.5978625`: `14409927 / 10^15`. -/
 def theta5978625Margin : ℚ := 14409927 / 10 ^ 15
 
 theorem g94k_baseline_budget :
@@ -170,7 +170,7 @@ theorem g94x_theta5978625_certificate :
   unfold theta5978625Margin
   constructor <;> norm_num
 
-/-- 18-term Taylor rank-constant check justifying `M = 3.24` for `n ∈ [13, 22]`. -/
+/-- 19-term (degree-18) Taylor rank-constant check justifying `M = 3.24` for `n ∈ [13, 22]`. -/
 theorem rank_taylor_M324 :
     ∀ n ∈ Finset.Icc (13 : ℕ) 22,
       (n : ℚ) < ∑ k ∈ Finset.range 19,

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "corpus_sha256": "fff7465d5397eff46189575a52f9b23456c454c8b6cefa7ce58aafec1c015c7c",
+  "corpus_sha256": "2c6618e29737b8016f5123be4eda76d7a0b1103fad94db6bc0b6deaaf0c30a36",
   "summary": {
     "module_count": 143,
     "domain_count": 15,
     "theorem_count": 921,
     "lemma_count": 236,
     "structure_count": 32,
-    "def_count": 575,
+    "def_count": 576,
     "print_axioms_count": 660,
     "hygiene": {
       "status": "pass",
@@ -256,7 +256,7 @@
       "theorem_count": 15,
       "lemma_count": 0,
       "structure_count": 0,
-      "def_count": 0,
+      "def_count": 1,
       "print_axioms_count": 15,
       "modules": [
         "TwinPrimes/Targets/BoundedGapTarget.lean",
@@ -561,7 +561,7 @@
       "path": "TwinPrimes/Contracts/BoundedGapContract.lean",
       "module": "TwinPrimes.Contracts.BoundedGapContract",
       "domain": "Contracts",
-      "sha256": "12cf36441fb5e3a6b8ee26a7c04dd930de659544de5abb1a0d0d8e87eab44ce3",
+      "sha256": "35d3c7e03bfc779ca8e8f7f6af030d1e10899bd24e1aac895cdac597682a8e33",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic"
@@ -585,7 +585,7 @@
       "path": "TwinPrimes/Contracts/GapInteriorContract.lean",
       "module": "TwinPrimes.Contracts.GapInteriorContract",
       "domain": "Contracts",
-      "sha256": "636375a29747e3908e35bf214f8c5d4ac7f505dd7083d0a15c93f1fa643b342f",
+      "sha256": "741c120903fa5e8bad72de813c9d02be6972360f045b00c6b8eee165a8bc143a",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic"
@@ -608,7 +608,7 @@
       "path": "TwinPrimes/Contracts/ParityChenContract.lean",
       "module": "TwinPrimes.Contracts.ParityChenContract",
       "domain": "Contracts",
-      "sha256": "47339c788afa2816a48994a8da66654ddd54f392ee70d32cfa0700b495d33573",
+      "sha256": "3f218af1dc2f24e6d696609dff38e4ae7fac40e010fdcb2d9acb02ab4ba119ad",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic"
@@ -631,7 +631,7 @@
       "path": "TwinPrimes/Contracts/ShortGapContract.lean",
       "module": "TwinPrimes.Contracts.ShortGapContract",
       "domain": "Contracts",
-      "sha256": "41d1c4d1322c4520d53080de138ad141c6b4815ef03434650ea0647bcd7c5d43",
+      "sha256": "8cd12c383bdd55d24438ba1f6e525feee917cc569f383e6c996a20b989617430",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic"
@@ -3045,7 +3045,7 @@
       "path": "TwinPrimes/Sieve/G94ClippingMargin.lean",
       "module": "TwinPrimes.Sieve.G94ClippingMargin",
       "domain": "Sieve",
-      "sha256": "c8f2ccd588ae692386d85abfd35662686359cc20dba7fbc19781fc41c3ad3b27",
+      "sha256": "0bba324e754ec9070efa4e52084b477f6ac712caebb86f2081e5d696442391d1",
       "imports": [
         "Mathlib.Analysis.InnerProductSpace.Basic",
         "Mathlib.Analysis.Real.Sqrt",
@@ -3087,7 +3087,7 @@
       "path": "TwinPrimes/Sieve/G94DoubleInversion.lean",
       "module": "TwinPrimes.Sieve.G94DoubleInversion",
       "domain": "Sieve",
-      "sha256": "e7a5184f09bf3c3f742c456697c889e90cf42b1744b11b6460528fbd35e7d0f6",
+      "sha256": "6577800ebb8220db8f7493a4faa0ea21bca09affa22acd14df86c5829cd945f3",
       "imports": [
         "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
         "Mathlib.Data.Nat.Squarefree",
@@ -3127,7 +3127,7 @@
       "path": "TwinPrimes/Sieve/G94MobiusVanishing.lean",
       "module": "TwinPrimes.Sieve.G94MobiusVanishing",
       "domain": "Sieve",
-      "sha256": "81c6e9d44a721549c743c23c05d2ba68c2bffa452315621a55accca6000d8b93",
+      "sha256": "accb0bcb0bb7d137bbd2e09990d03db212920f4fd270659168be2da42fa35000",
       "imports": [
         "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
         "Mathlib.Data.Nat.Squarefree",
@@ -3171,7 +3171,7 @@
       "path": "TwinPrimes/Sieve/G94ProjectionCauchy.lean",
       "module": "TwinPrimes.Sieve.G94ProjectionCauchy",
       "domain": "Sieve",
-      "sha256": "92bdbc03844782483f7174b578f40ab43e79d395d211c598d0ad22eaf53fe5fc",
+      "sha256": "87792d87a50df1045cc29f246b21d3565fddc7a9663340866991edab5e3454d0",
       "imports": [
         "Mathlib.Analysis.InnerProductSpace.Basic",
         "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
@@ -3316,7 +3316,7 @@
       "path": "TwinPrimes/Targets/BoundedGapTarget.lean",
       "module": "TwinPrimes.Targets.BoundedGapTarget",
       "domain": "Targets",
-      "sha256": "642d2e537e583aafde5558537ad35f1fe12f29ad7be7f8223004302906d3a5bb",
+      "sha256": "168ee661ce3e9af00a16f593f8724c7c6bc6177deaf081f2a5424b5fa2197c55",
       "imports": [
         "TwinPrimes.Contracts.BoundedGapContract",
         "Mathlib.Data.Real.Basic",
@@ -3326,10 +3326,11 @@
         "theorem": 4,
         "lemma": 0,
         "structure": 0,
-        "def": 0,
+        "def": 1,
         "print_axioms": 4
       },
       "main_declarations": [
+        "h23TupleCert",
         "bounded_gap_positivity",
         "bounded_gap_positivity_of_449_margin",
         "clipping_margin_beats_baseline",
@@ -3341,7 +3342,7 @@
       "path": "TwinPrimes/Targets/ParityChenTarget.lean",
       "module": "TwinPrimes.Targets.ParityChenTarget",
       "domain": "Targets",
-      "sha256": "daf0f3903c95012da845d1abd90385cd20ef843ee3387b7499ab646bddb9125d",
+      "sha256": "88dcd1a2c8e7142291d30b089cba0d060fe84a4c32b8f7966e35e0aa0090d197",
       "imports": [
         "TwinPrimes.Contracts.ParityChenContract",
         "Mathlib.Data.Real.Basic",
@@ -3365,7 +3366,7 @@
       "path": "TwinPrimes/Targets/ShortGapTarget.lean",
       "module": "TwinPrimes.Targets.ShortGapTarget",
       "domain": "Targets",
-      "sha256": "751f75f881c8fbb998436af6518f72868c8cb5be247fede2d777c0c921178433",
+      "sha256": "de8119b3bd011ebe52836e414e57fe404bc2221f39944d92387a306d18b7b53a",
       "imports": [
         "TwinPrimes.Contracts.ShortGapContract",
         "Mathlib.Data.Real.Basic",

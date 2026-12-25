@@ -7,10 +7,10 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 ## Summary
 
 - **Modules**: **143** across **15** domains
-- **Theorems**: **921** (`lemma`: 236, `structure`: 32, `def`: 575)
+- **Theorems**: **921** (`lemma`: 236, `structure`: 32, `def`: 576)
 - **Axiom checks (`#print axioms`)**: **660**
 - **Hygiene gate**: **PASS** (`0` sorry, `0` axiom decls, `0` native_decide, `0` local paths)
-- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `fff7465d5397`)
+- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `2c6618e29737`)
 
 ## Domains
 
@@ -28,7 +28,7 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 | [`Reduction`](#reduction) | 3 | 13 | 33 | 0 | 21 | 13 |
 | [`ShortGaps`](#shortgaps) | 34 | 108 | 87 | 6 | 127 | 25 |
 | [`Sieve`](#sieve) | 15 | 83 | 30 | 0 | 59 | 74 |
-| [`Targets`](#targets) | 4 | 15 | 0 | 0 | 0 | 15 |
+| [`Targets`](#targets) | 4 | 15 | 0 | 0 | 1 | 15 |
 | [`Upper`](#upper) | 34 | 372 | 0 | 12 | 195 | 245 |
 | [`WFlat`](#wflat) | 5 | 56 | 34 | 0 | 32 | 46 |
 
@@ -222,7 +222,7 @@ Folder: [`TwinPrimes/Targets/`](TwinPrimes/Targets/) · 4 modules · 15 theorems
 
 | Module | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [`BoundedGapTarget.lean`](TwinPrimes/Targets/BoundedGapTarget.lean) | 4 | 0 | 0 | 0 | 4 | `bounded_gap_positivity`, `bounded_gap_positivity_of_449_margin`, `clipping_margin_beats_baseline`, `k11_explicit_margin_ratio` |
+| [`BoundedGapTarget.lean`](TwinPrimes/Targets/BoundedGapTarget.lean) | 4 | 0 | 0 | 1 | 4 | `h23TupleCert`, `bounded_gap_positivity`, `bounded_gap_positivity_of_449_margin`, `clipping_margin_beats_baseline`, +1 more |
 | [`ParityChenTarget.lean`](TwinPrimes/Targets/ParityChenTarget.lean) | 3 | 0 | 0 | 0 | 3 | `twin_lower_of_parity_and_chen`, `parity_energy_dominates_twin_loss`, `chen_and_three_family_compatible` |
 | [`ShortGapTarget.lean`](TwinPrimes/Targets/ShortGapTarget.lean) | 5 | 0 | 0 | 0 | 5 | `uniform_frequency_reduction`, `combined_short_gap_frequency`, `explicit_exponent_monotonicity`, `exponent_hierarchy_from_contracts`, +1 more |
 | [`UpperTarget.lean`](TwinPrimes/Targets/UpperTarget.lean) | 3 | 0 | 0 | 0 | 3 | `upper_below_315`, `upper_below_315_of_two_band`, `upper_below_315_threshold` |

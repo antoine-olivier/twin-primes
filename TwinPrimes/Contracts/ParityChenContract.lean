@@ -26,18 +26,17 @@ structure ParityBarrierSpec where
   h_psi_identity : psiEnergy = twinCount - 2 * crossPC3 - 2 * crossC3P + 4 * semiSquare
   h_rho_pos : 0 < rhoThreshold
 
-/-- Three-family common corrected weight specification (`starts`, left margin, right margin). -/
+/-- Three-family common corrected weight specification (`starts`, left margin, right margin)
+parameterized by modulus-range exponents `Q_exp`, `R_exp` and per-pair removal cost `cost_coeff ≥ 4`. -/
 structure ThreeFamilyWeightSpec where
   Q : ℕ
   R : ℕ
-  twinsVanish : Prop
-  startsPreserved : Prop
-  leftMarginPreserved : Prop
-  rightMarginPreserved : Prop
-  h_twins : twinsVanish
-  h_starts : startsPreserved
-  h_left : leftMarginPreserved
-  h_right : rightMarginPreserved
+  Q_exp : ℝ
+  R_exp : ℝ
+  cost_coeff : ℝ
+  hQ_nonneg : 0 ≤ Q_exp
+  hR_nonneg : 0 ≤ R_exp
+  h_cost_ge_four : 4 ≤ cost_coeff
 
 /-- Chen shifted-semiprime (`p + 2 ∈ P₂`, factors `≥ X^0.31002`) lower-bound certificate. -/
 structure ChenLowerCert where

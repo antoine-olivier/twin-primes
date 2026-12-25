@@ -14,14 +14,12 @@ No heavy proofs or domain-folder imports appear here.
 
 namespace TwinPrimes.Contracts.BoundedGap
 
-/-- Certificate for an admissible `k`-tuple of bounded diameter `≤ 94`. -/
+/-- Quantitative bounds for an admissible `k`-tuple (`2 ≤ k`) of diameter `≤ 94`. -/
 structure AdmissibleTupleCert where
   k : ℕ
   diameter : ℕ
-  hk_pos : 1 ≤ k
+  hk : 2 ≤ k
   hdiam_le : diameter ≤ 94
-  admissible : Prop
-  h_admissible : admissible
 
 /-- Negative-square clipping margin certificate on the frozen K11 kernel `K'`. -/
 structure ClippingMarginCert where

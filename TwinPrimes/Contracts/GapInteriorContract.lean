@@ -43,7 +43,6 @@ structure MultidimBlockAlloc where
   hT_pos : 0 < T
   hK_pos : 0 < Kmax
   h_threshold : 2 * (d : ℝ) ^ 2 * C - 4 * (d : ℝ) + 2 < (m : ℝ)
-  h_expectation : (d : ℝ) < 2 / C + ((m : ℝ) - 2) / (2 * (d : ℝ) * C)
   h_vol_nonneg : 0 ≤ volL
   h_delta_pos : 0 < volDelta
 
