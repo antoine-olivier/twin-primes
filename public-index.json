@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "38e33eeac0453ad5a2a6c062c72eb95efc39e169c542d286462f97cfe9110e25",
+  "corpus_sha256": "f4a5bc263fc9654e565749451adb57d568bd8557c5d7526f18f492f7d6eb0689",
   "summary": {
     "module_count": 199,
     "domain_count": 17,
@@ -3343,11 +3343,11 @@
       "path": "TwinPrimes/GapInteriors/UnifiedShortGapLimitPoints.lean",
       "module": "TwinPrimes.GapInteriors.UnifiedShortGapLimitPoints",
       "domain": "GapInteriors",
-      "sha256": "6396d6b195ecb7b8935ea911ecce46006e5746b74e825d5536adc63686113801",
+      "sha256": "bdc386faa266977e3251669b2af308e200ca3a28378c9fe73ed7c45ba60bbbd2",
       "imports": [
         "Mathlib.Tactic",
         "TwinPrimes.ShortGapFrequency.MultiPrimeSieveBridge",
-        "TwinPrimes.ShortGapFrequency.BernsteinExponents",
+        "TwinPrimes.ShortGapFrequency.TiltedLinearExpExponents",
         "TwinPrimes.ShortGapFrequency.WHCert48Bridge",
         "TwinPrimes.GapInteriors.LimitPointsMultidim"
       ],
@@ -3371,7 +3371,7 @@
         "status": "proved",
         "requires": [
           "MultiPrimeSieveBridge",
-          "BernsteinExponents",
+          "TiltedLinearExpExponents",
           "WHCert48Bridge",
           "LimitPointsMultidim"
         ],
@@ -3384,7 +3384,7 @@
         "combines_with": [
           "MultiPrimeSieveBridge",
           "LimitPointsMultidim",
-          "BernsteinExponents",
+          "TiltedLinearExpExponents",
           "WHCert48Bridge"
         ]
       },

@@ -10,7 +10,7 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 - **Theorems**: **1483** (`lemma`: 439, `structure`: 51, `def`: 836)
 - **Axiom checks (`#print axioms`)**: **1186**
 - **Hygiene gate**: **PASS** (`0` sorry, `0` axiom decls, `0` native_decide, `0` local paths)
-- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `38e33eeac045`)
+- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `f4a5bc263fc9`)
 
 ## Domains
 
