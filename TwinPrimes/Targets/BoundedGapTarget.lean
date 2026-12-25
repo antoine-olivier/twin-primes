@@ -78,4 +78,15 @@ theorem k11_explicit_margin_ratio :
 
 #print axioms k11_explicit_margin_ratio
 
+/-- Combined `H₁ ≤ 94` contract bundle linking an `AdmissibleTupleCert` (`diameter ≤ 94`)
+with `ClippingMarginCert` and `SignedEnergyBound`. -/
+theorem tuple_bounded_gap_positivity (t : AdmissibleTupleCert)
+    (c : ClippingMarginCert) (e : SignedEnergyBound)
+    (h_match : marginMatchesEnergy c e)
+    (h_energy : -((449 : ℝ) / 10 * c.baselineMargin) < e.offDiagEnergy) :
+    t.diameter ≤ 94 ∧ 0 < e.sieveScore :=
+  ⟨t.hdiam_le, bounded_gap_positivity_of_449_margin c e h_match h_energy⟩
+
+#print axioms tuple_bounded_gap_positivity
+
 end TwinPrimes.Targets.BoundedGap

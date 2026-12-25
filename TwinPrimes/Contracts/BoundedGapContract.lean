@@ -28,20 +28,13 @@ structure AdmissibleTupleCert where
   hk : 2 ≤ k
   hdiam_le : diameter ≤ 94
 
-/-- Negative-square clipping margin certificate on the frozen K11 kernel `K'`. -/
+/-- Negative-square clipping margin certificate on the frozen K11 kernel `K'`
+(minimized to the exact fields consumed by `BoundedGapTarget`). -/
 structure ClippingMarginCert where
   baselineMargin : ℝ
   clippedMargin : ℝ
-  clippingCost : ℝ
-  b : ℝ
-  A : ℝ
-  B : ℝ
   h_base_pos : 0 < baselineMargin
   h_clip_ratio : (449 : ℝ) / 10 * baselineMargin ≤ clippedMargin
-  hb_nonneg : 0 ≤ b
-  hA_nonneg : 0 ≤ A
-  hB_nonneg : 0 ≤ B
-  h_clip_bound : clippingCost ≤ b ^ 2 * A
 
 /-- Off-diagonal signed energy bound on the same frozen kernel `K'`. -/
 structure SignedEnergyBound where

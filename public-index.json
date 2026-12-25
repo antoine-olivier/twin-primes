@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "dfdafabd77c6a08dcf3874a7f7d3fd70f2848b8ab17ae18eee12b65a65f80237",
+  "corpus_sha256": "38e33eeac0453ad5a2a6c062c72eb95efc39e169c542d286462f97cfe9110e25",
   "summary": {
-    "module_count": 194,
+    "module_count": 199,
     "domain_count": 17,
-    "theorem_count": 1455,
-    "lemma_count": 430,
-    "structure_count": 47,
-    "def_count": 830,
-    "print_axioms_count": 1159,
+    "theorem_count": 1483,
+    "lemma_count": 439,
+    "structure_count": 51,
+    "def_count": 836,
+    "print_axioms_count": 1186,
     "hygiene": {
       "status": "pass",
       "sorry_count": 0,
@@ -34,14 +34,16 @@
     },
     {
       "domain": "AnalyticFoundations",
-      "module_count": 2,
-      "theorem_count": 18,
-      "lemma_count": 5,
-      "structure_count": 0,
-      "def_count": 3,
-      "print_axioms_count": 12,
+      "module_count": 4,
+      "theorem_count": 33,
+      "lemma_count": 11,
+      "structure_count": 1,
+      "def_count": 8,
+      "print_axioms_count": 26,
       "modules": [
+        "TwinPrimes/AnalyticFoundations/BombieriVinogradov.lean",
         "TwinPrimes/AnalyticFoundations/LargeSieveAdditive.lean",
+        "TwinPrimes/AnalyticFoundations/LargeSieveMultiplicative.lean",
         "TwinPrimes/AnalyticFoundations/VaughanIdentity.lean"
       ]
     },
@@ -61,12 +63,12 @@
     },
     {
       "domain": "BoundedGapSieve",
-      "module_count": 23,
-      "theorem_count": 159,
-      "lemma_count": 75,
+      "module_count": 24,
+      "theorem_count": 164,
+      "lemma_count": 78,
       "structure_count": 1,
       "def_count": 103,
-      "print_axioms_count": 153,
+      "print_axioms_count": 158,
       "modules": [
         "TwinPrimes/BoundedGapSieve/Admissible94.lean",
         "TwinPrimes/BoundedGapSieve/AngularInverse.lean",
@@ -78,6 +80,7 @@
         "TwinPrimes/BoundedGapSieve/K11ClippingMargin.lean",
         "TwinPrimes/BoundedGapSieve/K11DenseElimination.lean",
         "TwinPrimes/BoundedGapSieve/K11DoubleInversion.lean",
+        "TwinPrimes/BoundedGapSieve/K11FourierDualityGram.lean",
         "TwinPrimes/BoundedGapSieve/K11LeafClassification.lean",
         "TwinPrimes/BoundedGapSieve/K11Margin46x.lean",
         "TwinPrimes/BoundedGapSieve/K11Margin46xCert.lean",
@@ -110,13 +113,14 @@
     },
     {
       "domain": "Contracts",
-      "module_count": 5,
-      "theorem_count": 0,
+      "module_count": 6,
+      "theorem_count": 1,
       "lemma_count": 0,
-      "structure_count": 14,
+      "structure_count": 17,
       "def_count": 9,
-      "print_axioms_count": 0,
+      "print_axioms_count": 1,
       "modules": [
+        "TwinPrimes/Contracts/AnalyticOverHalfContract.lean",
         "TwinPrimes/Contracts/BoundedGapContract.lean",
         "TwinPrimes/Contracts/GapInteriorContract.lean",
         "TwinPrimes/Contracts/ParityChenContract.lean",
@@ -310,11 +314,11 @@
     {
       "domain": "Targets",
       "module_count": 4,
-      "theorem_count": 15,
+      "theorem_count": 16,
       "lemma_count": 0,
       "structure_count": 0,
       "def_count": 1,
-      "print_axioms_count": 15,
+      "print_axioms_count": 16,
       "modules": [
         "TwinPrimes/Targets/BoundedGapTarget.lean",
         "TwinPrimes/Targets/ParityChenTarget.lean",
@@ -324,12 +328,12 @@
     },
     {
       "domain": "TwinUpperBound",
-      "module_count": 35,
-      "theorem_count": 378,
+      "module_count": 36,
+      "theorem_count": 384,
       "lemma_count": 0,
       "structure_count": 12,
-      "def_count": 196,
-      "print_axioms_count": 262,
+      "def_count": 197,
+      "print_axioms_count": 268,
       "modules": [
         "TwinPrimes/TwinUpperBound/AffineCellCover.lean",
         "TwinPrimes/TwinUpperBound/BoxSeparationDischarge.lean",
@@ -352,6 +356,7 @@
         "TwinPrimes/TwinUpperBound/GreedyChainCut.lean",
         "TwinPrimes/TwinUpperBound/IntervalQuadrature.lean",
         "TwinPrimes/TwinUpperBound/LocalWindowTransfer.lean",
+        "TwinPrimes/TwinUpperBound/PascadiAdmissibilityCert.lean",
         "TwinPrimes/TwinUpperBound/PascadiPlacement.lean",
         "TwinPrimes/TwinUpperBound/Ratio.lean",
         "TwinPrimes/TwinUpperBound/SignedMajorant.lean",
@@ -551,10 +556,73 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/AnalyticFoundations/BombieriVinogradov.lean",
+      "module": "TwinPrimes.AnalyticFoundations.BombieriVinogradov",
+      "domain": "AnalyticFoundations",
+      "sha256": "a1fa4b15a2db9e83985d55fe35449fbb12ea67c7864c2044d7f4fa4a03d0c5a7",
+      "imports": [
+        "TwinPrimes.AnalyticFoundations.VaughanIdentity",
+        "TwinPrimes.AnalyticFoundations.LargeSieveMultiplicative",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 9,
+        "lemma": 1,
+        "structure": 1,
+        "def": 3,
+        "print_axioms": 9
+      },
+      "main_declarations": [
+        "psiAP",
+        "psiChar",
+        "psiAP_sub_principal_eq_char_avg",
+        "norm_psiAP_sub_principal_le",
+        "bilinear_large_sieve",
+        "psiChar_vaughan_decomposition",
+        "norm_psiChar_vaughan_le",
+        "apMaxError",
+        "apMaxError_nonneg",
+        "norm_psiAP_sub_principal_le_apMaxError",
+        "apMaxError_le",
+        "SiegelWalfiszInput",
+        "averaged_ap_error_split"
+      ],
+      "metadata": {
+        "domain": "AnalyticFoundations",
+        "role": "bombieri-vinogradov-assembly",
+        "status": "proved",
+        "requires": [
+          "VaughanIdentity",
+          "LargeSieveMultiplicative"
+        ],
+        "provides": [
+          "psiAP",
+          "psiChar",
+          "psiAP_sub_principal_eq_char_avg",
+          "norm_psiAP_sub_principal_le",
+          "bilinear_large_sieve",
+          "psiChar_vaughan_decomposition",
+          "norm_psiChar_vaughan_le",
+          "apMaxError",
+          "apMaxError_nonneg",
+          "norm_psiAP_sub_principal_le_apMaxError",
+          "apMaxError_le",
+          "SiegelWalfiszInput",
+          "averaged_ap_error_split"
+        ],
+        "combines_with": [
+          "VaughanIdentity",
+          "LargeSieveMultiplicative",
+          "AnalyticOverHalfContract"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/AnalyticFoundations/LargeSieveAdditive.lean",
       "module": "TwinPrimes.AnalyticFoundations.LargeSieveAdditive",
       "domain": "AnalyticFoundations",
-      "sha256": "487c9ede86fd999bec29e2275669c9a33d8920f870a4ba38f7453268b2c060e0",
+      "sha256": "35fcdaa193fdf81444f2b8a42065d49237ab2c199de7be6d5cbe108f831630e6",
       "imports": [
         "Mathlib.Analysis.Complex.Basic",
         "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
@@ -593,6 +661,66 @@
         "combines_with": [
           "VaughanIdentity",
           "LargeSieveMultiplicative",
+          "BombieriVinogradov"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/AnalyticFoundations/LargeSieveMultiplicative.lean",
+      "module": "TwinPrimes.AnalyticFoundations.LargeSieveMultiplicative",
+      "domain": "AnalyticFoundations",
+      "sha256": "dff928ace3ae93365f24f25b435ca8f6112e7f2082f0ae4100ef7a1d42b2d645",
+      "imports": [
+        "TwinPrimes.AnalyticFoundations.LargeSieveAdditive",
+        "Mathlib.Analysis.Complex.Polynomial.Basic",
+        "Mathlib.FieldTheory.IsSepClosed",
+        "Mathlib.NumberTheory.DirichletCharacter.Basic",
+        "Mathlib.NumberTheory.DirichletCharacter.Bounds",
+        "Mathlib.NumberTheory.DirichletCharacter.GaussSum",
+        "Mathlib.NumberTheory.DirichletCharacter.Orthogonality",
+        "Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed",
+        "Mathlib.RingTheory.RootsOfUnity.Complex",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 5,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 5
+      },
+      "main_declarations": [
+        "fareyPoints",
+        "mem_fareyPoints_iff",
+        "farey_mem_Ico",
+        "farey_separated",
+        "farey_injOn",
+        "stdAddChar",
+        "norm_sq_gaussSum_eq_modulus",
+        "primitive_char_sum_sq_le_farey",
+        "multiplicative_large_sieve"
+      ],
+      "metadata": {
+        "domain": "AnalyticFoundations",
+        "role": "multiplicative-large-sieve",
+        "status": "proved",
+        "requires": [
+          "LargeSieveAdditive"
+        ],
+        "provides": [
+          "fareyPoints",
+          "farey_mem_Ico",
+          "farey_injOn",
+          "farey_separated",
+          "stdAddChar",
+          "norm_sq_gaussSum_eq_modulus",
+          "primitive_char_sum_sq_le_farey",
+          "multiplicative_large_sieve"
+        ],
+        "combines_with": [
+          "VaughanIdentity",
+          "LargeSieveAdditive",
           "BombieriVinogradov"
         ]
       },
@@ -1222,27 +1350,24 @@
       "path": "TwinPrimes/BoundedGapSieve/K11DenseElimination.lean",
       "module": "TwinPrimes.BoundedGapSieve.K11DenseElimination",
       "domain": "BoundedGapSieve",
-      "sha256": "03cdf05d3ffd6f70c8ff0d3a404476011216718125c958d40764120a36708663",
+      "sha256": "ae6cfaebc9c42522f6fe9a57713f0bd1edcc31047468aafdc5b407eda5afc25a",
       "imports": [
         "Mathlib.Data.Finset.Card",
         "Mathlib.Data.Finset.Basic",
         "Mathlib.Data.Real.Basic",
         "Mathlib.Data.Rat.Defs",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
-        "Mathlib.Tactic"
+        "Mathlib.Tactic",
+        "TwinPrimes.BoundedGapSieve.K11LeafClassification"
       ],
       "counts": {
         "theorem": 15,
         "lemma": 11,
         "structure": 0,
-        "def": 4,
+        "def": 0,
         "print_axioms": 15
       },
       "main_declarations": [
-        "largeLeaves",
-        "smallLeaves",
-        "smallMass",
-        "NoCut",
         "leaf_lt_low",
         "add_small_preserves_low",
         "at_least_three_large",
@@ -1263,7 +1388,9 @@
         "domain": "BoundedGapSieve",
         "role": "dense-divisibility-elimination",
         "status": "proved",
-        "requires": [],
+        "requires": [
+          "K11LeafClassification"
+        ],
         "provides": [
           "NoCut",
           "largeLeaves",
@@ -1346,6 +1473,63 @@
           "K11MobiusVanishing",
           "K11ProjectionCauchy",
           "K11ClippingMargin"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/BoundedGapSieve/K11FourierDualityGram.lean",
+      "module": "TwinPrimes.BoundedGapSieve.K11FourierDualityGram",
+      "domain": "BoundedGapSieve",
+      "sha256": "1bb00b7e75e18876d727556a1d6195f39e66b02ee028cb74892dfd25bd6092da",
+      "imports": [
+        "Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality",
+        "Mathlib.NumberTheory.DirichletCharacter.Orthogonality",
+        "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 3,
+        "structure": 0,
+        "def": 5,
+        "print_axioms": 5
+      },
+      "main_declarations": [
+        "indHat",
+        "kernelDual",
+        "addCharProdEquiv",
+        "parseval_finset",
+        "duality_prod",
+        "rectSumC",
+        "gramEntry",
+        "gram_elimination",
+        "gram_elimination_real",
+        "primitive_char_orthogonality"
+      ],
+      "metadata": {
+        "domain": "BoundedGapSieve",
+        "role": "fourier-duality-and-gram",
+        "status": "proved",
+        "requires": [],
+        "provides": [
+          "indHat",
+          "kernelDual",
+          "addCharProdEquiv",
+          "parseval_finset",
+          "duality_prod",
+          "rectSumC",
+          "gramEntry",
+          "gram_elimination",
+          "gram_elimination_real",
+          "primitive_char_orthogonality"
+        ],
+        "combines_with": [
+          "K11RectangularObstruction",
+          "K11RectangularContraction",
+          "K11ProjectionCauchy"
         ]
       },
       "hygiene_issues": []
@@ -1601,7 +1785,7 @@
       "path": "TwinPrimes/BoundedGapSieve/K11ModeFactorization.lean",
       "module": "TwinPrimes.BoundedGapSieve.K11ModeFactorization",
       "domain": "BoundedGapSieve",
-      "sha256": "05031c4826486d3417a14633daf150e6e9e75a758a389f2fde8b19be4e7b8c92",
+      "sha256": "19979d651f192e6db7a42a8d26259e8a7a9e2fc926591ab8a571a34aee944f1f",
       "imports": [
         "Mathlib.Analysis.Complex.Basic",
         "Mathlib.Analysis.Real.Sqrt",
@@ -1667,7 +1851,7 @@
       "path": "TwinPrimes/BoundedGapSieve/K11PretentiousRepulsion.lean",
       "module": "TwinPrimes.BoundedGapSieve.K11PretentiousRepulsion",
       "domain": "BoundedGapSieve",
-      "sha256": "99d1fe87f292a976da35d1c790dd57f14c5c762e4b3ba662f33165887caf1b3c",
+      "sha256": "e1e9b63dea4d628cb9315103a1b2aec6f4bf8d2a9dbff404098825af78303928",
       "imports": [
         "Mathlib.Analysis.Complex.Basic",
         "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
@@ -1803,7 +1987,7 @@
       "path": "TwinPrimes/BoundedGapSieve/K11RectangularContraction.lean",
       "module": "TwinPrimes.BoundedGapSieve.K11RectangularContraction",
       "domain": "BoundedGapSieve",
-      "sha256": "825984562421fd4403568e20de272701b4b56148f2037eb7a07e8b3aa693b821",
+      "sha256": "9f19af41c23e567f4493a7c0571f169deb2d4bb19064052e41e90c02eb804a41",
       "imports": [
         "Mathlib.Analysis.InnerProductSpace.Basic",
         "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
@@ -1812,17 +1996,17 @@
         "Mathlib.Data.Nat.Log",
         "Mathlib.Data.Nat.ModEq",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
-        "Mathlib.Tactic"
+        "Mathlib.Tactic",
+        "TwinPrimes.BoundedGapSieve.K11RectangularObstruction"
       ],
       "counts": {
         "theorem": 13,
         "lemma": 18,
         "structure": 1,
-        "def": 11,
+        "def": 10,
         "print_axioms": 13
       },
       "main_declarations": [
-        "rectSum",
         "penalized",
         "rowMargin",
         "colMargin",
@@ -1870,7 +2054,9 @@
         "domain": "BoundedGapSieve",
         "role": "rectangular-contraction-and-unit-projection",
         "status": "proved",
-        "requires": [],
+        "requires": [
+          "K11RectangularObstruction"
+        ],
         "provides": [
           "rectSum",
           "penalized",
@@ -2332,10 +2518,54 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/Contracts/AnalyticOverHalfContract.lean",
+      "module": "TwinPrimes.Contracts.AnalyticOverHalfContract",
+      "domain": "Contracts",
+      "sha256": "f268027e94d8957ae0503622b8f6a74afb4630d602aba4b8ebaa48b8757ac40b",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic",
+        "TwinPrimes.Contracts.BoundedGapContract"
+      ],
+      "counts": {
+        "theorem": 1,
+        "lemma": 0,
+        "structure": 3,
+        "def": 0,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "LevelOfDistributionCert",
+        "BilinearTypeIIOverHalfCert",
+        "OverHalfBridgeCert",
+        "overHalf_excess_pos"
+      ],
+      "metadata": {
+        "domain": "Contracts",
+        "role": "analytic-over-half-interface",
+        "status": "proved",
+        "requires": [
+          "BoundedGapContract"
+        ],
+        "provides": [
+          "LevelOfDistributionCert",
+          "BilinearTypeIIOverHalfCert",
+          "OverHalfBridgeCert",
+          "overHalf_excess_pos"
+        ],
+        "combines_with": [
+          "BoundedGapContract",
+          "BoundedGapTarget",
+          "BombieriVinogradov"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/Contracts/BoundedGapContract.lean",
       "module": "TwinPrimes.Contracts.BoundedGapContract",
       "domain": "Contracts",
-      "sha256": "cce36ab3db31ef21c673baa6e7df0c09feca08ae74f9e0975a78f6c117cc87f8",
+      "sha256": "a275313c5b5213cec7e744cf0f1d6be11a06f893c0025b2a9d3ed1acdb553965",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic"
@@ -8082,7 +8312,7 @@
       "path": "TwinPrimes/ShortGapFrequency/TiltedLinearExpExponents.lean",
       "module": "TwinPrimes.ShortGapFrequency.TiltedLinearExpExponents",
       "domain": "ShortGapFrequency",
-      "sha256": "ce915562fa8e0ddfc87a32c05ddf18d36ebe24e354066103dc689801733c250f",
+      "sha256": "af1ce91e0964a7430541ee6fd38660f8aa240f016e82ba0ce325bfcf0eab6507",
       "imports": [
         "Mathlib.Tactic",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
@@ -8540,25 +8770,26 @@
       "path": "TwinPrimes/Targets/BoundedGapTarget.lean",
       "module": "TwinPrimes.Targets.BoundedGapTarget",
       "domain": "Targets",
-      "sha256": "38a2c4664aa4c806e838ae59c9fbd4ae09c7d595ae6ab1bae514460cc4b61e79",
+      "sha256": "9e176ac9507ccd980ffcbad74ed1dcadf01cebdf124d5a07602efd26062128a1",
       "imports": [
         "TwinPrimes.Contracts.BoundedGapContract",
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic"
       ],
       "counts": {
-        "theorem": 4,
+        "theorem": 5,
         "lemma": 0,
         "structure": 0,
         "def": 1,
-        "print_axioms": 4
+        "print_axioms": 5
       },
       "main_declarations": [
         "h23TupleCert",
         "bounded_gap_positivity",
         "bounded_gap_positivity_of_449_margin",
         "clipping_margin_beats_baseline",
-        "k11_explicit_margin_ratio"
+        "k11_explicit_margin_ratio",
+        "tuple_bounded_gap_positivity"
       ],
       "metadata": {
         "domain": "Targets",
@@ -10109,6 +10340,52 @@
           "SingularSeriesEndpoints",
           "EnhancedBetaBound",
           "SignedWindowIdentity"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/TwinUpperBound/PascadiAdmissibilityCert.lean",
+      "module": "TwinPrimes.TwinUpperBound.PascadiAdmissibilityCert",
+      "domain": "TwinUpperBound",
+      "sha256": "819d5f841163c363a9f10c64091192ed4cd3355113550791698f102861867c6e",
+      "imports": [
+        "TwinPrimes.TwinUpperBound.BoxSeparationDischarge"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 0,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 6
+      },
+      "main_declarations": [
+        "Pascadi44Valid",
+        "trilinearLevel_linear_bounds",
+        "pascadi44_case1_admissible",
+        "pascadi44_case2_admissible",
+        "pascadi44_unified_placement",
+        "enlarged_single_mark_bounds",
+        "extracted_prime_and_buchstab_bounds"
+      ],
+      "metadata": {
+        "domain": "TwinUpperBound",
+        "role": "pascadi-prop44-admissibility",
+        "status": "proved",
+        "requires": [
+          "BoxSeparationDischarge"
+        ],
+        "provides": [
+          "pascadi44_case1_admissible",
+          "pascadi44_case2_admissible",
+          "pascadi44_unified_placement",
+          "enlarged_single_mark_bounds",
+          "extracted_prime_and_buchstab_bounds"
+        ],
+        "combines_with": [
+          "BoxSeparationDischarge",
+          "TwinUpper316",
+          "FixedCutoffBridge"
         ]
       },
       "hygiene_issues": []
