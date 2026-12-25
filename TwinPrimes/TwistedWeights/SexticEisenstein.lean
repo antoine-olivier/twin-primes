@@ -1,30 +1,30 @@
 import TwinPrimes.WFlatWeights.FunctionalRigidity
 
 /-!
-# Vague W33 : Identité sextique d'Eisenstein à 2 symboles `Ftwist6Sextic` en `ℤ[ζ₆]` (`2 * Tw`, `0` erreur `O(δ)` sur `C₃,bal`, `0` sur `C₃,split`) & Réduction bilinéaire partielle sur `Wflat2(4,30)`
+# Wave W33: 2-Symbol Sextic Eisenstein Identity `Ftwist6Sextic` in `ℤ[ζ₆]` (`2 * Tw`, `0` `O(δ)` error on `C₃,bal`, `0` on `C₃,split`) & Partial Bilinear Reduction on `Wflat2(4.30)`
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`):
 
-1. **`W33-R1` (Identité sextique d'Eisenstein à 2 symboles `Ftwist6Sextic` en `ℤ[ζ₆]`)** :
-   En coordonnées d'Eisenstein `χ(n) = a(n) + b(n) ζ₆` (`ζ₆² = ζ₆ - 1`, 6 racines 6e de l'unité + `0`),
-   l'identité minimale à deux symboles :
+1. **`W33-R1` (2-symbol sextic Eisenstein identity `Ftwist6Sextic` in `ℤ[ζ₆]`)**:
+   In Eisenstein coordinates `χ(n) = a(n) + b(n) ζ₆` (`ζ₆² = ζ₆ - 1`, 6 sixth roots of unity + `0`),
+   the minimal two-symbol identity:
    `Ftwist6Sextic a b n = -a n * ∑_{d ∣ n, d² < n} μ(d) - ∑_{d ∣ n, 1 < d ∧ d² < n} μ(d) * b (n / d)`
-   vérifie :
-   - **Premier `q`** : `Ftwist6Sextic a b q = -a q` et **`1 - Ftwist6Sextic a b q ≤ 2`** (`2 * Tw`) ;
-   - **Semi-premier `q₁ * q₂` (`q₁ < q₂`)** : `Ftwist6Sextic a b (q₁ * q₂) = b q₂` (indépendant de `χ(q₁)`),
-     donc `1 - F = 0` dès que `b q₂ = 1` (`χ(q₂) ∈ {ζ₆, ζ₆²}`, `12/36` états) ;
-   - **Tri-premier équilibré `q₁ * q₂ * q₃`** : **`1 - F = 0` sur 100 % des `16/16` états à `0` ou `1` exception**
-     autour de `ζ₆` (zéro erreur linéaire `O(δ)`) ;
-   - **Tri-premier scindé `q₁ * q₂ * q₃` (`q₁ * q₂ < q₃`)** : `F = b(q₂ q₃) + b(q₁ q₃) - b(q₃)`,
-     donc **`1 - F = 0` à `0` exception** (`ζ₆, ζ₆, ζ₆`) ;
-   - **Inégalité universelle** : `Npos u x ≤ SFtwist6Sextic a b u x + SFtwist6SexticBad a b u x + 2 * Tw u x` ;
-   - **Réduction complète `H₁ = 2`** à `u = 4,65` (`budget 1,984` avec `HPascMulti`, zéro `λ`, zéro `HC3`).
+   satisfies:
+   - **Prime `q`**: `Ftwist6Sextic a b q = -a q` and **`1 - Ftwist6Sextic a b q ≤ 2`** (`2 * Tw`);
+   - **Semiprime `q₁ * q₂` (`q₁ < q₂`)**: `Ftwist6Sextic a b (q₁ * q₂) = b q₂` (independent of `χ(q₁)`),
+     hence `1 - F = 0` whenever `b q₂ = 1` (`χ(q₂) ∈ {ζ₆, ζ₆²}`, `12/36` states);
+   - **Balanced triprime `q₁ * q₂ * q₃`**: **`1 - F = 0` on 100 % of the `16/16` states with `0` or `1` exception**
+     around `ζ₆` (zero linear `O(δ)` error);
+   - **Split triprime `q₁ * q₂ * q₃` (`q₁ * q₂ < q₃`)**: `F = b(q₂ q₃) + b(q₁ q₃) - b(q₃)`,
+     hence **`1 - F = 0` at `0` exceptions** (`ζ₆, ζ₆, ζ₆`);
+   - **Universal inequality**: `Npos u x ≤ SFtwist6Sextic a b u x + SFtwist6SexticBad a b u x + 2 * Tw u x`;
+   - **Complete reduction `H₁ = 2`** at `u = 4.65` (`budget 1.984` with `HPascMulti`, zero `λ`, zero `HC3`).
 
-2. **`W33-R2` (Réduction bilinéaire partielle sur `Wflat2(4,30)` — abandon du cœur dur `[x^{2/5}, x^{1/2}]`)** :
-   En décomposant `SWflat2(4,30) = SW_easy + SW_hard`, si la bande accessible `[x^{1/4,30}, x^{2/5}]`
-   vérifie `limsup SW_easy / Π₂ ≤ 0` et le cœur dur `[x^{2/5}, x^{1/2}]` est abandonné au pire adversaire
-   de parité `CM-1(+)` (`limsup SW_hard / Π₂ ≤ 2 * log (3/2) ≈ 0,81093 < 0,816`), alors `H₁ = 2` suit
-   sous les hypothèses du théorème.
+2. **`W33-R2` (Partial bilinear reduction on `Wflat2(4.30)` — conceding the hard core `[x^{2/5}, x^{1/2}]`)**:
+   Decomposing `SWflat2(4.30) = SW_easy + SW_hard`, if the accessible band `[x^{1/4.30}, x^{2/5}]`
+   satisfies `limsup SW_easy / Π₂ ≤ 0` and the hard core `[x^{2/5}, x^{1/2}]` is conceded to the worst-case
+   parity adversary `CM-1(+)` (`limsup SW_hard / Π₂ ≤ 2 * log (3/2) ≈ 0.81093 < 0.816`), then `H₁ = 2` follows
+   under the hypotheses of the theorem.
 
 @domain TwistedWeights
 @role sextic-eisenstein-twist-reduction
@@ -40,41 +40,41 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W33-R1` : Identité sextique d'Eisenstein à 2 symboles `Ftwist6Sextic` en `ℤ[ζ₆]` -/
+/-! ## 1. `W33-R1`: 2-symbol sextic Eisenstein identity `Ftwist6Sextic` in `ℤ[ζ₆]` -/
 
-/-- Prédicat : `(a, b)` représente une racine 6e de l'unité dans `ℤ[ζ₆]` (`ζ₆² = ζ₆ - 1`) ou `0`. -/
+/-- Predicate: `(a, b)` represents a 6th root of unity in `ℤ[ζ₆]` (`ζ₆² = ζ₆ - 1`) or `0`. -/
 def IsEisensteinSexticVal (a b : ℝ) : Prop :=
   (a = 0 ∧ b = 0) ∨ (a = 1 ∧ b = 0) ∨ (a = 0 ∧ b = 1) ∨ (a = -1 ∧ b = 1) ∨
   (a = -1 ∧ b = 0) ∨ (a = 0 ∧ b = -1) ∨ (a = 1 ∧ b = -1)
 
-/-- Multiplication dans `ℤ[ζ₆]` (`ζ₆² = ζ₆ - 1`). -/
+/-- Multiplication in `ℤ[ζ₆]` (`ζ₆² = ζ₆ - 1`). -/
 def z6mulRe (a₁ b₁ a₂ b₂ : ℝ) : ℝ := a₁ * a₂ - b₁ * b₂
 def z6mulIm (a₁ b₁ a₂ b₂ : ℝ) : ℝ := a₁ * b₂ + b₁ * a₂ + b₁ * b₂
 
-/-- **Identité sextique d'Eisenstein à 2 symboles `Ftwist6Sextic`** :
+/-- **2-symbol sextic Eisenstein identity `Ftwist6Sextic`**:
 `Ftwist6Sextic a b n = -a n * ∑_{d ∣ n, d² < n} μ(d) - ∑_{d ∣ n, 1 < d ∧ d² < n} μ(d) * b (n / d)`. -/
 def Ftwist6Sextic (a b : ℕ → ℝ) (n : ℕ) : ℝ :=
   (-a n) * (∑ d ∈ n.divisors.filter (fun d => d * d < n), (ArithmeticFunction.moebius d : ℝ)) -
   ∑ d ∈ n.divisors.filter (fun d => 1 < d ∧ d * d < n),
       (ArithmeticFunction.moebius d : ℝ) * b (n / d)
 
-/-- Somme globale `SFtwist6Sextic a b u x = ∑_{p ∈ sifted u x} Ftwist6Sextic a b (p + 2)`. -/
+/-- Global sum `SFtwist6Sextic a b u x = ∑_{p ∈ sifted u x} Ftwist6Sextic a b (p + 2)`. -/
 def SFtwist6Sextic (a b : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, Ftwist6Sextic a b (p + 2)
 
-/-- Somme d'erreur sur les composites de `sifted u x`. -/
+/-- Error sum over composites in `sifted u x`. -/
 def SFtwist6SexticBad (a b : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ (sifted u x).filter (fun p => ¬ (p + 2).Prime), (1 - Ftwist6Sextic a b (p + 2))
 
-/-- Hypothèse `HSFtwist6Sextic` : `limsup SFtwist6Sextic / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSFtwist6Sextic`: `limsup SFtwist6Sextic / Π₂(K, x) ≤ δ`. -/
 def HSFtwist6Sextic (a b : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist6Sextic a b u x ≤ (δ + ε) * Pi2 K x
 
-/-- Hypothèse `HSFtwist6SexticBad` : `limsup SFtwist6SexticBad / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSFtwist6SexticBad`: `limsup SFtwist6SexticBad / Π₂(K, x) ≤ δ`. -/
 def HSFtwist6SexticBad (a b : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist6SexticBad a b u x ≤ (δ + ε) * Pi2 K x
 
-/-- Sur un premier `q`, `Ftwist6Sextic a b q = -a q`. -/
+/-- On a prime `q`, `Ftwist6Sextic a b q = -a q`. -/
 theorem Ftwist6Sextic_prime {a b : ℕ → ℝ} {q : ℕ} (hq : q.Prime) :
     Ftwist6Sextic a b q = -a q := by
   unfold Ftwist6Sextic
@@ -98,7 +98,7 @@ theorem Ftwist6Sextic_prime {a b : ℕ → ℝ} {q : ℕ} (hq : q.Prime) :
   rw [hfilt1, hfilt2, Finset.sum_singleton, Finset.sum_empty, ArithmeticFunction.moebius_apply_one]
   ring
 
-/-- Sur un premier `q` à valeur sextique d'Eisenstein, **`1 - Ftwist6Sextic a b q ≤ 2`** (`2 * Tw`). -/
+/-- On an Eisenstein sextic-valued prime `q`, **`1 - Ftwist6Sextic a b q ≤ 2`** (`2 * Tw`). -/
 theorem one_sub_Ftwist6Sextic_prime_le_two {a b : ℕ → ℝ} {q : ℕ} (hq : q.Prime)
     (hval : IsEisensteinSexticVal (a q) (b q)) :
     1 - Ftwist6Sextic a b q ≤ 2 := by
@@ -106,7 +106,7 @@ theorem one_sub_Ftwist6Sextic_prime_le_two {a b : ℕ → ℝ} {q : ℕ} (hq : q
   rcases hval with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
     rw [h1] <;> norm_num
 
-/-- Sur un semi-premier `q₁ * q₂` (`q₁ < q₂`), `Ftwist6Sextic a b (q₁ * q₂) = b q₂` (indépendant de `χ(q₁)`). -/
+/-- On a semiprime `q₁ * q₂` (`q₁ < q₂`), `Ftwist6Sextic a b (q₁ * q₂) = b q₂` (independent of `χ(q₁)`). -/
 theorem Ftwist6Sextic_semiprime {a b : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂) :
     Ftwist6Sextic a b (q₁ * q₂) = b q₂ := by
@@ -145,13 +145,13 @@ theorem Ftwist6Sextic_semiprime {a b : ℕ → ℝ} {q₁ q₂ : ℕ}
       ArithmeticFunction.moebius_apply_one, ArithmeticFunction.moebius_apply_prime hq1, hdiv]
   ring
 
-/-- Sur `C₂`, `1 - Ftwist6Sextic = 0` dès que `b q₂ = 1` (`χ(q₂) ∈ {ζ₆, ζ₆²}`, `12/36` états). -/
+/-- On `C₂`, `1 - Ftwist6Sextic = 0` whenever `b q₂ = 1` (`χ(q₂) ∈ {ζ₆, ζ₆²}`, `12/36` states). -/
 theorem one_sub_Ftwist6Sextic_semiprime_eq_zero {a b : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂) (hb : b q₂ = 1) :
     1 - Ftwist6Sextic a b (q₁ * q₂) = 0 := by
   rw [Ftwist6Sextic_semiprime hq1 hq2 hlt, hb]; norm_num
 
-/-- Sur un tri-premier équilibré `q₁ < q₂ < q₃ < q₁ q₂`, formule exacte de `Ftwist6Sextic`. -/
+/-- On a balanced triprime `q₁ < q₂ < q₃ < q₁ q₂`, exact formula for `Ftwist6Sextic`. -/
 theorem Ftwist6Sextic_triprime_bal {a b : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hbal : q₃ < q₁ * q₂) :
@@ -227,9 +227,9 @@ theorem Ftwist6Sextic_triprime_bal {a b : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
   · simp [ne_of_lt h12, ne_of_lt (lt_trans h12 h23)]
   · simp [hq1.ne_one.symm, hq2.ne_one.symm, hq3.ne_one.symm]
 
-/-- **Annulation exacte de `100 %` des `16/16` états à `0` et `1` exception sur `C₃,bal`** (zéro erreur `O(δ)`) :
-dès qu'au moins 2 des 3 facteurs valent `ζ₆ = (0, 1)` et le 3e est une racine 6e non nulle,
-**`1 - Ftwist6Sextic a b (q₁ * q₂ * q₃) = 0`** ! -/
+/-- **Exact cancellation of `100 %` of the `16/16` states at `0` and `1` exception on `C₃,bal`** (zero `O(δ)` error):
+whenever at least 2 of the 3 factors equal `ζ₆ = (0, 1)` and the 3rd is a nonzero 6th root of unity,
+**`1 - Ftwist6Sextic a b (q₁ * q₂ * q₃) = 0`**! -/
 theorem one_sub_Ftwist6Sextic_triprime_bal_zero_0_1_exc
     {a b : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
@@ -260,7 +260,7 @@ theorem one_sub_Ftwist6Sextic_triprime_bal_zero_0_1_exc
     · exact absurd h0 hnz1
     all_goals rw [ha1, hb1, ha2, hb2, ha3, hb3]; norm_num
 
-/-- Sur un tri-premier scindé `q₁ < q₂ < q₃` (`q₁ * q₂ < q₃`), `∑ μ(d) = 0` et
+/-- On a split triprime `q₁ < q₂ < q₃` (`q₁ * q₂ < q₃`), `∑ μ(d) = 0` and
 `Ftwist6Sextic a b (q₁ * q₂ * q₃) = b (q₂ * q₃) + b (q₁ * q₃) - b q₃`. -/
 theorem Ftwist6Sextic_triprime_split {a b : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
@@ -343,7 +343,7 @@ theorem Ftwist6Sextic_triprime_split {a b : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
   · simp [ne_of_lt h12, hq1_ne_q12]
   · simp [hq1.ne_one.symm, hq2.ne_one.symm, ne_of_lt hq12_gt1]
 
-/-- **Inégalité combinatoire universelle `W33-R1`** (sans `λ`, coefficient **`2 * Tw`**) :
+/-- **Universal combinatorial inequality `W33-R1`** (no `λ`, coefficient **`2 * Tw`**):
 `Npos u x ≤ SFtwist6Sextic a b u x + SFtwist6SexticBad a b u x + 2 * Tw u x`. -/
 theorem Npos_le_SFtwist6Sextic_add_bad_add_two_Tw {a b : ℕ → ℝ}
     (hvals : ∀ q : ℕ, q.Prime → IsEisensteinSexticVal (a q) (b q))
@@ -393,7 +393,7 @@ private lemma twin_primes_of_Tw_lb_w33 {K u c : ℝ} (hK : 0 < K) (hc : 0 < c)
   have h5 : (twinCount x : ℝ) ≤ N + 1 := by exact_mod_cast h4
   linarith
 
-/-- **Théorème complet `W33-R1` (`Ftwist6Sextic` + `HPascMulti` en `u = 4,65`, budget `1,984`, `2 * Tw`, zéro `λ`, zéro `HC3`)**. -/
+/-- **Full theorem `W33-R1` (`Ftwist6Sextic` + `HPascMulti` at `u = 4.65`, budget `1.984`, `2 * Tw`, zero `λ`, zero `HC3`)**. -/
 theorem twin_primes_of_Ftwist6Sextic_PascadiMulti_bound
     (a b : ℕ → ℝ) (hvals : ∀ q : ℕ, q.Prime → IsEisensteinSexticVal (a q) (b q))
     (K : ℝ) (hK : 0 < K) (δ_F δ_bad : ℝ)
@@ -416,9 +416,9 @@ theorem twin_primes_of_Ftwist6Sextic_PascadiMulti_bound
     simp only [m, η]; ring
   nlinarith
 
-/-! ## 2. `W33-R2` : Réduction bilinéaire partielle sur `Wflat2(4,30)` (cœur dur `[x^{2/5}, x^{1/2}]` abandonné à `CM-1+`) -/
+/-! ## 2. `W33-R2`: Partial bilinear reduction on `Wflat2(4.30)` (hard core `[x^{2/5}, x^{1/2}]` conceded to `CM-1+`) -/
 
-/-- Borne supérieure rationnelle certifiée `2 * log (3/2) < 816 / 1000` (en fait `≈ 0,81093`). -/
+/-- Certified rational upper bound `2 * log (3/2) < 816 / 1000` (in fact `≈ 0.81093`). -/
 lemma two_mul_log_three_halves_lt : 2 * Real.log (3 / 2 : ℝ) < 816 / 1000 := by
   -- log(3/2) = log(1 + 1/2) ≤ 1/2 - (1/2)^2/2 + (1/2)^3/3 = 5/12 ? Even simpler: log(3/2) = log 3 - log 2!
   -- Wait: log(3/2) = -log(2/3), or use Real.log_le_sub_one_of_pos on (3/2)^(1/3) or log(1 + x) ≤ x - x^2/2 + x^3/3!
@@ -437,10 +437,10 @@ lemma two_mul_log_three_halves_lt : 2 * Real.log (3 / 2 : ℝ) < 816 / 1000 := b
     exact hexp
   linarith
 
-/-- **Théorème `W33-R2` (Réduction bilinéaire partielle sur `Wflat2(4,30)`)** :
-si `SWflat2 (43/10) x = SW_easy x + SW_hard x` avec `limsup SW_easy / Π₂ ≤ 0` (parité brisée sur `[x^{1/4,30}, x^{2/5}]`)
-et `limsup SW_hard / Π₂ ≤ 2 * log (3/2)` (cœur dur `[x^{2/5}, x^{1/2}]` abandonné au pire adversaire `CM-1+`),
-alors `H₁ = 2` suit sous les hypothèses du théorème (`0` hypothèse de parité sur le cœur dur `[x^{2/5}, x^{1/2}]`). -/
+/-- **Theorem `W33-R2` (Partial bilinear reduction on `Wflat2(4.30)`)**:
+if `SWflat2 (43/10) x = SW_easy x + SW_hard x` with `limsup SW_easy / Π₂ ≤ 0` (parity broken on `[x^{1/4.30}, x^{2/5}]`)
+and `limsup SW_hard / Π₂ ≤ 2 * log (3/2)` (hard core `[x^{2/5}, x^{1/2}]` conceded to the worst-case adversary `CM-1+`),
+then `H₁ = 2` follows under the hypotheses of the theorem (`0` parity hypothesis on the hard core `[x^{2/5}, x^{1/2}]`). -/
 theorem twin_primes_of_partial_bilinear_Wflat2
     (K : ℝ) (hK : 0 < K) (SW_easy SW_hard : ℕ → ℝ)
     (hsplit : ∀ x : ℕ, SWflat2 (43 / 10) x = SW_easy x + SW_hard x)

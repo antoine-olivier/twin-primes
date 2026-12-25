@@ -3,22 +3,21 @@ import TwinPrimes.SignedSumReduction.PublishedInstances
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
 /-!
-# Réduction par poids de Selberg `Λ₂` (vague W16)
+# Selberg Weight `Λ₂` Reduction (Wave W16)
 
-Extension de `TwinPrimes.SignedSumReduction.SignedSum` et `TwinPrimes.SignedSumReduction.PublishedInstances` :
-* Définition de `Lambda2`, `SLam2`, `alpha`, `SWc`, `HSLam2`, `HSWc`.
-* Identités algébriques exactes : `Lambda2_prime`, `Lambda2_semiprime`, `Lambda2_triprime`.
-  **Portée de l'annulation** : `Lambda2_triprime` ne vaut que pour un produit de **trois premiers
-  deux à deux distincts**. L'ensemble `C3 u x` (non premier, `Ω` impair) contient aussi des
-  composés impairs à facteur répété, par exemple `45 = 3² · 5` avec
-  `Λ₂(45) = 2 log 3 log 5 ≠ 0` : `Λ₂` n'est donc **pas** nul identiquement sur `C3`. Ces termes
-  sont rangés dans l'ensemble `bad` de `SLam2_lower_bound` (non sans-carré, majoré par
-  `bad2_le_eps_Pi2`, soit `o(Π₂)`), et non annulés.
-* Minoration quadratique élémentaire `two_mul_ge_alpha`.
-* Décomposition directe sur `sifted u x` (prouvant directement `o(Π₂)` pour `p < x / (log x)³`
-  et pour les non sans-carré) et théorème abstrait `twin_primes_of_Lambda2_hypotheses`.
-* Instance Lichtman `u = 3,99` (`twin_primes_of_Lichtman_Lambda2_bound`) avec `log_298_100_lb`.
-* Théorème `twin_primes_of_Wc_bound` éliminant algébriquement `HC3` et `I3`.
+Extension of `TwinPrimes.SignedSumReduction.SignedSum` and `TwinPrimes.SignedSumReduction.PublishedInstances`:
+* Definition of `Lambda2`, `SLam2`, `alpha`, `SWc`, `HSLam2`, `HSWc`.
+* Exact algebraic identities: `Lambda2_prime`, `Lambda2_semiprime`, `Lambda2_triprime`.
+  **Scope of cancellation**: `Lambda2_triprime` only holds for a product of **three pairwise
+  distinct primes**. The set `C3 u x` (non-prime, odd `Ω`) also contains odd composites with
+  repeated factors, e.g., `45 = 3² · 5` with `Λ₂(45) = 2 log 3 log 5 ≠ 0`: thus `Λ₂` is
+  **not** identically zero on `C3`. These terms are placed in the `bad` set of `SLam2_lower_bound`
+  (non-squarefree, bounded by `bad2_le_eps_Pi2`, i.e., `o(Π₂)`), rather than cancelled.
+* Elementary quadratic lower bound `two_mul_ge_alpha`.
+* Direct decomposition on `sifted u x` (directly proving `o(Π₂)` for `p < x / (log x)³`
+  and for non-squarefree numbers) and abstract theorem `twin_primes_of_Lambda2_hypotheses`.
+* Lichtman instance `u = 3.99` (`twin_primes_of_Lichtman_Lambda2_bound`) with `log_298_100_lb`.
+* Theorem `twin_primes_of_Wc_bound` algebraically eliminating `HC3` and `I3`.
 
 @domain SignedSumReduction
 @role selberg-lambda2-reduction
@@ -34,30 +33,30 @@ namespace TwinSp
 
 noncomputable section
 
-/-- Poids de Selberg `Λ₂(n) = Σ_{d ∣ n} μ(d) (log (n / d))²`. -/
+/-- Selberg weight `Λ₂(n) = Σ_{d ∣ n} μ(d) (log (n / d))²`. -/
 def Lambda2 (n : ℕ) : ℝ :=
   ∑ d ∈ n.divisors, (ArithmeticFunction.moebius d : ℝ) * (Real.log ((n / d : ℕ) : ℝ)) ^ 2
 
-/-- Somme pondérée `S_{Λ₂}(u, x) = Σ_{p ∈ sifted u x} λ(p+2) Λ₂(p+2) / (log x)²`. -/
+/-- Weighted sum `S_{Λ₂}(u, x) = Σ_{p ∈ sifted u x} λ(p+2) Λ₂(p+2) / (log x)²`. -/
 def SLam2 (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, lam (p + 2) * Lambda2 (p + 2) / (Real.log x) ^ 2
 
 /-- Coefficient `α(u) = 2 (u - 1) / u²`. -/
 def alpha (u : ℝ) : ℝ := 2 * (u - 1) / u ^ 2
 
-/-- Combinaison dont la borne n'utilise pas le comptage `C₃` (aucune hypothèse `HC3`) : `SWc(u, x) = SLam2(u, x) - (α(u) / 2) * Sp(u, x)`. -/
+/-- Combination whose bound does not use the `C₃` count (no `HC3` hypothesis): `SWc(u, x) = SLam2(u, x) - (α(u) / 2) * Sp(u, x)`. -/
 def SWc (u : ℝ) (x : ℕ) : ℝ :=
   SLam2 u x - (alpha u / 2) * Sp u x
 
-/-- Hypothèse `HSLam2` : `limsup SLam2(u, x) / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSLam2`: `limsup SLam2(u, x) / Π₂(K, x) ≤ δ`. -/
 def HSLam2 (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SLam2 u x ≤ (δ + ε) * Pi2 K x
 
-/-- Hypothèse `HSWc` : `limsup SWc(u, x) / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSWc`: `limsup SWc(u, x) / Π₂(K, x) ≤ δ`. -/
 def HSWc (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SWc u x ≤ (δ + ε) * Pi2 K x
 
-/-! ## Identités algébriques exactes sur `Λ₂` -/
+/-! ## Exact algebraic identities on `Λ₂` -/
 
 private lemma sum_divisors_prime_mul {q n : ℕ} (hq : q.Prime) (hndvd : ¬ q ∣ n) (hn : n ≠ 0)
     (f : ℕ → ℝ) :
@@ -119,8 +118,8 @@ theorem Lambda2_semiprime {q₁ q₂ : ℕ} (hq1 : q₁.Prime) (hq2 : q₂.Prime
     not_false_eq_true, zero_pow, mul_zero, add_zero, hlog]
   ring
 
-/-- `Λ₂(q₁ q₂ q₃) = 0` pour trois premiers **deux à deux distincts** (hypothèses `h12 h13 h23`
-indispensables : `Λ₂(3² · 5) = 2 log 3 log 5 ≠ 0`). Ne s'applique donc pas à tout élément de `C3`. -/
+/-- `Λ₂(q₁ q₂ q₃) = 0` for three **pairwise distinct** primes (hypotheses `h12 h13 h23`
+essential: `Λ₂(3² · 5) = 2 log 3 log 5 ≠ 0`). Does not apply to every element of `C3`. -/
 theorem Lambda2_triprime {q₁ q₂ q₃ : ℕ} (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ ≠ q₂) (h13 : q₁ ≠ q₃) (h23 : q₂ ≠ q₃) :
     Lambda2 (q₁ * q₂ * q₃) = 0 := by
@@ -191,7 +190,7 @@ theorem Lambda2_triprime {q₁ q₂ q₃ : ℕ} (hq1 : q₁.Prime) (hq2 : q₂.P
     not_false_eq_true, zero_pow, mul_zero]
   ring
 
-/-! ## Minoration élémentaire de `2 t₁ t₂` -/
+/-! ## Elementary lower bound on `2 t₁ t₂` -/
 
 theorem two_mul_ge_alpha {u t₁ t₂ δ : ℝ} (hu : 0 < u)
     (ht1 : 1 / u ≤ t₁) (ht2 : 1 / u ≤ t₂) (hs : 1 - δ ≤ t₁ + t₂) :
@@ -207,7 +206,7 @@ theorem two_mul_ge_alpha {u t₁ t₂ δ : ℝ} (hu : 0 < u)
     ring
   linarith
 
-/-! ## Bornes auxiliaires sur `sifted u x` pour `u ∈ (5/2, 4)` -/
+/-! ## Auxiliary bounds on `sifted u x` for `u ∈ (5/2, 4)` -/
 
 private lemma alpha_le_half {u : ℝ} (hu : u ≠ 0) : alpha u ≤ 1 / 2 := by
   unfold alpha
@@ -677,7 +676,7 @@ private lemma good_pointwise_lower_bound {u ε₀ : ℝ} (hu0 : 0 < u) (hu4 : u 
       ArithmeticFunction.cardFactors (p + 2) = 2 ∨
       ArithmeticFunction.cardFactors (p + 2) = 3 := by omega
   rcases hcase with h1 | h2 | h3
-  · -- Ω = 1 : p + 2 premier
+  · -- Ω = 1: p + 2 prime
     have hp2p : (p + 2).Prime := ArithmeticFunction.cardFactors_eq_one_iff_prime.mp h1
     have hlam : lam (p + 2) = -1 := by rw [lam_eq]; simp [h1]
     simp only [hp2p, ↓reduceIte]
@@ -698,7 +697,7 @@ private lemma good_pointwise_lower_bound {u ε₀ : ℝ} (hu0 : 0 < u) (hu4 : u 
         -((Real.log ((p + 2 : ℕ) : ℝ)) ^ 2 / (Real.log x) ^ 2) := by ring
     rw [hneg]
     linarith
-  · -- Ω = 2 : p + 2 = q₁ * q₂ sans carré
+  · -- Ω = 2: p + 2 = q₁ * q₂ squarefree
     rcases primeFactorsList_eq_two_of_squarefree hsq h2 with ⟨q₁, q₂, hq1, hq2, hne, hprod⟩
     have hnotp : ¬ (p + 2).Prime := by
       rw [← ArithmeticFunction.cardFactors_eq_one_iff_prime]
@@ -761,8 +760,8 @@ private lemma good_pointwise_lower_bound {u ε₀ : ℝ} (hu0 : 0 < u) (hu4 : u 
       rw [div_le_iff₀ hu0]
       linarith
     linarith
-  · -- Ω = 3 : p + 2 = q₁ * q₂ * q₃ sans carré (qᵢ distincts) → Λ₂ = 0.
-    -- Le cas Ω = 3 non sans-carré est exclu par `hsq` et traité dans `bad` (`SLam2_lower_bound`).
+  · -- Ω = 3: p + 2 = q₁ * q₂ * q₃ squarefree (qᵢ distinct) → Λ₂ = 0.
+    -- The non-squarefree Ω = 3 case is excluded by `hsq` and handled in `bad` (`SLam2_lower_bound`).
     rcases primeFactorsList_eq_three_of_squarefree hsq h3 with
       ⟨q₁, q₂, q₃, hq1, hq2, hq3, h12, h13, h23, hprod⟩
     have hnotp : ¬ (p + 2).Prime := by
@@ -956,7 +955,7 @@ private lemma SWc_lower_bound {K u ε : ℝ} (hK : 0 < K) (hu1 : 1 < u) (hu4 : u
       _ = ε * Pi2 K x := by ring
   linarith
 
-/-! ## Théorèmes principaux (abstrait, Lichtman Λ₂, et Wc sans C₃) -/
+/-! ## Main theorems (abstract, Lichtman Λ₂, and Wc without C₃) -/
 
 private lemma twin_primes_of_Tw_lower_bound {u K c : ℝ} (hK : 0 < K) (hc : 0 < c)
     (hTw : ∀ᶠ x : ℕ in atTop, c * Pi2 K x ≤ Tw u x) :
@@ -1065,7 +1064,7 @@ lemma log_298_100_lb : (10919232 / 10000000 : ℝ) ≤ Real.log (298 / 100) := b
   norm_num [Finset.sum_range_succ] at h ⊢
   linarith
 
-/-- **Instance Lichtman `Λ₂` (u = 3,99, κ = 3,36448, δ = 0,214712).** -/
+/-- **Lichtman `Λ₂` instance (u = 3.99, κ = 3.36448, δ = 0.214712).** -/
 theorem twin_primes_of_Lichtman_Lambda2_bound
     (K : ℝ) (hK : 0 < K)
     (hBFI : HBFI K) (hPasc : HPasc K (399 / 100))
@@ -1137,7 +1136,7 @@ theorem twin_primes_of_Wc_hypotheses
   have hm_eq : m * Pi2 K x = ((alpha u / 2) * A - δ) * Pi2 K x := by rw [hm]
   linarith
 
-/-- **Bonus sans `HC3` ni `hI3num` (u = 3,99, δ = 0,1989).** -/
+/-- **Bonus without `HC3` or `hI3num` (u = 3.99, δ = 0.1989).** -/
 theorem twin_primes_of_Wc_bound
     (K : ℝ) (hK : 0 < K)
     (hBFI : HBFI K) (hPasc : HPasc K (399 / 100))

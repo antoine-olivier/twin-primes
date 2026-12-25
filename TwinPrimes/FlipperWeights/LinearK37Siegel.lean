@@ -1,33 +1,33 @@
 import TwinPrimes.FlipperWeights.QuadraticK37
 
 /-!
-# Vague W35 (`k = 37`, `H(37) = 168 < 176`) : Réductions à peu de coordonnées (`W_lin`, `W_1(S_3)`)
-# et seuils quantitatifs de caractère réel / zéro de Siegel `δ*(θ)` (zéro Chowla)
+# Wave W35 (`k = 37`, `H(37) = 168 < 176`): Few-Coordinate Reductions (`W_lin`, `W_1(S_3)`)
+# and Quantitative Real Character / Siegel Zero Thresholds `δ*(θ)` (Zero Chowla)
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`):
 
-1. **`W35k37S-R1` (Réductions à 1 coordonnée, sans corrélation d'ordre 2, ou à 3 paires)** :
-   - Poids linéaire degré 1 à 1 coordonnée `1 - λ₁ ≥ 0` (ou symétrisé `37 - S ≥ 0`) :
-     boost moyen sur 37 coordonnées **`38 / 37`** (`≈ 1,027027`), franchissant OpenAI `θ = 21/40`
-     (`M₃₇ = 3,71`) et Song–Yue `θ = 0,533650` avec **zéro corrélation d'ordre 2**.
-   - Poids quadratique à **3 coordonnées** `W₁(S₃) = (S₃ - 1)(S₃ - 3) ≥ 0` (seulement `3` paires
-     au lieu de `666`) : `E[W₁(S₃)] = 6`, `E[W₁(S₃) | λ₁ = -1] = 10`, boost moyen sur 37 coordonnées
-     **`39 / 37`** (`≈ 1,054054`), franchissant OpenAI `21/40` (`+2,65 %`) et Song–Yue `0,533650` (`+4,34 %`).
-     Ce nombre de paires n'est pas minimal : `(1 - λ₁)(1 - λ₂) ≥ 0` n'utilise qu'une paire et donne
-     le même boost moyen `39 / 37` (`2` sur deux coordonnées, `1` sur les `35` autres).
+1. **`W35k37S-R1` (Reductions to 1 coordinate without order-2 correlation, or to 3 pairs)**:
+   - Degree-1 linear weight on 1 coordinate `1 - λ₁ ≥ 0` (or symmetrized `37 - S ≥ 0`):
+     average boost over 37 coordinates **`38 / 37`** (`≈ 1.027027`), crossing OpenAI `θ = 21/40`
+     (`M₃₇ = 3.71`) and Song–Yue `θ = 0.533650` with **zero order-2 correlation**.
+   - **3-coordinate** quadratic weight `W₁(S₃) = (S₃ - 1)(S₃ - 3) ≥ 0` (only `3` pairs
+     instead of `666`): `E[W₁(S₃)] = 6`, `E[W₁(S₃) | λ₁ = -1] = 10`, average boost over 37 coordinates
+     **`39 / 37`** (`≈ 1.054054`), crossing OpenAI `21/40` (`+2.65 %`) and Song–Yue `0.533650` (`+4.34 %`).
+     This pair count is not minimal: `(1 - λ₁)(1 - λ₂) ≥ 0` uses only one pair and yields
+     the same average boost `39 / 37` (`2` on two coordinates, `1` on the remaining `35`).
 
-2. **`W35k37S-R2` (Seuils quantitatifs de caractère réel `χ mod D` sur `k = 37` — zéro Chowla)** :
-   Pour tout caractère quadratique réel `χ mod D` (`D ≤ X^ε`, corrélations de paires prouvées par Weil)
-   de taux d'exceptions `δ = P(χ(p) = +1)` :
-   - Sur `W₅(S) = (S - 5)(S - 7)` : `E[W₅ | +1] = 60`, `B_quad(δ) = 7/6 - δ/3`,
-     franchissant `2` dès `δ < 197/742` (`26,55 %` BV pur), `δ < 2179/5194` (`41,95 %` OpenAI `0,525`),
-     `δ < 4694/10000` (`46,94 %` Song–Yue `0,533650`).
-   - Sur le quartique pur `W₄(S) = (S² - 10 S)² ≥ 0` : `E[W₄] = 7733`, `E[W₄ | -1] = 9913`,
+2. **`W35k37S-R2` (Quantitative thresholds for a real character `χ mod D` on `k = 37` — zero Chowla)**:
+   For any real quadratic character `χ mod D` (`D ≤ X^ε`, pair correlations proved via Weil)
+   with exception rate `δ = P(χ(p) = +1)`:
+   - On `W₅(S) = (S - 5)(S - 7)`: `E[W₅ | +1] = 60`, `B_quad(δ) = 7/6 - δ/3`,
+     crossing `2` for `δ < 197/742` (`26.55 %` pure BV), `δ < 2179/5194` (`41.95 %` OpenAI `0.525`),
+     `δ < 4694/10000` (`46.94 %` Song–Yue `0.533650`).
+   - On the pure quartic `W₄(S) = (S² - 10 S)² ≥ 0`: `E[W₄] = 7733`, `E[W₄ | -1] = 9913`,
      `E[W₄ | +1] = 5553`, `B_quart(δ) = ((1 - δ) * 9913 + δ * 5553) / 7733`,
-     franchissant `2` dès `δ < 584523/1617560` (`36,14 %` BV pur), `δ < 4524/10000` (`45,24 %` OpenAI),
-     `δ < 4819/10000` (`48,19 %` Song–Yue).
+     crossing `2` for `δ < 584523/1617560` (`36.14 %` pure BV), `δ < 4524/10000` (`45.24 %` OpenAI),
+     `δ < 4819/10000` (`48.19 %` Song–Yue).
 
-3. **`W35k37S-R3` (Positivité ponctuelle de `W₁(S₃)` et principe des tiroirs sur `W₄(S)`)**.
+3. **`W35k37S-R3` (Pointwise nonnegativity of `W₁(S₃)` and pigeonhole principle on `W₄(S)`)**.
 
 @domain FlipperWeights
 @role linear-37-siegel-flipper
@@ -41,19 +41,19 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W35k37S-R1` : Réductions à 1 coordonnée (`38/37`) et 3 coordonnées (`39/37`) -/
+/-! ## 1. `W35k37S-R1`: Reductions to 1 coordinate (`38/37`) and 3 coordinates (`39/37`) -/
 
-/-- Boost moyen sur 37 coordonnées du poids linéaire degré 1 `1 - λ₁` (ou `37 - S`) : `38 / 37`. -/
+/-- Average boost over 37 coordinates of the degree-1 linear weight `1 - λ₁` (or `37 - S`): `38 / 37`. -/
 theorem linear_flipper_37_beats_OpenAI :
     2 < (21 / 40 : ℝ) * (371 / 100) * (38 / 37) := by
   norm_num
 
-/-- Boost moyen `38 / 37` du poids linéaire degré 1 sous Song–Yue (`θ = 0,533650`, `M₃₇ = 3,71`). -/
+/-- Average boost `38 / 37` of the degree-1 linear weight under Song–Yue (`θ = 0.533650`, `M₃₇ = 3.71`). -/
 theorem linear_flipper_37_beats_SongYue :
     2 < (533650 / 1000000 : ℝ) * (371 / 100) * (38 / 37) := by
   norm_num
 
-/-- Moments exacts du poids quadratique à 3 coordonnées `W₁(S₃) = (S₃ - 1)(S₃ - 3)`. -/
+/-- Exact moments of the 3-coordinate quadratic weight `W₁(S₃) = (S₃ - 1)(S₃ - 3)`. -/
 theorem hypercubeExpect_quad_3_1_3_uncond :
     hypercubeExpect 3 (fun s => (s - 1) * (s - 3)) = 6 := by
   rw [hypercubeExpect_quad_uncond]
@@ -64,7 +64,7 @@ theorem hypercubeExpect_quad_3_1_3_cond :
   rw [hypercubeExpect_quad_cond]
   norm_num
 
-/-- Boost moyen sur 37 coordonnées de `W₁(S₃)` (`3` coordonnées boostées à `10/6 = 5/3`, `34` à `1`) : `39 / 37`. -/
+/-- Average boost over 37 coordinates of `W₁(S₃)` (`3` coordinates boosted to `10/6 = 5/3`, `34` to `1`): `39 / 37`. -/
 theorem subset3_quad_boost_37_eq :
     (3 * quadFlipperBoost 3 1 3 + 34) / 37 = (39 / 37 : ℝ) := by
   unfold quadFlipperBoost
@@ -80,9 +80,9 @@ theorem subset3_quad_37_beats_SongYue :
   rw [subset3_quad_boost_37_eq]
   norm_num
 
-/-! ## 2. `W35k37S-R2` : Seuils quantitatifs de caractère réel / zéro de Siegel `δ*(θ)` sur `k = 37` -/
+/-! ## 2. `W35k37S-R2`: Quantitative real character / Siegel zero thresholds `δ*(θ)` on `k = 37` -/
 
-/-- **Identité de moment quadratique conditionnelle (`χ₁ = +1`, soit `S_{k+1} = S_k + 1`)** :
+/-- **Conditional quadratic moment identity (`χ₁ = +1`, i.e., `S_{k+1} = S_k + 1`)**:
 `E[(S - a)(S - b) | χ₁ = +1] = (k + 1) - a - b + a * b`. -/
 theorem hypercubeExpect_quad_cond_pos (k : ℕ) (a b : ℝ) :
     hypercubeExpect k (fun s => ((s + 1) - a) * ((s + 1) - b)) =
@@ -95,13 +95,13 @@ theorem hypercubeExpect_quad_cond_pos (k : ℕ) (a b : ℝ) :
   push_cast
   ring
 
-/-- Valeur exacte conditionnelle (`χ₁ = +1`) pour `k = 37`, `W₅(S) = (S - 5)(S - 7)` : `60`. -/
+/-- Exact conditional value (`χ₁ = +1`) for `k = 37`, `W₅(S) = (S - 5)(S - 7)`: `60`. -/
 theorem hypercubeExpect_quad_37_5_7_cond_pos :
     hypercubeExpect 36 (fun s => ((s + 1) - 5) * ((s + 1) - 7)) = 60 := by
   rw [hypercubeExpect_quad_cond_pos]
   norm_num
 
-/-- Boost quadratique `W₅` sous taux d'exceptions `δ = P(χ(p) = +1)`. -/
+/-- Quadratic boost `W₅` under exception rate `δ = P(χ(p) = +1)`. -/
 def quadSiegelBoost37 (δ : ℝ) : ℝ :=
   ((1 - δ) * 84 + δ * 60) / 72
 
@@ -125,7 +125,7 @@ theorem quadSiegel37_beats_SongYue (δ : ℝ) (hδ : δ < 4694 / 10000) :
   rw [quadSiegelBoost37_eq]
   linarith
 
-/-- Moments exacts du poids quartique pur `W₄(S) = (S² - 10 S)² ≥ 0` sur `{-1, +1}^{37}` :
+/-- Exact moments of the pure quartic weight `W₄(S) = (S² - 10 S)² ≥ 0` on `{-1, +1}^{37}`:
 `E[W₄] = 7733`, `E[W₄ | -1] = 9913`, `E[W₄ | +1] = 5553`. -/
 theorem hypercubeExpect_quartic_37_10_uncond :
     hypercubeExpect 37 (fun s => (s ^ 2 - 10 * s) ^ 2) = 7733 := by
@@ -152,7 +152,7 @@ theorem hypercubeExpect_quartic_37_10_cond_pos :
              hypercubeExpect_s4, hypercubeExpect_s3, hypercubeExpect_s2, hypercubeExpect_scale_s]
   norm_num
 
-/-- Boost quartique `W₄(S) = (S² - 10 S)²` sous taux d'exceptions `δ = P(χ(p) = +1)`. -/
+/-- Quartic boost `W₄(S) = (S² - 10 S)²` under exception rate `δ = P(χ(p) = +1)`. -/
 def quarticSiegelBoost37 (δ : ℝ) : ℝ :=
   ((1 - δ) * 9913 + δ * 5553) / 7733
 
@@ -171,9 +171,9 @@ theorem quarticSiegel37_beats_SongYue (δ : ℝ) (hδ : δ < 4819 / 10000) :
   unfold quarticSiegelBoost37
   linarith
 
-/-! ## 3. `W35k37S-R3` : Positivité ponctuelle de `W₁(S₃)` et principe des tiroirs `W₄` -/
+/-! ## 3. `W35k37S-R3`: Pointwise nonnegativity of `W₁(S₃)` and `W₄` pigeonhole principle -/
 
-/-- Pour `lam : Fin 3 → ℤ` à valeurs dans `{-1, +1}`, `(∑ i, lam i - 1)(∑ i, lam i - 3) ≥ 0`. -/
+/-- For `lam : Fin 3 → ℤ` taking values in `{-1, +1}`, `(∑ i, lam i - 1)(∑ i, lam i - 3) ≥ 0`. -/
 theorem quad_weight_3_1_3_nonneg (lam : Fin 3 → ℤ)
     (hlam : ∀ i : Fin 3, lam i = 1 ∨ lam i = -1) :
     0 ≤ ((∑ i : Fin 3, (lam i : ℝ)) - 1) * ((∑ i : Fin 3, (lam i : ℝ)) - 3) := by
@@ -205,10 +205,10 @@ theorem quad_weight_3_1_3_nonneg (lam : Fin 3 → ℤ)
   push_cast at hr ⊢
   linarith
 
-/-- **Principe des tiroirs exact pour le poids quartique `W₄(S) = (S² - 10 S)² ≥ 0` sur `k = 37`** :
-si `∑_{n ∈ I} W n * (S n ^ 2 - 10 * S n)² * (∑_{i : Fin 37} 1_P(n + H i) - 1) > 0`
-avec `W n ≥ 0`, alors il existe `n ∈ I` et deux indices distincts `i ≠ j` tels que
-`n + H i` et `n + H j` soient tous deux premiers. -/
+/-- **Exact pigeonhole principle for the quartic weight `W₄(S) = (S² - 10 S)² ≥ 0` on `k = 37`**:
+if `∑_{n ∈ I} W n * (S n ^ 2 - 10 * S n)² * (∑_{i : Fin 37} 1_P(n + H i) - 1) > 0`
+with `W n ≥ 0`, then there exist `n ∈ I` and two distinct indices `i ≠ j` such that
+`n + H i` and `n + H j` are both prime. -/
 theorem exists_two_primes_of_quartic_37_pos (H : Fin 37 → ℕ)
     (I : Finset ℕ) (W S : ℕ → ℝ)
     (hW : ∀ n ∈ I, 0 ≤ W n)

@@ -1,24 +1,24 @@
 import TwinPrimes.WFlatWeights.Definition
 
 /-!
-# Heath-Brown quantitatif via `W_flat` (vague W21, résultat `W21-R1`)
+# Quantitative Heath-Brown via `W_flat` (Wave W21, Result `W21-R1`)
 
-Formalisation de la réduction prétentieuse / pseudo-zéro de Siegel sur le poids plat `W_flat` :
-1. **Inégalités ponctuelles exactes** pour toute fonction réelle `χ : ℕ → ℝ` à valeurs dans
-   `{-1, 0, 1}` (ex. caractère quadratique réel primitif modulo `D`) :
-   - sur un premier `q` : `(lam q - χ q) * Wflat q ≤ 0` (favorable !) ;
-   - sur un semi-premier `q₁ * q₂` (`q₁ < q₂`) :
-     `(lam (q₁ * q₂) - χ (q₁ * q₂)) * Wflat (q₁ * q₂) ≤ if χ (q₁ * q₂) = 1 then 0 else 2` ;
-   - sur un tri-premier **sans carré et équilibré** `q₁ * q₂ * q₃` (premiers deux à deux distincts,
-     `qᵢ < qⱼ * qₖ`, ce que donne `u < 4` sur `sifted u x`) :
+Formalization of the pretentious / Siegel pseudo-zero reduction on the flat weight `W_flat`:
+1. **Exact pointwise inequalities** for any real function `χ : ℕ → ℝ` taking values in
+   `{-1, 0, 1}` (e.g., primitive real quadratic character modulo `D`):
+   - on a prime `q`: `(lam q - χ q) * Wflat q ≤ 0` (favorable!);
+   - on a semiprime `q₁ * q₂` (`q₁ < q₂`):
+     `(lam (q₁ * q₂) - χ (q₁ * q₂)) * Wflat (q₁ * q₂) ≤ if χ (q₁ * q₂) = 1 then 0 else 2`;
+   - on a **squarefree and balanced** triprime `q₁ * q₂ * q₃` (pairwise distinct primes,
+     `qᵢ < qⱼ * qₖ`, as ensured by `u < 4` on `sifted u x`):
      `(lam (q₁ * q₂ * q₃) - χ (q₁ * q₂ * q₃)) * Wflat (q₁ * q₂ * q₃) = 0`.
-   **Portée** : ce zéro ne couvre pas tout élément de `C3` (les composés impairs à facteur répété,
-   comme `45 = 3² · 5`, n'en font pas partie) ; ceux-ci restent dans le terme d'erreur `o(Π₂)`
-   des non sans-carré (voir `TwinPrimes.WFlatWeights.Definition`, `SWflat_lower_bound`).
-2. **Théorème de réduction `twin_primes_of_siegel_Wflat_bound`** :
-   Si `χ` vérifie `HSchiWflat K (399/100) δ_χ` (annulation de la somme tordue par `χ`) et
-   `HSchiErr K (399/100) δ_err` (erreur de prétention `(lam - χ) * Wflat`) avec
-   `δ_χ + δ_err ≤ 571610 / 1000000`, alors il existe une infinité de nombres premiers jumeaux.
+   **Scope**: this zero does not cover every element of `C3` (odd composites with repeated
+   factors, such as `45 = 3² · 5`, are not included); these remain in the `o(Π₂)` error term
+   of non-squarefree numbers (see `TwinPrimes.WFlatWeights.Definition`, `SWflat_lower_bound`).
+2. **Reduction theorem `twin_primes_of_siegel_Wflat_bound`**:
+   If `χ` satisfies `HSchiWflat K (399/100) δ_χ` (cancellation of the `χ`-twisted sum) and
+   `HSchiErr K (399/100) δ_err` (pretentious error `(lam - χ) * Wflat`) with
+   `δ_χ + δ_err ≤ 571610 / 1000000`, then there are infinitely many twin primes.
 
 @domain WFlatWeights
 @role wflat-siegel-character-split
@@ -34,15 +34,15 @@ namespace TwinSp
 
 noncomputable section
 
-/-- Somme tordue `S_{χ, W_flat}(u, x) = ∑_{p ∈ sifted u x} χ(p+2) Wflat(p+2)`. -/
+/-- Twisted sum `S_{χ, W_flat}(u, x) = ∑_{p ∈ sifted u x} χ(p+2) Wflat(p+2)`. -/
 def SchiWflat (χ : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, χ (p + 2) * Wflat (p + 2)
 
-/-- Somme d'erreur prétentieuse `∑_{p ∈ sifted u x} (λ(p+2) - χ(p+2)) Wflat(p+2)`. -/
+/-- Pretentious error sum `∑_{p ∈ sifted u x} (λ(p+2) - χ(p+2)) Wflat(p+2)`. -/
 def SchiErr (χ : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, (lam (p + 2) - χ (p + 2)) * Wflat (p + 2)
 
-/-- Identité de décomposition exacte : `SWflat u x = SchiWflat χ u x + SchiErr χ u x`. -/
+/-- Exact decomposition identity: `SWflat u x = SchiWflat χ u x + SchiErr χ u x`. -/
 theorem SWflat_eq_SchiWflat_add_SchiErr (χ : ℕ → ℝ) (u : ℝ) (x : ℕ) :
     SWflat u x = SchiWflat χ u x + SchiErr χ u x := by
   unfold SWflat SchiWflat SchiErr
@@ -50,17 +50,17 @@ theorem SWflat_eq_SchiWflat_add_SchiErr (χ : ℕ → ℝ) (u : ℝ) (x : ℕ) :
   refine Finset.sum_congr rfl fun p _ => ?_
   ring
 
-/-- Hypothèse `HSchiWflat` : `limsup SchiWflat χ u x / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSchiWflat`: `limsup SchiWflat χ u x / Π₂(K, x) ≤ δ`. -/
 def HSchiWflat (χ : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SchiWflat χ u x ≤ (δ + ε) * Pi2 K x
 
-/-- Hypothèse `HSchiErr` : `limsup SchiErr χ u x / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSchiErr`: `limsup SchiErr χ u x / Π₂(K, x) ≤ δ`. -/
 def HSchiErr (χ : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SchiErr χ u x ≤ (δ + ε) * Pi2 K x
 
-/-! ## Inégalités ponctuelles exactes sur `(lam n - χ n) * Wflat n` -/
+/-! ## Exact pointwise inequalities on `(lam n - χ n) * Wflat n` -/
 
-/-- Sur un premier `q`, si `χ q ∈ {-1, 0, 1}`, alors `(lam q - χ q) * Wflat q ≤ 0`. -/
+/-- On a prime `q`, if `χ q ∈ {-1, 0, 1}`, then `(lam q - χ q) * Wflat q ≤ 0`. -/
 theorem siegel_Wflat_prime_le_zero {χ : ℕ → ℝ} {q : ℕ} (hq : q.Prime)
     (hχ : χ q = -1 ∨ χ q = 0 ∨ χ q = 1) :
     (lam q - χ q) * Wflat q ≤ 0 := by
@@ -71,7 +71,7 @@ theorem siegel_Wflat_prime_le_zero {χ : ℕ → ℝ} {q : ℕ} (hq : q.Prime)
   rw [hlam, Wflat_prime hq]
   rcases hχ with h | h | h <;> rw [h] <;> norm_num
 
-/-- Sur un semi-premier `q₁ * q₂` (`q₁ < q₂`), si `χ(q₁*q₂) ∈ {-1, 0, 1}`, alors
+/-- On a semiprime `q₁ * q₂` (`q₁ < q₂`), if `χ(q₁*q₂) ∈ {-1, 0, 1}`, then
 `(lam(q₁*q₂) - χ(q₁*q₂)) * Wflat(q₁*q₂) ≤ if χ(q₁*q₂) = 1 then 0 else 2`. -/
 theorem siegel_Wflat_semiprime_le {χ : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂)
@@ -87,8 +87,8 @@ theorem siegel_Wflat_semiprime_le {χ : ℕ → ℝ} {q₁ q₂ : ℕ}
   rw [hlam, Wflat_semiprime hq1 hq2 hlt]
   rcases hχ with h | h | h <;> rw [h] <;> norm_num
 
-/-- Sur un tri-premier sans carré et équilibré `q₁ * q₂ * q₃` (premiers distincts, `hb1 hb2 hb3`),
-la contribution est nulle. Ne couvre pas tout `C3` (facteur répété exclu par `h12 h13 h23`). -/
+/-- On a squarefree and balanced triprime `q₁ * q₂ * q₃` (distinct primes, `hb1 hb2 hb3`),
+the contribution vanishes. Does not cover all of `C3` (repeated factors excluded by `h12 h13 h23`). -/
 theorem siegel_Wflat_triprime_eq_zero {χ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ ≠ q₂) (h13 : q₁ ≠ q₃) (h23 : q₂ ≠ q₃)
@@ -96,9 +96,9 @@ theorem siegel_Wflat_triprime_eq_zero {χ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (lam (q₁ * q₂ * q₃) - χ (q₁ * q₂ * q₃)) * Wflat (q₁ * q₂ * q₃) = 0 := by
   rw [Wflat_triprime hq1 hq2 hq3 h12 h13 h23 hb1 hb2 hb3, mul_zero]
 
-/-! ## Réduction Heath-Brown quantitatif -> infinité de premiers jumeaux -/
+/-! ## Quantitative Heath-Brown reduction -> infinitely many twin primes -/
 
-/-- Passage de `HSchiWflat` + `HSchiErr` à `HSWflat`. -/
+/-- Passing from `HSchiWflat` + `HSchiErr` to `HSWflat`. -/
 theorem HSWflat_of_siegel_split {χ : ℕ → ℝ} {K u δ_χ δ_err δ : ℝ}
     (hK : 0 < K)
     (hχ : HSchiWflat χ K u δ_χ)
@@ -114,9 +114,9 @@ theorem HSWflat_of_siegel_split {χ : ℕ → ℝ} {K u δ_χ δ_err δ : ℝ}
     mul_le_mul_of_nonneg_right (by linarith) hP
   linarith
 
-/-- **Théorème `W21-R1` (Heath-Brown quantitatif via `W_flat`, `u = 3,99`)** :
-Toute borne `HSchiWflat` + `HSchiErr` de somme `≤ 0,571610` implique une infinité
-de paires `(p, p + 2)` de nombres premiers. -/
+/-- **Theorem `W21-R1` (Quantitative Heath-Brown via `W_flat`, `u = 3.99`)**:
+Any bound `HSchiWflat` + `HSchiErr` with sum `≤ 0.571610` implies infinitely many
+prime pairs `(p, p + 2)`. -/
 theorem twin_primes_of_siegel_Wflat_bound
     (χ : ℕ → ℝ) (K : ℝ) (hK : 0 < K)
     (δ_χ δ_err : ℝ) (hsum : δ_χ + δ_err ≤ 571610 / 1000000)

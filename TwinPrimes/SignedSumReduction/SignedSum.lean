@@ -10,16 +10,16 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Réduction « borne sur S_p ⟹ infinité de premiers jumeaux »
+# Reduction "Bound on S_p ⟹ Infinitely Many Twin Primes"
 
-Aucun `axiom`, aucun `sorry`.
-Les résultats analytiques cités sont des hypothèses nommées (binders) des théorèmes.
+No `axiom`, no `sorry`.
+The cited analytical results are named hypotheses (binders) of the theorems.
 
-* `Npos u x`  : #{p ≤ x premier : P⁻(p+2) ≥ x^{1/u}}
-* `Sp u x`    : Σ λ(p+2) sur le même ensemble, λ = (-1)^Ω
-* `Tw u x`    : sous-ensemble où p+2 est premier
-* `C3 u x`    : sous-ensemble où p+2 est composé avec Ω impair (= Ω = 3 pour u < 4, x grand)
-* `Diff u x`  : #{p ≤ x premier : x^{1/7} ≤ P⁻(p+2) < x^{1/u}}  (terme soustrait de Buchstab)
+* `Npos u x`  : #{p ≤ x prime : P⁻(p+2) ≥ x^{1/u}}
+* `Sp u x`    : Σ λ(p+2) over the same set, λ = (-1)^Ω
+* `Tw u x`    : subset where p+2 is prime
+* `C3 u x`    : subset where p+2 is composite with odd Ω (= Ω = 3 for u < 4, x large)
+* `Diff u x`  : #{p ≤ x prime : x^{1/7} ≤ P⁻(p+2) < x^{1/u}}  (subtracted Buchstab term)
 
 @domain SignedSumReduction
 @role signed-sum-twin-prime-reduction
@@ -35,14 +35,14 @@ namespace TwinSp
 
 noncomputable section
 
-/-- Ensemble criblé : `p ≤ x` premier avec `minFac (p+2) ≥ x^{1/u}`. -/
+/-- Sifted set: `p ≤ x` prime with `minFac (p+2) ≥ x^{1/u}`. -/
 def sifted (u : ℝ) (x : ℕ) : Finset ℕ :=
   (Finset.range (x + 1)).filter
     (fun p => p.Prime ∧ (x : ℝ) ^ (1 / u) ≤ ((p + 2).minFac : ℝ))
 
 def Npos (u : ℝ) (x : ℕ) : ℝ := ((sifted u x).card : ℝ)
 
-/-- Fonction de Liouville λ(n) = (-1)^Ω(n). -/
+/-- Liouville function λ(n) = (-1)^Ω(n). -/
 def lam (n : ℕ) : ℝ := (-1 : ℝ) ^ (ArithmeticFunction.cardFactors n)
 
 def Sp (u : ℝ) (x : ℕ) : ℝ := ∑ p ∈ sifted u x, lam (p + 2)
@@ -53,17 +53,17 @@ def C3 (u : ℝ) (x : ℕ) : ℝ :=
   (((sifted u x).filter
       (fun p => ¬ (p + 2).Prime ∧ Odd (ArithmeticFunction.cardFactors (p + 2)))).card : ℝ)
 
-/-- Terme soustrait de l'identité de Buchstab : `x^{1/7} ≤ P⁻(p+2) < x^{1/u}`. -/
+/-- Subtracted term in Buchstab's identity: `x^{1/7} ≤ P⁻(p+2) < x^{1/u}`. -/
 def Diff (u : ℝ) (x : ℕ) : ℝ :=
   (((Finset.range (x + 1)).filter
       (fun p => p.Prime ∧ (x : ℝ) ^ (1 / (7 : ℝ)) ≤ ((p + 2).minFac : ℝ) ∧
         ((p + 2).minFac : ℝ) < (x : ℝ) ^ (1 / u))).card : ℝ)
 
-/-- Compte des p ≤ x tels que p et p+2 sont premiers. -/
+/-- Count of primes p ≤ x such that p and p+2 are prime. -/
 def twinCount (x : ℕ) : ℕ :=
   ((Finset.range (x + 1)).filter (fun p => p.Prime ∧ (p + 2).Prime)).card
 
-/-- Π₂(x) = 2 K x / (log x)², K = constante de Hardy–Littlewood C₂ (valeur jamais utilisée). -/
+/-- Π₂(x) = 2 K x / (log x)², K = Hardy–Littlewood constant C₂ (exact value never used). -/
 def Pi2 (K : ℝ) (x : ℕ) : ℝ := 2 * K * (x : ℝ) / (Real.log x) ^ 2
 
 /-- I₃(u) = ∫_{1/u}^{1/3} log((1-2t)/t) / (t(1-t)) dt. -/
@@ -74,7 +74,7 @@ def I3 (u : ℝ) : ℝ :=
 def Lbound (u : ℝ) : ℝ :=
   3 / 2 * Real.log 3 - 4 * Real.log 2 + 2 * Real.log (2 * u - 5)
 
-/-! ## Étape 1 : identité exacte (combinatoire pure) -/
+/-! ## Step 1: exact identity (pure combinatorics) -/
 
 lemma lam_eq (n : ℕ) :
     lam n = if Odd (ArithmeticFunction.cardFactors n) then -1 else 1 := by
@@ -83,7 +83,7 @@ lemma lam_eq (n : ℕ) :
   · simp [h.neg_one_pow, Nat.not_odd_iff_even.mpr h]
   · simp [h.neg_one_pow, h]
 
-/-- Pour chaque `p` : `(1 - λ(p+2))/2 = 1[p+2 premier] + 1[p+2 composé, Ω impair]`. -/
+/-- For each `p`: `(1 - λ(p+2))/2 = 1[p+2 prime] + 1[p+2 composite, odd Ω]`. -/
 lemma pointwise (p : ℕ) :
     (1 - lam (p + 2)) / 2 =
       (if (p + 2).Prime then (1 : ℝ) else 0) +
@@ -97,7 +97,7 @@ lemma pointwise (p : ℕ) :
     · simp [hp, ho]
     · simp [hp, ho]
 
-/-- Identité de l'étape 1 : `Tw = (N - S)/2 - C3`. -/
+/-- Step 1 identity: `Tw = (N - S)/2 - C3`. -/
 theorem step1 (u : ℝ) (x : ℕ) : Tw u x = (Npos u x - Sp u x) / 2 - C3 u x := by
   have key : (Npos u x - Sp u x) / 2 = Tw u x + C3 u x := by
     unfold Npos Sp Tw C3
@@ -108,7 +108,7 @@ theorem step1 (u : ℝ) (x : ℕ) : Tw u x = (Npos u x - Sp u x) / 2 - C3 u x :=
     exact Finset.sum_congr rfl (fun p _ => pointwise p)
   linarith
 
-/-! ## Étape 2 : découpage de Buchstab (partition d'ensembles) -/
+/-! ## Step 2: Buchstab splitting (set partition) -/
 
 lemma sifted_subset (u : ℝ) (hu : 0 < u) (hu7 : u ≤ 7) (x : ℕ) :
     sifted u x ⊆ sifted 7 x := by
@@ -124,7 +124,7 @@ lemma sifted_subset (u : ℝ) (hu : 0 < u) (hu7 : u ≤ 7) (x : ℕ) :
     apply Real.rpow_le_rpow_of_exponent_le hx1
     exact one_div_le_one_div_of_le hu hu7
 
-/-- `Npos 7 = Npos u + Diff u` : partition selon `minFac (p+2) < x^{1/u}` ou non. -/
+/-- `Npos 7 = Npos u + Diff u`: partition according to whether `minFac (p+2) < x^{1/u}`. -/
 theorem buchstab_split (u : ℝ) (hu : 0 < u) (hu7 : u ≤ 7) (x : ℕ) :
     Npos 7 x = Npos u x + Diff u x := by
   unfold Npos Diff
@@ -154,7 +154,7 @@ theorem buchstab_split (u : ℝ) (hu : 0 < u) (hu7 : u ≤ 7) (x : ℕ) :
     ring
   exact this
 
-/-! ## Comptage des jumeaux -/
+/-! ## Twin prime counting -/
 
 lemma Tw_le_twinCount (u : ℝ) (x : ℕ) : Tw u x ≤ (twinCount x : ℝ) := by
   unfold Tw twinCount
@@ -189,31 +189,31 @@ lemma Pi2_tendsto {K : ℝ} (hK : 0 < K) : Tendsto (Pi2 K) atTop atTop := by
   simp [Pi2, Function.comp]
   field_simp
 
-/-! ## Théorème central (abstrait) -/
+/-! ## Central theorem (abstract) -/
 
-/-! ## Hypothèses analytiques nommées (aucune n'est un `axiom`) -/
+/-! ## Named analytic hypotheses (none is an `axiom`) -/
 
-/-- H1 (BFI 1986 Thm 10 + crible linéaire, `z₁ = x^{1/7}`) : liminf N(7)/Π₂ ≥ 7/2 · log 3.
-Statut : hypothèse analytique nommée (valeur f(4) = e^γ log 3 / 2). -/
+/-- H1 (BFI 1986 Thm 10 + linear sieve, `z₁ = x^{1/7}`): liminf N(7)/Π₂ ≥ 7/2 · log 3.
+Status: named analytic hypothesis (value f(4) = e^γ log 3 / 2). -/
 def HBFI (K : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, (7 / 2 * Real.log 3 - ε) * Pi2 K x ≤ Npos 7 x
 
-/-- H2 (Pascadi 2505.00653 Thm 5.4 `thm:primes-ls-weights` sommé + intégration F(s)=2e^γ/s) :
-limsup Diff(u)/Π₂ ≤ 4 log 2 + 2 log(3/(2u-5)). Statut : hypothèse analytique nommée. -/
+/-- H2 (Pascadi 2505.00653 Thm 5.4 `thm:primes-ls-weights` summed + integration F(s)=2e^γ/s):
+limsup Diff(u)/Π₂ ≤ 4 log 2 + 2 log(3/(2u-5)). Status: named analytic hypothesis. -/
 def HPasc (K u : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop,
     Diff u x ≤ (4 * Real.log 2 + 2 * Real.log (3 / (2 * u - 5)) + ε) * Pi2 K x
 
-/-- H3 (Wu 2004 Lemme 7 : κ = 7/2 ; Lichtman Prop 6.3 : κ = 3.36448) : limsup C3(u)/Π₂ ≤ κ I₃(u).
-Statut : hypothèse analytique nommée (le résultat publié porte sur {p₁p₂p₃ − 2}, ici formulé sur C3). -/
+/-- H3 (Wu 2004 Lemma 7: κ = 7/2; Lichtman Prop 6.3: κ = 3.36448): limsup C3(u)/Π₂ ≤ κ I₃(u).
+Status: named analytic hypothesis (the published result concerns {p₁p₂p₃ − 2}, here stated on C3). -/
 def HC3 (K u κ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, C3 u x ≤ (κ * I3 u + ε) * Pi2 K x
 
-/-- H4 (HYPOTHÈSE OUVERTE, barrière de parité) : limsup S_p(u)/Π₂ ≤ δ. -/
+/-- H4 (OPEN HYPOTHESIS, parity barrier): limsup S_p(u)/Π₂ ≤ δ. -/
 def HSp (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, Sp u x ≤ (δ + ε) * Pi2 K x
 
-/-- **Cœur** : hypothèses analytiques explicites → infinité de premiers jumeaux. -/
+/-- **Core**: explicit analytic hypotheses → infinitely many twin primes. -/
 theorem twin_primes_of_hypotheses
     (K : ℝ) (hK : 0 < K) (u κ δ I : ℝ) (hu1 : 5 / 2 < u) (hu2 : u ≤ 4)
     (hBFI : HBFI K) (hPasc : HPasc K u) (hC3 : HC3 K u κ) (hSp : HSp K u δ)
@@ -226,7 +226,7 @@ theorem twin_primes_of_hypotheses
   set m : ℝ := (Lbound u - δ) / 2 - κ * I with hm
   have hmpos : 0 < m := by rw [hm]; linarith
   have hκI : κ * I3 u ≤ κ * I := mul_le_mul_of_nonneg_left hI hκ
-  -- minoration éventuelle de Tw
+  -- eventual lower bound on Tw
   have hTw : ∀ᶠ x : ℕ in atTop, (m / 2) * Pi2 K x ≤ Tw u x := by
     have ε0 : 0 < m / 5 := by positivity
     filter_upwards [hBFI _ ε0, hPasc _ ε0, hC3 _ ε0, hSp _ ε0] with x h1 h2 h3 h4
@@ -242,7 +242,7 @@ theorem twin_primes_of_hypotheses
       have hmI : m = (Lbound u - δ) / 2 - κ * I := hm
       nlinarith [mul_le_mul_of_nonneg_right hκI hP]
     rw [e2]; exact hsum
-  -- Π₂ → ∞ donc Tw → ∞
+  -- Π₂ → ∞ hence Tw → ∞
   intro N
   by_contra hcon
   push Not at hcon

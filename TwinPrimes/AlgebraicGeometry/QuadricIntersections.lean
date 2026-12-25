@@ -1,22 +1,22 @@
 import TwinPrimes.WFlatWeights.Rigidity
 
 /-!
-# Résultats exacts de la vague W24 (`W24-R1`, `W24-R2`, `W24-R3`)
+# Exact Results of Wave W24 (`W24-R1`, `W24-R2`, `W24-R3`)
 
-1. **`W24-R1` (Plafond universel `≤ 5/6 < 1` pour TOUTE intersection complète lisse de `r` quadriques dans `ℙⁿ`, toute dimension `n - r ≥ 1`)** :
-   Par la formule de Benoist (2012) et le changement de variable `t = u / (1 + u)`, le degré total
-   du discriminant d'une intersection complète de `r` quadriques dans `ℙⁿ` (`n ≥ 3, 2 ≤ r ≤ n - 1`)
-   vaut exactement `r * 2^(r - 1) * C(n + 1, r)`. Par unimodalité du triangle de Pascal,
-   `C(n + 2, 2) / (2^(r - 1) * C(n + 1, r)) ≤ 5 / 6 < 1` pour tout `n ≥ 3` et tout `2 ≤ r ≤ n - 1`,
-   étendant `W23-R3` des courbes (`r = n - 1`) à toutes les dimensions `dim X = n - r ≥ 1`.
-2. **`W24-R2` (Plafond universel `≤ 5/6 < 1` pour les courbes hyperelliptiques de genre `g ≥ 1`)** :
-   Pour tout genre `g ≥ 1`, `(2 * g + 3) / (4 * g + 2) ≤ 5 / 6 < 1`, avec égalité unique à `g = 1`.
-   Les trois modèles canoniques de courbes elliptiques (cubique plane `10/12`, intersection de
-   deux quadriques dans `ℙ³` `20/24`, hyperelliptique `g = 1` `5/6`) atteignent tous exactement `5/6`.
-3. **`W24-R3` (Identité combinatoire de `W_flat` sur `C₄`)** :
-   Pour tout quadri-premier sans facteur carré `n = q₁ q₂ q₃ q₄` dans `ℛ_z` (`u < 6`, aucun triplet
-   `< √n`), le nombre de diviseurs `d ∣ n` avec `d² < n` vaut `1` (degré 0), `4` (degré 1), `3`
-   (degré 2, un par paire complémentaire) et `0` (degrés 3–4), d'où `1 - 4 + 3 = 0` et `W_flat = 1`.
+1. **`W24-R1` (Universal ceiling `≤ 5/6 < 1` for EVERY smooth complete intersection of `r` quadrics in `ℙⁿ`, any dimension `n - r ≥ 1`)**:
+   By Benoist's formula (2012) and the change of variables `t = u / (1 + u)`, the total degree
+   of the discriminant of a complete intersection of `r` quadrics in `ℙⁿ` (`n ≥ 3, 2 ≤ r ≤ n - 1`)
+   is exactly `r * 2^(r - 1) * C(n + 1, r)`. By unimodality of Pascal's triangle,
+   `C(n + 2, 2) / (2^(r - 1) * C(n + 1, r)) ≤ 5 / 6 < 1` for all `n ≥ 3` and all `2 ≤ r ≤ n - 1`,
+   extending `W23-R3` from curves (`r = n - 1`) to all dimensions `dim X = n - r ≥ 1`.
+2. **`W24-R2` (Universal ceiling `≤ 5/6 < 1` for hyperelliptic curves of genus `g ≥ 1`)**:
+   For every genus `g ≥ 1`, `(2 * g + 3) / (4 * g + 2) ≤ 5 / 6 < 1`, with unique equality at `g = 1`.
+   All three canonical models of elliptic curves (plane cubic `10/12`, intersection of
+   two quadrics in `ℙ³` `20/24`, hyperelliptic `g = 1` `5/6`) achieve exactly `5/6`.
+3. **`W24-R3` (Combinatorial identity for `W_flat` on `C₄`)**:
+   For every squarefree quadriprime `n = q₁ q₂ q₃ q₄` in `ℛ_z` (`u < 6`, no triple
+   `< √n`), the number of divisors `d ∣ n` with `d² < n` is `1` (degree 0), `4` (degree 1), `3`
+   (degree 2, one per complementary pair), and `0` (degrees 3–4), hence `1 - 4 + 3 = 0` and `W_flat = 1`.
 
 @domain AlgebraicGeometry
 @role quadric-ci-exponent-ceiling
@@ -28,9 +28,9 @@ import TwinPrimes.WFlatWeights.Rigidity
 
 namespace TwinSp
 
-/-! ## 1. Théorème `W24-R1` : toutes les intersections complètes de `r` quadriques dans `ℙⁿ` -/
+/-! ## 1. Theorem `W24-R1`: all complete intersections of `r` quadrics in `ℙⁿ` -/
 
-/-- Lemme d'unimodalité auto-contenu : `C(N, 2) ≤ C(N, r)` pour tous `2 ≤ r ≤ N - 2`. -/
+/-- Self-contained unimodality lemma: `C(N, 2) ≤ C(N, r)` for all `2 ≤ r ≤ N - 2`. -/
 lemma choose_two_le_choose : ∀ {N r : ℕ}, 2 ≤ r → r + 2 ≤ N → Nat.choose N 2 ≤ Nat.choose N r
   | 0, _, _, hr2 => by omega
   | 1, _, _, hr2 => by omega
@@ -69,7 +69,7 @@ lemma choose_two_le_choose : ∀ {N r : ℕ}, 2 ≤ r → r + 2 ≤ N → Nat.ch
           nlinarith
         omega
 
-/-- Forme entière exacte : pour tout `n ≥ 3` et tout `2 ≤ r ≤ n - 1`,
+/-- Exact integer form: for all `n ≥ 3` and all `2 ≤ r ≤ n - 1`,
 `6 * C(n + 2, 2) ≤ 5 * 2^(r - 1) * C(n + 1, r)`. -/
 theorem all_quadric_ci_exponent_nat {n r : ℕ} (hn : 3 ≤ n) (hr1 : 2 ≤ r) (hr2 : r + 1 ≤ n) :
     6 * Nat.choose (n + 2) 2 ≤ 5 * 2 ^ (r - 1) * Nat.choose (n + 1) r := by
@@ -104,8 +104,8 @@ theorem all_quadric_ci_exponent_nat {n r : ℕ} (hn : 3 ≤ n) (hr1 : 2 ≤ r) (
           Nat.mul_le_mul_left _ hch
   exact le_trans hbase hstep
 
-/-- **Théorème `W24-R1` (forme réelle)** : pour toute intersection complète lisse de `r`
-quadriques dans `ℙⁿ` (`n ≥ 3, 2 ≤ r ≤ n - 1`), l'exposant de famille est `≤ 5/6 < 1`. -/
+/-- **Theorem `W24-R1` (real form)**: for every smooth complete intersection of `r`
+quadrics in `ℙⁿ` (`n ≥ 3, 2 ≤ r ≤ n - 1`), the family exponent is `≤ 5/6 < 1`. -/
 theorem all_quadric_ci_exponent_le_five_sixths {n r : ℕ}
     (hn : 3 ≤ n) (hr1 : 2 ≤ r) (hr2 : r + 1 ≤ n) :
     (Nat.choose (n + 2) 2 : ℝ) / ((2 : ℝ) ^ (r - 1) * (Nat.choose (n + 1) r : ℝ)) ≤ 5 / 6 := by
@@ -120,9 +120,9 @@ theorem all_quadric_ci_exponent_le_five_sixths {n r : ℕ}
   simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] at hcast ⊢
   linarith
 
-/-! ## 2. Théorème `W24-R2` : courbes hyperelliptiques de genre `g ≥ 1` -/
+/-! ## 2. Theorem `W24-R2`: hyperelliptic curves of genus `g ≥ 1` -/
 
-/-- Pour toute courbe hyperelliptique de genre `g ≥ 1`, `(2g + 3) / (4g + 2) ≤ 5/6 < 1`. -/
+/-- For every hyperelliptic curve of genus `g ≥ 1`, `(2g + 3) / (4g + 2) ≤ 5/6 < 1`. -/
 theorem hyperelliptic_family_exponent_le_five_sixths {g : ℕ} (hg : 1 ≤ g) :
     ((2 * g + 3 : ℕ) : ℝ) / ((4 * g + 2 : ℕ) : ℝ) ≤ 5 / 6 := by
   have hden_pos : (0 : ℝ) < ((4 * g + 2 : ℕ) : ℝ) := by positivity
@@ -131,12 +131,12 @@ theorem hyperelliptic_family_exponent_le_five_sixths {g : ℕ} (hg : 1 ≤ g) :
   push_cast
   linarith
 
-/-- Égalité exacte `5/6` en genre `g = 1` (courbe elliptique hyperelliptique). -/
+/-- Exact equality `5/6` at genus `g = 1` (hyperelliptic elliptic curve). -/
 theorem hyperelliptic_g1_exponent_exact :
     ((2 * 1 + 3 : ℕ) : ℝ) / ((4 * 1 + 2 : ℕ) : ℝ) = 5 / 6 := by
   norm_num
 
-/-- Inégalité stricte `< 5/6` pour toute courbe hyperelliptique de genre `g ≥ 2` (unicité de `g = 1`). -/
+/-- Strict inequality `< 5/6` for every hyperelliptic curve of genus `g ≥ 2` (uniqueness of `g = 1`). -/
 theorem hyperelliptic_family_exponent_lt_of_gt_one {g : ℕ} (hg : 2 ≤ g) :
     ((2 * g + 3 : ℕ) : ℝ) / ((4 * g + 2 : ℕ) : ℝ) < 5 / 6 := by
   have hden : (0 : ℝ) < ((4 * g + 2 : ℕ) : ℝ) := by positivity
@@ -145,7 +145,7 @@ theorem hyperelliptic_family_exponent_lt_of_gt_one {g : ℕ} (hg : 2 ≤ g) :
   push_cast
   linarith
 
-/-! ## 3. Théorème `W24-R3` : identité exacte `Wflat (q₁ * q₂ * q₃ * q₄) = 1` sur `C₄` -/
+/-! ## 3. Theorem `W24-R3`: exact identity `Wflat (q₁ * q₂ * q₃ * q₄) = 1` on `C₄` -/
 
 private lemma prod_primes_ne_w24 {a b c d : ℕ} (ha : a.Prime) (_hb : b.Prime)
     (hc : c.Prime) (hd : d.Prime) (hac : a ≠ c) (had : a ≠ d) : a * b ≠ c * d := by
@@ -364,9 +364,9 @@ private lemma quadriprime_divisors_lt_sqrt_iff {q₁ q₂ q₃ q₄ : ℕ}
       have hn : n = (q₂ * q₃) * (q₁ * q₄) := by rw [hn_def]; ring
       rw [hn]; exact hlt_sq_of (Nat.mul_pos hq2.pos hq3.pos) hlt
 
-/-- Sur tout quadri-premier sans facteur carré `n = q₁ * q₂ * q₃ * q₄` avec `q₁ < q₂ < q₃ < q₄ < q₁ q₂ q₃`
-(automatique dans `ℛ_z` pour `u < 6`), l'ensemble `{d ∣ n : d² < n}` comporte exactement `1` diviseur
-de degré `0`, `4` premiers et `3` paires, d'où `∑ μ(d) = 1 - 4 + 3 = 0` et **`Wflat n = 1`**. -/
+/-- On every squarefree quadriprime `n = q₁ * q₂ * q₃ * q₄` with `q₁ < q₂ < q₃ < q₄ < q₁ q₂ q₃`
+(automatic in `ℛ_z` for `u < 6`), the set `{d ∣ n : d² < n}` has exactly `1` divisor
+of degree `0`, `4` primes, and `3` pairs, hence `∑ μ(d) = 1 - 4 + 3 = 0` and **`Wflat n = 1`**. -/
 theorem Wflat_quadriprime {q₁ q₂ q₃ q₄ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime) (hq4 : q₄.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (h34 : q₃ < q₄) (hbal4 : q₄ < q₁ * q₂ * q₃) :

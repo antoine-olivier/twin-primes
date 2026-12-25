@@ -3,20 +3,20 @@ import TwinPrimes.SignedSumReduction.PublishedInstances
 import TwinPrimes.SignedSumReduction.Lambda2
 
 /-!
-# Réduction optimale `W_flat` annulant les tri-premiers sans carré de `C₃` (vague W19-S4, résultat `W19-R1`)
+# Optimal `W_flat` Reduction Cancelling Squarefree Triprimes in `C₃` (Wave W19-S4, Result `W19-R1`)
 
-Extension de `TwinPrimes.SignedSumReduction.SignedSum`, `TwinPrimes.SignedSumReduction.PublishedInstances` et `TwinPrimes.SignedSumReduction.Lambda2` :
-* Définition de `Wflat(n) = 1 + (1/2) ∑_{d ∣ n, d² < n} μ(d)` et `SWflat(u, x)`.
-* Identités algébriques exactes sans logarithme ni coupure `p < x / (log x)³` :
-  - `Wflat q = 3/2` pour tout premier `q` ;
-  - `Wflat (q₁ * q₂) = 1` pour tout semi-premier sans carré `q₁ < q₂` ;
-  - `Wflat (q₁ * q₂ * q₃) = 0` pour tout tri-premier sans carré `q₁ q₂ q₃` (premiers distincts,
-    équilibré) de `sifted u x` (`u < 4`) ; les éléments de `C₃` à facteur répété (`45 = 3² · 5`)
-    ne sont pas annulés et relèvent du terme d'erreur non sans-carré.
-* Minoration exacte `SWflat_lower_bound` (erreur `o(Π₂)` provenant uniquement des non sans-carré).
-* Théorème abstrait `twin_primes_of_Wflat_hypotheses` et instance Lichtman `u = 3,99`
-  `twin_primes_of_Lichtman_Wflat_bound` (`δ = 0,571610`, annulation `CM-1+` abaissée de
-  `78,47 %` (`Λ₂`) à `73,91 %`, sans aucun artéfact `W_c`).
+Extension of `TwinPrimes.SignedSumReduction.SignedSum`, `TwinPrimes.SignedSumReduction.PublishedInstances`, and `TwinPrimes.SignedSumReduction.Lambda2`:
+* Definition of `Wflat(n) = 1 + (1/2) ∑_{d ∣ n, d² < n} μ(d)` and `SWflat(u, x)`.
+* Exact algebraic identities with no logarithms and no cutoff `p < x / (log x)³`:
+  - `Wflat q = 3/2` for every prime `q`;
+  - `Wflat (q₁ * q₂) = 1` for every squarefree semiprime `q₁ < q₂`;
+  - `Wflat (q₁ * q₂ * q₃) = 0` for every squarefree triprime `q₁ q₂ q₃` (distinct primes,
+    balanced) in `sifted u x` (`u < 4`); elements of `C₃` with repeated factors (`45 = 3² · 5`)
+    are not cancelled and belong to the non-squarefree error term.
+* Exact lower bound `SWflat_lower_bound` (error `o(Π₂)` coming solely from non-squarefree terms).
+* Abstract theorem `twin_primes_of_Wflat_hypotheses` and Lichtman instance `u = 3.99`
+  `twin_primes_of_Lichtman_Wflat_bound` (`δ = 0.571610`, lowering the `CM-1+` cancellation
+  threshold from `78.47 %` (`Λ₂`) to `73.91 %`, with no `W_c` artifact).
 
 @domain WFlatWeights
 @role wflat-weight-reduction
@@ -32,20 +32,20 @@ namespace TwinSp
 
 noncomputable section
 
-/-- Poids plat annulant les tri-premiers sans carré équilibrés de `C₃` : `Wflat(n) = 1 + (1/2) ∑_{d ∣ n, d² < n} μ(d)`. -/
+/-- Flat weight cancelling balanced squarefree triprimes in `C₃`: `Wflat(n) = 1 + (1/2) ∑_{d ∣ n, d² < n} μ(d)`. -/
 def Wflat (n : ℕ) : ℝ :=
   1 + (1 / 2 : ℝ) * ∑ d ∈ n.divisors.filter (fun d => d * d < n),
     (ArithmeticFunction.moebius d : ℝ)
 
-/-- Somme pondérée `S_{W_flat}(u, x) = ∑_{p ∈ sifted u x} λ(p+2) Wflat(p+2)`. -/
+/-- Weighted sum `S_{W_flat}(u, x) = ∑_{p ∈ sifted u x} λ(p+2) Wflat(p+2)`. -/
 def SWflat (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, lam (p + 2) * Wflat (p + 2)
 
-/-- Hypothèse `HSWflat` : `limsup SWflat(u, x) / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSWflat`: `limsup SWflat(u, x) / Π₂(K, x) ≤ δ`. -/
 def HSWflat (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SWflat u x ≤ (δ + ε) * Pi2 K x
 
-/-! ## Identités algébriques exactes sur `Wflat` -/
+/-! ## Exact algebraic identities on `Wflat` -/
 
 theorem Wflat_prime {q : ℕ} (hq : q.Prime) : Wflat q = 3 / 2 := by
   unfold Wflat
@@ -147,7 +147,7 @@ theorem Wflat_triprime {q₁ q₂ q₃ : ℕ} (hq1 : q₁.Prime) (hq2 : q₂.Pri
       ArithmeticFunction.moebius_apply_prime hq3]
   norm_num
 
-/-! ## Bornes auxiliaires sur `sifted u x` pour `u ∈ (5/2, 4)` -/
+/-! ## Auxiliary bounds on `sifted u x` for `u ∈ (5/2, 4)` -/
 
 private lemma card_divisors_le_two_pow_cf (n : ℕ) (hn : n ≠ 0) :
     n.divisors.card ≤ 2 ^ (ArithmeticFunction.cardFactors n) := by
@@ -299,7 +299,7 @@ private lemma primeFactorsList_eq_three_sqfree {n : ℕ} (hsq : Squarefree n)
     exact ⟨q₁, q₂, q₃, hq1, hq2, hq3, h12, h13, h23, hprod⟩
   · simp [hL] at hcf
 
-/-- Identité ponctuelle exacte sur tout élément sans carré de `sifted u x` (dès que `x + 2 < x^(4/u)`). -/
+/-- Exact pointwise identity on every squarefree element of `sifted u x` (once `x + 2 < x^(4/u)`). -/
 private lemma Wflat_pointwise_exact {u : ℝ} (hu0 : 0 < u) (hu4 : u < 4) :
     ∀ᶠ x : ℕ in atTop, ∀ p ∈ sifted u x, Squarefree (p + 2) →
       lam (p + 2) * Wflat (p + 2) =
@@ -317,13 +317,13 @@ private lemma Wflat_pointwise_exact {u : ℝ} (hu0 : 0 < u) (hu4 : u < 4) :
       ArithmeticFunction.cardFactors (p + 2) = 2 ∨
       ArithmeticFunction.cardFactors (p + 2) = 3 := by omega
   rcases hcase with h1 | h2 | h3
-  · -- Ω = 1 : premier
+  · -- Ω = 1: prime
     have hp2p : (p + 2).Prime := ArithmeticFunction.cardFactors_eq_one_iff_prime.mp h1
     have hlam : lam (p + 2) = -1 := by rw [lam_eq]; simp [h1]
     simp only [hp2p, ↓reduceIte]
     rw [hlam, Wflat_prime hp2p]
     norm_num
-  · -- Ω = 2 : semi-premier sans carré
+  · -- Ω = 2: squarefree semiprime
     rcases primeFactorsList_eq_two_sqfree hsq h2 with ⟨q₁, q₂, hq1, hq2, hlt, hprod⟩
     have hnotp : ¬ (p + 2).Prime := by
       rw [← ArithmeticFunction.cardFactors_eq_one_iff_prime]; omega
@@ -332,7 +332,7 @@ private lemma Wflat_pointwise_exact {u : ℝ} (hu0 : 0 < u) (hu4 : u < 4) :
     have hlam : lam (p + 2) = 1 := by rw [lam_eq]; simp [hneven]
     rw [hlam, hprod, Wflat_semiprime hq1 hq2 hlt]
     norm_num
-  · -- Ω = 3 : tri-premier sans carré avec qᵢ ≥ x^(1/u) et q₁ q₂ q₃ ≤ x + 2 < x^(4/u)
+  · -- Ω = 3: squarefree triprime with qᵢ ≥ x^(1/u) and q₁ q₂ q₃ ≤ x + 2 < x^(4/u)
     rcases primeFactorsList_eq_three_sqfree hsq h3 with
       ⟨q₁, q₂, q₃, hq1, hq2, hq3, h12, h13, h23, hprod⟩
     have hnotp : ¬ (p + 2).Prime := by
@@ -646,7 +646,7 @@ private lemma Npos_lb' {K u η : ℝ} (hu0 : 0 < u) (hu1 : 5 / 2 < u) (hu2 : u �
   rw [hL]
   linarith
 
-/-! ## Théorèmes principaux `W19-R1` (`W_flat`) -/
+/-! ## Main theorems `W19-R1` (`W_flat`) -/
 
 theorem twin_primes_of_Wflat_hypotheses
     (K : ℝ) (hK : 0 < K) (u κ δ I : ℝ) (hu1 : 5 / 2 < u) (hu2 : u < 4)
@@ -674,8 +674,8 @@ theorem twin_primes_of_Wflat_hypotheses
     nlinarith
   linarith
 
-/-- **Instance Lichtman `W_flat` (u = 3,99, κ = 3,36448, δ = 0,571610).**
-Abaisse le seuil d'annulation `CM-1+` de `78,47 %` (`Λ₂`) à `73,91 %` (zéro artéfact `W_c`). -/
+/-- **Lichtman `W_flat` instance (u = 3.99, κ = 3.36448, δ = 0.571610).**
+Lowers the `CM-1+` cancellation threshold from `78.47 %` (`Λ₂`) to `73.91 %` (no `W_c` artifact). -/
 theorem twin_primes_of_Lichtman_Wflat_bound
     (K : ℝ) (hK : 0 < K)
     (hBFI : HBFI K) (hPasc : HPasc K (399 / 100))

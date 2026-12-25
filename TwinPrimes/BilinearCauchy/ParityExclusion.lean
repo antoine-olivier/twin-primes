@@ -1,29 +1,29 @@
 import TwinPrimes.BilinearCauchy.CauchyHardCore
 
 /-!
-# Vague W42–W43 : Exclusion formelle de l'adversaire de parité global `CM-1-GLOBAL` (`s = +1`, `c > 0`), bornes par tranche `Δ_k ≤ 2E / r^k` & Loi de conservation de dilution radiale
+# Wave W42–W43: Formal Exclusion of the Global Parity Adversary `CM-1-GLOBAL` (`s = +1`, `c > 0`), Slice Bounds `Δ_k ≤ 2E / r^k` & Radial Dilution Conservation Law
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`).
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`).
 
-1. **`W43-R1` (`global_parity_excess_le_two_mul_err` & `radial_slice_excess_bound`)** :
-   - Pour toute suite d'écarts de parité non négatifs `Δ : ℕ → ℝ` (`Δ k ≥ 0`) sur les tranches
-     `k = Ω_{≤Z}(p + 2)` et tout rayon `r > 0`, si `F_adv - F_real = ∑_{k ≤ d} Δ k * r ^ k` et si
-     `|F_real - M| ≤ E` et `|F_adv - M| ≤ E`, alors :
-     - `∑_{k ≤ d} Δ k * r ^ k ≤ 2 * E` ;
-     - pour chaque tranche `k ≤ d`, `Δ k ≤ 2 * E / r ^ k`.
+1. **`W43-R1` (`global_parity_excess_le_two_mul_err` & `radial_slice_excess_bound`)**:
+   - For any sequence of nonnegative parity discrepancies `Δ : ℕ → ℝ` (`Δ k ≥ 0`) on the slices
+     `k = Ω_{≤Z}(p + 2)` and any radius `r > 0`, if `F_adv - F_real = ∑_{k ≤ d} Δ k * r ^ k` and
+     `|F_real - M| ≤ E` and `|F_adv - M| ≤ E`, then:
+     - `∑_{k ≤ d} Δ k * r ^ k ≤ 2 * E`;
+     - for each slice `k ≤ d`, `Δ k ≤ 2 * E / r ^ k`.
 
-2. **`W43-R2` (`asymptotic_exclusion_of_global_parity_adversary`)** :
-   - Dès que `F_real - M = o(π)` et `F_adv - M = o(π)` (`∀ ε > 0`, exposant `c > 0` quelconque,
-     strictement sous l'exposant `1/2 - ε` de Lichtman `2611.28392v1`), aucun adversaire de parité
-     global vérifiant `∑_{k ≤ d x} Δ x k ≥ c₀ * π x` (`c₀ > 0`, `π x > 0` ultimement) ne peut exister.
-   - Par conséquent, tout adversaire de parité compatible avec un contrôle `o(π)` en `s = +1` est
-     forcé de concentrer sa masse résiduelle à `o(π)` (en particulier sur la tranche `k = 0` de taille `Π₂`).
+2. **`W43-R2` (`asymptotic_exclusion_of_global_parity_adversary`)**:
+   - Whenever `F_real - M = o(π)` and `F_adv - M = o(π)` (`∀ ε > 0`, any exponent `c > 0`,
+     strictly below Lichtman's `1/2 - ε` exponent `2611.28392v1`), no global parity adversary
+     satisfying `∑_{k ≤ d x} Δ x k ≥ c₀ * π x` (`c₀ > 0`, `π x > 0` eventually) can exist.
+   - Consequently, any parity adversary compatible with an `o(π)` bound at `s = +1` is
+     forced to concentrate its residual mass at `o(π)` (in particular on the `k = 0` slice of size `Π₂`).
 
-3. **`W43-R3` (`radial_dilution_conservation`)** :
-   - Loi de conservation exacte pour la dilution radiale sur `|s| = r ∈ (0, 1]` :
-     si la masse biaisée vaut `M_r = N₀ * L ^ r` (`N₀ ≠ 0`, `L > 0`, `E ≠ 0`), le rapport signal/erreur
-     `(Δ₀ / M_r) / (E / M_r)` vaut `Δ₀ / E` (indépendant de `r` et `L`), confirmant que le rayon `r < 1`
-     supprime le pôle prétentieux `s = 1` sans abaisser l'exposant absolu requis `c_abs = (1 - r) + c_rel > 1`.
+3. **`W43-R3` (`radial_dilution_conservation`)**:
+   - Exact conservation law for radial dilution on `|s| = r ∈ (0, 1]`:
+     if the biased mass equals `M_r = N₀ * L ^ r` (`N₀ ≠ 0`, `L > 0`, `E ≠ 0`), the signal-to-error ratio
+     `(Δ₀ / M_r) / (E / M_r)` equals `Δ₀ / E` (independent of `r` and `L`), confirming that radius `r < 1`
+     removes the pretentious pole `s = 1` without lowering the required absolute exponent `c_abs = (1 - r) + c_rel > 1`.
 
 @domain BilinearCauchy
 @role global-parity-adversary-exclusion
@@ -39,11 +39,11 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W43-R1` : Borne radiale sur les écarts de parité non négatifs `Δ_k ≥ 0` -/
+/-! ## 1. `W43-R1`: Radial bound on nonnegative parity discrepancies `Δ_k ≥ 0` -/
 
-/-- **Théorème `W43-R1a` (Borne sur la somme radiale des écarts de parité)** :
-si `F_adv - F_real = ∑_{k ≤ d} Δ k * r ^ k` avec `|F_real - M| ≤ E` et `|F_adv - M| ≤ E`,
-alors `∑_{k ≤ d} Δ k * r ^ k ≤ 2 * E`. -/
+/-- **Theorem `W43-R1a` (Bound on the radial sum of parity discrepancies)**:
+if `F_adv - F_real = ∑_{k ≤ d} Δ k * r ^ k` with `|F_real - M| ≤ E` and `|F_adv - M| ≤ E`,
+then `∑_{k ≤ d} Δ k * r ^ k ≤ 2 * E`. -/
 theorem global_parity_excess_le_two_mul_err
     (F_real F_adv M E r : ℝ) (d : ℕ) (Δ : ℕ → ℝ)
     (hdiff : F_adv - F_real = ∑ k ∈ Finset.range (d + 1), Δ k * r ^ k)
@@ -54,8 +54,8 @@ theorem global_parity_excess_le_two_mul_err
   have h2 : -E ≤ F_real - M := (abs_le.mp hreal).1
   linarith
 
-/-- **Théorème `W43-R1b` (Borne individuelle par tranche `Δ k ≤ 2 * E / r ^ k`)** :
-si `Δ j ≥ 0` pour tout `j ≤ d` et `r > 0`, chaque tranche `k ≤ d` vérifie `Δ k ≤ 2 * E / r ^ k`. -/
+/-- **Theorem `W43-R1b` (Individual slice bound `Δ k ≤ 2 * E / r ^ k`)**:
+if `Δ j ≥ 0` for all `j ≤ d` and `r > 0`, each slice `k ≤ d` satisfies `Δ k ≤ 2 * E / r ^ k`. -/
 theorem radial_slice_excess_bound
     (F_real F_adv M E r : ℝ) (hr : 0 < r) (d k : ℕ) (hk : k ≤ d) (Δ : ℕ → ℝ)
     (hΔ : ∀ j ∈ Finset.range (d + 1), 0 ≤ Δ j)
@@ -71,11 +71,11 @@ theorem radial_slice_excess_bound
   rw [le_div_iff₀ hrk]
   linarith
 
-/-! ## 2. `W43-R2` : Exclusion asymptotique de `CM-1-GLOBAL` dès `o(π(X))` (`c > 0`) -/
+/-! ## 2. `W43-R2`: Asymptotic exclusion of `CM-1-GLOBAL` as soon as `o(π(X))` (`c > 0`) -/
 
-/-- **Théorème `W43-R2` (Exclusion asymptotique de tout adversaire de parité global `CM-1-GLOBAL`)** :
-dès que `|F_real x - M x| = o(π x)` et `|F_adv x - M x| = o(π x)` en `s = +1` (où `F_adv x - F_real x = ∑_{k ≤ d x} Δ x k`),
-il est impossible que `∑_{k ≤ d x} Δ x k ≥ c₀ * π x` ultimement pour une constante `c₀ > 0`. -/
+/-- **Theorem `W43-R2` (Asymptotic exclusion of any global parity adversary `CM-1-GLOBAL`)**:
+whenever `|F_real x - M x| = o(π x)` and `|F_adv x - M x| = o(π x)` at `s = +1` (where `F_adv x - F_real x = ∑_{k ≤ d x} Δ x k`),
+it is impossible that `∑_{k ≤ d x} Δ x k ≥ c₀ * π x` eventually for a constant `c₀ > 0`. -/
 theorem asymptotic_exclusion_of_global_parity_adversary
     (F_real F_adv M π : ℕ → ℝ) (d : ℕ → ℕ) (Δ : ℕ → ℕ → ℝ) (c₀ : ℝ) (hc₀ : 0 < c₀)
     (hπ_pos : ∀ᶠ x : ℕ in atTop, 0 < π x)
@@ -94,11 +94,11 @@ theorem asymptotic_exclusion_of_global_parity_adversary
   simp only [one_pow, mul_one] at hbound
   nlinarith
 
-/-! ## 3. `W43-R3` : Loi de conservation de dilution radiale (`|s| = r`) -/
+/-! ## 3. `W43-R3`: Radial dilution conservation law (`|s| = r`) -/
 
-/-- **Lemme `W43-R3` (Loi de conservation de dilution radiale)** :
-pour toute masse biaisée `M_r = N₀ * L ^ r` (`N₀ ≠ 0`, `L > 0`, `E ≠ 0`), le rapport signal/erreur
-`(Δ₀ / M_r) / (E / M_r)` vaut `Δ₀ / E`, indépendant du rayon `r` et de l'échelle `L`. -/
+/-- **Lemma `W43-R3` (Radial dilution conservation law)**:
+for any biased mass `M_r = N₀ * L ^ r` (`N₀ ≠ 0`, `L > 0`, `E ≠ 0`), the signal-to-error ratio
+`(Δ₀ / M_r) / (E / M_r)` equals `Δ₀ / E`, independent of the radius `r` and the scale `L`. -/
 theorem radial_dilution_conservation
     (Δ₀ E N₀ L r : ℝ) (hN₀ : N₀ ≠ 0) (hL : 0 < L) (hE : E ≠ 0) :
     (Δ₀ / (N₀ * Real.rpow L r)) / (E / (N₀ * Real.rpow L r)) = Δ₀ / E := by

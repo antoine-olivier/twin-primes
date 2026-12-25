@@ -1,17 +1,17 @@
 import TwinPrimes.AlgebraicGeometry.HypersurfaceCeiling
 
 /-!
-# Vague W27 : Théorème complet de Benoist–Hilbert en codimension 2 (`r = 2`, degrés arbitraires `(n; d₁, d₂)`)
+# Wave W27: Full Benoist–Hilbert Theorem in Codimension 2 (`r = 2`, arbitrary degrees `(n; d₁, d₂)`)
 
-Preuve formelle (`0 sorry`, axiomes standard uniquement) du plafond universel **`≤ 5/6 < 1`**
-pour **toute** intersection complète lisse non-rationnelle `X = V(F₁, F₂) ⊂ ℙⁿ` de codimension 2
-(`n ≥ 3`, `2 ≤ d₁ ≤ d₂`, `n + 1 ≤ d₁ + d₂`) avec la vraie dimension de Hilbert quotient :
+Formal proof (`0 sorry`, standard axioms only) of the universal ceiling **`≤ 5/6 < 1`**
+for **every** smooth non-rational complete intersection `X = V(F₁, F₂) ⊂ ℙⁿ` of codimension 2
+(`n ≥ 3`, `2 ≤ d₁ ≤ d₂`, `n + 1 ≤ d₁ + d₂`) with the exact quotient Hilbert dimension:
 * `h3_dup k a b = h_k(a, a, b) = ∑_{j=0}^k (j + 1) * a^j * b^{k - j}`.
-* **Ratio 1 (`F₁`)** : `Nat.choose (n + d₁) d₁ / (d₂ * h_{n-1}(d₁ - 1, d₁ - 1, d₂ - 1)) ≤ 5/6`,
-  avec inégalité **stricte** `< 5/6` dès que `(n, d₁, d₂) ≠ (3, 2, 2)`.
-* **Ratio 2 (`F₂` modulo `(F₁)`)** :
+* **Ratio 1 (`F₁`)**: `Nat.choose (n + d₁) d₁ / (d₂ * h_{n-1}(d₁ - 1, d₁ - 1, d₂ - 1)) ≤ 5/6`,
+  with **strict** inequality `< 5/6` whenever `(n, d₁, d₂) ≠ (3, 2, 2)`.
+* **Ratio 2 (`F₂` modulo `(F₁)`)**:
   `(Nat.choose (n + d₂) d₂ - Nat.choose (n + d₂ - d₁) (d₂ - d₁)) / (d₁ * h_{n-1}(d₂ - 1, d₁ - 1, d₂ - 1)) < 5/6`
-  **strictement** pour tous `(n; d₁, d₂)` (dont `9/12 = 3/4` en `(3; 2, 2)`).
+  **strictly** for all `(n; d₁, d₂)` (including `9/12 = 3/4` at `(3; 2, 2)`).
 
 @domain AlgebraicGeometry
 @role codim2-hilbert-ceiling
@@ -23,19 +23,19 @@ pour **toute** intersection complète lisse non-rationnelle `X = V(F₁, F₂) �
 
 namespace TwinSp
 
-/-- Somme homogène complète à 3 variables avec une répétition :
+/-- Complete homogeneous symmetric sum in 3 variables with one repeated argument:
 `h_k(a, a, b) = ∑_{j=0}^k (j + 1) * a^j * b^{k - j}`. -/
 def h3_dup (k a b : ℕ) : ℕ :=
   ∑ j ∈ Finset.range (k + 1), (j + 1) * a ^ j * b ^ (k - j)
 
-/-- Monotonie de `h3_dup` en `b`. -/
+/-- Monotonicity of `h3_dup` in `b`. -/
 lemma h3_dup_mono_right {k a b₁ b₂ : ℕ} (hb : b₁ ≤ b₂) :
     h3_dup k a b₁ ≤ h3_dup k a b₂ := by
   unfold h3_dup
   refine Finset.sum_le_sum fun j _ => ?_
   exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hb _)
 
-/-- Valeur diagonale `h3_dup k a a = ((k + 1) * (k + 2) / 2) * a^k`. -/
+/-- Diagonal value `h3_dup k a a = ((k + 1) * (k + 2) / 2) * a^k`. -/
 lemma two_mul_h3_dup_diag (k a : ℕ) :
     2 * h3_dup k a a = (k + 1) * (k + 2) * a ^ k := by
   unfold h3_dup
@@ -56,7 +56,7 @@ lemma two_mul_h3_dup_diag (k a : ℕ) :
       = (2 * ∑ j ∈ Finset.range (k + 1), (j + 1)) * a ^ k := by ring
     _ = (k + 1) * (k + 2) * a ^ k := by rw [hsum]
 
-/-- Identité exacte `h3_dup k 1 2 + k + 3 = 2^(k + 2)`. -/
+/-- Exact identity `h3_dup k 1 2 + k + 3 = 2^(k + 2)`. -/
 lemma h3_dup_one_two (k : ℕ) :
     h3_dup k 1 2 + k + 3 = 2 ^ (k + 2) := by
   unfold h3_dup
@@ -81,7 +81,7 @@ lemma h3_dup_one_two (k : ℕ) :
       rw [show m + 1 + 2 = (m + 2) + 1 by omega, pow_succ]; ring
     linarith
 
-/-- Pour tout `n ≥ 3`, `(n + 2) * (n + 1) < 5 * (2^(n + 1) - n - 2)`. -/
+/-- For all `n ≥ 3`, `(n + 2) * (n + 1) < 5 * (2^(n + 1) - n - 2)`. -/
 lemma quad_lt_five_pow2 {n : ℕ} (hn : 3 ≤ n) :
     (n + 2) * (n + 1) + 5 * (n + 2) < 5 * 2 ^ (n + 1) := by
   induction n, hn using Nat.le_induction with
@@ -91,12 +91,12 @@ lemma quad_lt_five_pow2 {n : ℕ} (hn : 3 ≤ n) :
     rw [hpow]
     nlinarith
 
-/-- Identité télescopique de Pascal :
+/-- Telescoping Pascal identity:
 `Nat.choose (n + d₂) d₂ - Nat.choose (n + d₂ - d₁) (d₂ - d₁) ≤ d₁ * Nat.choose (n - 1 + d₂) d₂`. -/
 lemma hilbert_diff_le_mul_choose {n d₁ d₂ : ℕ} (hn : 1 ≤ n) (hd : d₁ ≤ d₂) :
     Nat.choose (n + d₂) d₂ - Nat.choose (n + d₂ - d₁) (d₂ - d₁) ≤
       d₁ * Nat.choose (n - 1 + d₂) d₂ := by
-  -- Réécriture en `Nat.choose (n + d₂) n - Nat.choose (n + d₂ - d₁) n`
+  -- Rewrite as `Nat.choose (n + d₂) n - Nat.choose (n + d₂ - d₁) n`
   have hs1 : Nat.choose (n + d₂) d₂ = Nat.choose (n + d₂) n := by
     rw [Nat.choose_symm_add]
   have hs2 : Nat.choose (n + d₂ - d₁) (d₂ - d₁) = Nat.choose (n + d₂ - d₁) n := by
@@ -106,13 +106,13 @@ lemma hilbert_diff_le_mul_choose {n d₁ d₂ : ℕ} (hn : 1 ≤ n) (hd : d₁ �
     rw [Nat.choose_symm_add]
   rw [hs1, hs2, hs3]
   clear hs1 hs2 hs3
-  -- Récurrence sur `d₁` avec `d₁ ≤ d₂`
+  -- Induction on `d₁` with `d₁ ≤ d₂`
   induction d₁ with
   | zero => simp
   | succ k ih =>
     have hk : k ≤ d₂ := by omega
     have hih := ih hk
-    -- Pas de Pascal : C(n + d₂ - k, n) = C(n + d₂ - k - 1, n - 1) + C(n + d₂ - k - 1, n)
+    -- Pascal's rule: C(n + d₂ - k, n) = C(n + d₂ - k - 1, n - 1) + C(n + d₂ - k - 1, n)
     have hpas : Nat.choose (n + d₂ - k) n =
         Nat.choose (n + d₂ - (k + 1)) (n - 1) + Nat.choose (n + d₂ - (k + 1)) n := by
       have h1 : n + d₂ - k = (n + d₂ - (k + 1)) + 1 := by omega
@@ -135,7 +135,7 @@ lemma hilbert_diff_le_mul_choose {n d₁ d₂ : ℕ} (hn : 1 ≤ n) (hd : d₁ �
           Nat.add_le_add hih hmono
       _ = (k + 1) * Nat.choose (n - 1 + d₂) (n - 1) := by ring
 
-/-- Minoration stricte `n * b^(n-1) < h3_dup (n - 1) b a` dès que `n ≥ 2, a ≥ 1`. -/
+/-- Strict lower bound `n * b^(n-1) < h3_dup (n - 1) b a` whenever `n ≥ 2, a ≥ 1`. -/
 lemma mul_pow_lt_h3_dup {n a b : ℕ} (hn : 2 ≤ n) (ha : 1 ≤ a) :
     n * b ^ (n - 1) < h3_dup (n - 1) b a := by
   unfold h3_dup
@@ -156,15 +156,15 @@ lemma mul_pow_lt_h3_dup {n a b : ℕ} (hn : 2 ≤ n) (ha : 1 ≤ a) :
   have hapos : 0 < a ^ (n - 1) := Nat.pow_pos (by omega)
   linarith
 
-/-! ## Théorèmes principaux `W27-R1` (codimension `r = 2` générale) -/
+/-! ## Main Theorems `W27-R1` (general codimension `r = 2`) -/
 
-/-- **Ratio 1 (`F₁`)** : pour toute intersection complète lisse non-rationnelle `(n; d₁, d₂)`
+/-- **Ratio 1 (`F₁`)**: for every smooth non-rational complete intersection `(n; d₁, d₂)`
 (`n ≥ 3, 2 ≤ d₁ ≤ d₂, n + 1 ≤ d₁ + d₂`), `6 * C(n + d₁, d₁) ≤ 5 * d₂ * h_{n-1}(d₁-1, d₁-1, d₂-1)`. -/
 theorem benoist_r2_rho1_nat {n d₁ d₂ : ℕ}
     (hn : 3 ≤ n) (hd1 : 2 ≤ d₁) (hd12 : d₁ ≤ d₂) (hK : n + 1 ≤ d₁ + d₂) :
     6 * Nat.choose (n + d₁) d₁ ≤ 5 * (d₂ * h3_dup (n - 1) (d₁ - 1) (d₂ - 1)) := by
   by_cases h3 : 3 ≤ d₁
-  · -- Cas `d₁ ≥ 3` : on réutilise directement `W20-R2` (`hypersurface_family_exponent_nat`)
+  · -- Case `d₁ ≥ 3`: directly reuse `W20-R2` (`hypersurface_family_exponent_nat`)
     have hw20 := hypersurface_family_exponent_nat (show 2 ≤ n by omega) h3
     have hmono : h3_dup (n - 1) (d₁ - 1) (d₁ - 1) ≤ h3_dup (n - 1) (d₁ - 1) (d₂ - 1) :=
       h3_dup_mono_right (by omega)
@@ -200,7 +200,7 @@ theorem benoist_r2_rho1_nat {n d₁ d₂ : ℕ}
         ≤ 5 * (n + 1) * (d₁ - 1) ^ n := hw20
       _ = 5 * ((n + 1) * (d₁ - 1) ^ n) := by ring
       _ ≤ 5 * (d₂ * h3_dup (n - 1) (d₁ - 1) (d₂ - 1)) := Nat.mul_le_mul_left 5 hcmp
-  · -- Cas `d₁ = 2`
+  · -- Case `d₁ = 2`
     have hd1_eq : d₁ = 2 := by omega
     subst hd1_eq
     by_cases hd2_eq : d₂ = 2
@@ -232,8 +232,8 @@ theorem benoist_r2_rho1_nat {n d₁ d₂ : ℕ}
       have hval2 : h3_dup (n - 1) 1 2 + (n + 2) = 2 ^ (n + 1) := by omega
       linarith
 
-/-- **Ratio 2 (`F₂` modulo `(F₁)`)** : inégalité **strictement `< 5/6`** pour **toute**
-intersection complète lisse non-rationnelle `(n; d₁, d₂)` de codimension 2. -/
+/-- **Ratio 2 (`F₂` modulo `(F₁)`)**: **strict** inequality `< 5/6` for **every**
+smooth non-rational complete intersection `(n; d₁, d₂)` of codimension 2. -/
 theorem benoist_r2_rho2_lt_nat {n d₁ d₂ : ℕ}
     (hn : 3 ≤ n) (hd1 : 2 ≤ d₁) (hd12 : d₁ ≤ d₂) (hK : n + 1 ≤ d₁ + d₂) :
     6 * (Nat.choose (n + d₂) d₂ - Nat.choose (n + d₂ - d₁) (d₂ - d₁)) <
@@ -266,9 +266,9 @@ theorem benoist_r2_rho2_lt_nat {n d₁ d₂ : ℕ}
       linarith
     exact lt_of_le_of_lt (le_trans hstep1 hstep2) hstep3
 
-/-- **Forme rationnelle complète `W27-R1`** : pour toute intersection complète lisse
-non-rationnelle de codimension 2 dans `ℙⁿ` (`n ≥ 3, 2 ≤ d₁ ≤ d₂, n + 1 ≤ d₁ + d₂`),
-les deux ratios de Hilbert–Benoist vérifient `ρ₁ ≤ 5/6` et `ρ₂ < 5/6`. -/
+/-- **Complete rational form `W27-R1`**: for every smooth non-rational complete intersection
+of codimension 2 in `ℙⁿ` (`n ≥ 3, 2 ≤ d₁ ≤ d₂, n + 1 ≤ d₁ + d₂`),
+both Hilbert–Benoist ratios satisfy `ρ₁ ≤ 5/6` and `ρ₂ < 5/6`. -/
 theorem benoist_hilbert_codim2_le_five_sixths {n d₁ d₂ : ℕ}
     (hn : 3 ≤ n) (hd1 : 2 ≤ d₁) (hd12 : d₁ ≤ d₂) (hK : n + 1 ≤ d₁ + d₂) :
     ((Nat.choose (n + d₁) d₁ : ℚ) / (d₂ * h3_dup (n - 1) (d₁ - 1) (d₂ - 1)) ≤ 5 / 6) ∧

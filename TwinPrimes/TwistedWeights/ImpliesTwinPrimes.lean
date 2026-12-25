@@ -1,21 +1,21 @@
 import TwinPrimes.TwistedWeights.Quadratic
 
 /-!
-# Vague W26 : Théorème complet `F_twist ⟹ infinité de nombres premiers jumeaux` (sans `λ`, sans `HC3`)
+# Wave W26: Complete Theorem `F_twist ⟹ Infinitely Many Twin Primes` (without `λ`, without `HC3`)
 
-Connecte directement l'identité tordue `Ftwist` de `TwinPrimes.TwistedWeights.Quadratic` au théorème final d'infinité
-des nombres premiers jumeaux `∀ N : ℕ, ∃ p : ℕ, N < p ∧ p.Prime ∧ (p + 2).Prime` :
-1. **Identité de décomposition exacte** (pour tout `u`, tout `x`, toute fonction `χ : ℕ → ℝ` avec
-   `χ 1 = 1` et `χ q ∈ {-1, 0, 1}` pour tout premier `q`) :
+Directly connects the twisted identity `Ftwist` from `TwinPrimes.TwistedWeights.Quadratic` to the final theorem
+of infinitely many twin primes `∀ N : ℕ, ∃ p : ℕ, N < p ∧ p.Prime ∧ (p + 2).Prime`:
+1. **Exact decomposition identity** (for any `u`, any `x`, any function `χ : ℕ → ℝ` with
+   `χ 1 = 1` and `χ q ∈ {-1, 0, 1}` for every prime `q`):
    `Npos u x ≤ SFtwist χ u x + SFtwistBad χ u x + 3 * Tw u x`,
-   sans aucune erreur `o(Π₂)` de non sans-carré et **sans fonction de Liouville `λ`**.
-2. **Théorème abstrait `twin_primes_of_Ftwist_hypotheses`** :
-   Si `HBFI K`, `HPasc K u`, `HSFtwist χ K u δ_F`, `HSFtwistBad χ K u δ_bad` avec
-   `δ_F + δ_bad < Lbound u`, alors il existe une infinité de paires `(p, p + 2)` de premiers.
-3. **Instance `u = 3,99` (`twin_primes_of_Ftwist_bound`)** :
-   **Sans `HC3` ni `hI3num`** (contrairement à `TwinPrimes.WFlatWeights.Definition` et `TwinPrimes.WFlatWeights.SiegelCharacters`), tout budget
-   `δ_F + δ_bad ≤ 105917 / 100000` (`1,05917`, soit `+85,3 %` par rapport à `0,57161` de `W21-R1`)
-   implique, sous les autres hypothèses du théorème, une infinité de nombres premiers jumeaux.
+   with no non-squarefree `o(Π₂)` error and **without the Liouville function `λ`**.
+2. **Abstract theorem `twin_primes_of_Ftwist_hypotheses`**:
+   If `HBFI K`, `HPasc K u`, `HSFtwist χ K u δ_F`, `HSFtwistBad χ K u δ_bad` with
+   `δ_F + δ_bad < Lbound u`, then there exist infinitely many prime pairs `(p, p + 2)`.
+3. **Instance `u = 3.99` (`twin_primes_of_Ftwist_bound`)**:
+   **Without `HC3` or `hI3num`** (unlike `TwinPrimes.WFlatWeights.Definition` and `TwinPrimes.WFlatWeights.SiegelCharacters`), any budget
+   `δ_F + δ_bad ≤ 105917 / 100000` (`1.05917`, i.e., `+85.3 %` over `0.57161` from `W21-R1`)
+   implies, under the remaining hypotheses of the theorem, infinitely many twin primes.
 
 @domain TwistedWeights
 @role quadratic-twist-twin-prime-reduction
@@ -31,31 +31,31 @@ namespace TwinSp
 
 noncomputable section
 
-/-- Somme tordue `SFtwist χ u x = ∑_{p ∈ sifted u x} Ftwist χ (p + 2)`. -/
+/-- Twisted sum `SFtwist χ u x = ∑_{p ∈ sifted u x} Ftwist χ (p + 2)`. -/
 def SFtwist (χ : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, Ftwist χ (p + 2)
 
-/-- Somme d'erreur sur les composites de `sifted u x` :
+/-- Error sum over composites in `sifted u x`:
 `SFtwistBad χ u x = ∑_{p ∈ sifted u x, ¬(p+2).Prime} (1 - Ftwist χ (p + 2))`. -/
 def SFtwistBad (χ : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ (sifted u x).filter (fun p => ¬ (p + 2).Prime), (1 - Ftwist χ (p + 2))
 
-/-- Hypothèse `HSFtwist` : `limsup SFtwist χ u x / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSFtwist`: `limsup SFtwist χ u x / Π₂(K, x) ≤ δ`. -/
 def HSFtwist (χ : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist χ u x ≤ (δ + ε) * Pi2 K x
 
-/-- Hypothèse `HSFtwistBad` : `limsup SFtwistBad χ u x / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSFtwistBad`: `limsup SFtwistBad χ u x / Π₂(K, x) ≤ δ`. -/
 def HSFtwistBad (χ : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwistBad χ u x ≤ (δ + ε) * Pi2 K x
 
-/-- Sur un premier `q`, si `χ 1 = 1` et `χ q ∈ {-1, 0, 1}`, alors `1 - Ftwist χ q ≤ 3`. -/
+/-- On a prime `q`, if `χ 1 = 1` and `χ q ∈ {-1, 0, 1}`, then `1 - Ftwist χ q ≤ 3`. -/
 theorem one_sub_Ftwist_prime_le_of_three {χ : ℕ → ℝ} {q : ℕ} (hq : q.Prime)
     (hχ1 : χ 1 = 1) (hχq : χ q = -1 ∨ χ q = 0 ∨ χ q = 1) :
     1 - Ftwist χ q ≤ 3 := by
   rw [Ftwist_prime hq hχ1]
   rcases hχq with h | h | h <;> rw [h] <;> norm_num
 
-/-- **Inégalité combinatoire exacte** (sans erreur `o(Π₂)` et sans `λ`) :
+/-- **Exact combinatorial inequality** (no `o(Π₂)` error and no `λ`):
 `Npos u x ≤ SFtwist χ u x + SFtwistBad χ u x + 3 * Tw u x`. -/
 theorem Npos_le_SFtwist_add_bad_add_three_Tw {χ : ℕ → ℝ} (hχ1 : χ 1 = 1)
     (hχvals : ∀ q : ℕ, q.Prime → χ q = -1 ∨ χ q = 0 ∨ χ q = 1)
@@ -121,8 +121,8 @@ private lemma Npos_lb_w26 {K u η : ℝ} (hu0 : 0 < u) (hu1 : 5 / 2 < u) (hu2 : 
   rw [hL]
   linarith
 
-/-- **Théorème abstrait `W26-R1` (`Ftwist ⟹ infinité de premiers jumeaux`, sans `HC3` ni `λ`)** :
-Si `δ_F + δ_bad < Lbound u`, alors il existe une infinité de nombres premiers jumeaux. -/
+/-- **Abstract theorem `W26-R1` (`Ftwist ⟹ infinitely many twin primes`, no `HC3`, no `λ`)**:
+If `δ_F + δ_bad < Lbound u`, then there exist infinitely many twin primes. -/
 theorem twin_primes_of_Ftwist_hypotheses
     (χ : ℕ → ℝ) (hχ1 : χ 1 = 1)
     (hχvals : ∀ q : ℕ, q.Prime → χ q = -1 ∨ χ q = 0 ∨ χ q = 1)
@@ -146,9 +146,9 @@ theorem twin_primes_of_Ftwist_hypotheses
     simp only [m, η]; ring
   linarith
 
-/-- **Instance `W26-R1` (`u = 3,99`, budget `1,05917`, zéro `HC3`, zéro `hI3num`, zéro `λ`)** :
-Toute borne `HSFtwist` + `HSFtwistBad` de somme `≤ 105917 / 100000` (`+85,3 %` par rapport à
-`0,57161` de `W21-R1`) implique, sous les autres hypothèses du théorème, une infinité de nombres premiers jumeaux. -/
+/-- **Instance `W26-R1` (`u = 3.99`, budget `1.05917`, zero `HC3`, zero `hI3num`, zero `λ`)**:
+Any bound `HSFtwist` + `HSFtwistBad` summing to `≤ 105917 / 100000` (`+85.3 %` over
+`0.57161` from `W21-R1`) implies, under the remaining hypotheses of the theorem, infinitely many twin primes. -/
 theorem twin_primes_of_Ftwist_bound
     (χ : ℕ → ℝ) (hχ1 : χ 1 = 1)
     (hχvals : ∀ q : ℕ, q.Prime → χ q = -1 ∨ χ q = 0 ∨ χ q = 1)

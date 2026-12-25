@@ -2,50 +2,50 @@ import TwinPrimes.TwistedWeights.SexticEisenstein
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
-# Vague W40 : Réduction bilinéaire partielle `u* = 4,50` (`t_cut = 0,397 < 0,40`), Identité octique entière `Ftwist8Octic` en `ℤ[ζ₈]`, Noyau annulateur de Cauchy `(1 - s)^m`, Invariance de dilution `L02-04` & Plafond `B ≤ 2`
+# Wave W40: Partial Bilinear Reduction `u* = 4.50` (`t_cut = 0.397 < 0.40`), Integer Octic Identity `Ftwist8Octic` in `ℤ[ζ₈]`, Cauchy Annihilation Kernel `(1 - s)^m`, Dilution Invariance `L02-04` & Ceiling `B ≤ 2`
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`).
-Tous les théorèmes menant à `∀ N, ∃ p > N, p.Prime ∧ (p + 2).Prime` sont des **réductions conditionnelles**
-aux hypothèses analytiques explicites (`hN`, `hLoss`, `heasy`, `hhard`, `hF`, `hBad`, `hCauchy`, `hM₀`) ;
-les chiffres marqués `(numérique, non formalisé)` proviennent de quadratures numériques externes non formalisées en Lean.
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`).
+All theorems leading to `∀ N, ∃ p > N, p.Prime ∧ (p + 2).Prime` are **conditional reductions**
+to explicit analytic hypotheses (`hN`, `hLoss`, `heasy`, `hhard`, `hF`, `hBad`, `hCauchy`, `hM₀`);
+numbers marked `(numerical, unformalized)` come from external numerical quadratures not formalized in Lean.
 
-1. **`W40-R1` (Réduction bilinéaire partielle renforcée en `u* = 9/2 = 4,50`)** :
-   - Borne logarithmique exacte `168915 / 100000 ≤ Lbound4 (9 / 2)` et `2 * log (603 / 397) < 8365 / 10000`.
-   - `twin_primes_of_partial_bilinear_Wflat2_u450` : en déplaçant `Wflat2` de `u = 4,30` (`W33-R2`) à `u* = 4,50`
-     sous `hN` (`Δ = 127/1000`), `hLoss` (`δ_loss ≤ 97950/100000`), `heasy` et `hhard`, la coupure du cœur dur
-     descend strictement sous `2/5 = 0,40` jusqu'à **`t_cut = 397/1000 = 0,397`** (`2 * log(603/397)` abandonné
-     au pire adversaire `CM-1+`), avec une marge au-dessus de `2 * log(3/2)` multipliée par `3,82×` en quadrature
-     GL64 découpée au kink `t₁ = 0,25` (`4,90×` conservateur `Δ = 127/1000` ; `3,56×` MC `L09` ; numérique, non formalisé).
+1. **`W40-R1` (Strengthened partial bilinear reduction at `u* = 9/2 = 4.50`)**:
+   - Exact logarithmic bound `168915 / 100000 ≤ Lbound4 (9 / 2)` and `2 * log (603 / 397) < 8365 / 10000`.
+   - `twin_primes_of_partial_bilinear_Wflat2_u450`: moving `Wflat2` from `u = 4.30` (`W33-R2`) to `u* = 4.50`
+     under `hN` (`Δ = 127/1000`), `hLoss` (`δ_loss ≤ 97950/100000`), `heasy`, and `hhard`, the hard-core cutoff
+     drops strictly below `2/5 = 0.40` down to **`t_cut = 397/1000 = 0.397`** (`2 * log(603/397)` conceded
+     to the worst-case adversary `CM-1+`), with margin above `2 * log(3/2)` multiplied by `3.82×` under
+     GL64 quadrature split at the kink `t₁ = 0.25` (`4.90×` conservative `Δ = 127/1000`; `3.56×` MC `L09`; numerical, unformalized).
 
-2. **`W40-R2` (Identité cyclotomique octique entière `Ftwist8Octic` en `ℤ[ζ₈]`, zéro `√2`, `2 * Tw`)** :
-   - En coordonnées entières `χ(n) = a₀ + a₁ ζ₈ + a₂ ζ₈² + a₃ ζ₈³` (`ζ₈⁴ = -1`, `8` racines + `0`),
-     `Ftwist8Octic a₀ a₁ a₂ a₃ n = (-a₀ n + a₂ n + a₃ n) * ∑_{d²<n} μ(d) - ∑_{1<d ∧ d²<n} μ(d) * (a₁ + a₂ + a₃)(n/d)` :
-     - **`1 - Ftwist8Octic ≤ 2`** sur tout premier (`2 * Tw`) ;
-     - **`1 - Ftwist8Octic = 0`** sur **`3/8`** (`24/64`) des semi-premiers `C₂` (`χ(q₂) ∈ {ζ₈, ζ₈², ζ₈³}`) ;
-     - **`1 - Ftwist8Octic = 0`** sur **`100 %`** des `22/22` états à `0` et `1` exception sur `C₃,bal` (zéro erreur `O(δ)`) ;
-     - **`1 - Ftwist8Octic = 0`** à `0` exception sur `C₃,split` (`Ftwist8Octic_triprime_split`) ;
-     - Seuil symétrique pur 2-symboles en `u = 4,99` : **`31,115 %`** (numérique, non formalisé, distinct
-       de la forme harmonique complète d'ordre 2 à `33,731 %`, également numérique et non formalisée) ;
-     - Inégalité universelle `Npos ≤ SFtwist8Octic + SFtwist8OcticBad + 2 * Tw` et réduction conditionnelle `H₁ = 2`
-       à `u = 4,65` sous `hN, hF, hBad` (`budget 1,984`, marge `m ≥ 10⁻⁵`, sans `λ` ni `HC3` ; note analytique
-       externe à Lean : un caractère complexe d'ordre `m ≥ 3` n'admet pas de zéro de Siegel réel).
+2. **`W40-R2` (Integer octic cyclotomic identity `Ftwist8Octic` in `ℤ[ζ₈]`, zero `√2`, `2 * Tw`)**:
+   - In integer coordinates `χ(n) = a₀ + a₁ ζ₈ + a₂ ζ₈² + a₃ ζ₈³` (`ζ₈⁴ = -1`, `8` roots + `0`),
+     `Ftwist8Octic a₀ a₁ a₂ a₃ n = (-a₀ n + a₂ n + a₃ n) * ∑_{d²<n} μ(d) - ∑_{1<d ∧ d²<n} μ(d) * (a₁ + a₂ + a₃)(n/d)`:
+     - **`1 - Ftwist8Octic ≤ 2`** on every prime (`2 * Tw`);
+     - **`1 - Ftwist8Octic = 0`** on **`3/8`** (`24/64`) of `C₂` semiprimes (`χ(q₂) ∈ {ζ₈, ζ₈², ζ₈³}`);
+     - **`1 - Ftwist8Octic = 0`** on **`100 %`** of the `22/22` states with `0` or `1` exception on `C₃,bal` (zero `O(δ)` error);
+     - **`1 - Ftwist8Octic = 0`** at `0` exceptions on `C₃,split` (`Ftwist8Octic_triprime_split`);
+     - Pure 2-symbol symmetric threshold at `u = 4.99`: **`31.115 %`** (numerical, unformalized, distinct
+       from the full order-2 harmonic form at `33.731 %`, also numerical and unformalized);
+     - Universal inequality `Npos ≤ SFtwist8Octic + SFtwist8OcticBad + 2 * Tw` and conditional reduction `H₁ = 2`
+       at `u = 4.65` under `hN, hF, hBad` (`budget 1.984`, margin `m ≥ 10⁻⁵`, no `λ` and no `HC3`; external analytic note:
+       a complex character of order `m ≥ 3` admits no real Siegel zero).
 
-3. **`W40-R3` (Identité exacte de Cauchy pondérée par `(1 - s)^m` & réduction conditionnelle `H₁ = 2`)** :
-   - Pour tout polynôme abstrait `P(s) = ∑_{k ≤ d} a_k s^k`, tout entier `m` et tout `K > d + m`,
-     `(1 / K) * ∑_{j < K} (1 - ω_K^j)^m * P(ω_K^j) = a_0` exactement (où `ω_K = exp(2πi/K)`), annulant le pôle
-     prétentieux `s = 1` à l'ordre `m` tout en extrayant exactement le terme constant `a_0`.
-   - `twin_primes_of_unimodular_cauchy_annihilation` : combiné à `W31-R2`, dès que `a x 0` vérifie `hconst`
-     (`(a x 0).re = Sp (193/50) x - M₀ x`), un contrôle `hM₀` + `hCauchy` (modélisant `F_Z - M_Z` hors Lean)
-     avec `δ_M + δ_E ≤ 224/1000` implique conditionnellement `H₁ = 2`.
+3. **`W40-R3` (Exact Cauchy identity weighted by `(1 - s)^m` & conditional reduction `H₁ = 2`)**:
+   - For any abstract polynomial `P(s) = ∑_{k ≤ d} a_k s^k`, any integer `m`, and any `K > d + m`,
+     `(1 / K) * ∑_{j < K} (1 - ω_K^j)^m * P(ω_K^j) = a_0` exactly (where `ω_K = exp(2πi/K)`), cancelling the
+     pretentious pole `s = 1` to order `m` while extracting the constant term `a_0` exactly.
+   - `twin_primes_of_unimodular_cauchy_annihilation`: combined with `W31-R2`, whenever `a x 0` satisfies `hconst`
+     (`(a x 0).re = Sp (193/50) x - M₀ x`), control `hM₀` + `hCauchy` (modelling `F_Z - M_Z` outside Lean)
+     with `δ_M + δ_E ≤ 224/1000` conditionally implies `H₁ = 2`.
 
-4. **`W40-R4` (Lemme algébrique de dilution par Buchstab signé)** :
-   - Identité algébrique définitionnelle : sous `S_z = S_Z + S_mid` et `S_CM_z = N_Z + S_mid`, le rapport
-     `((S_CM_z - S_z) / N_z) / (E / N_z)` vaut `(N_Z - S_Z) / E`, indépendant de `z` et `N_z`.
+4. **`W40-R4` (Algebraic dilution lemma via signed Buchstab)**:
+   - Definitional algebraic identity: under `S_z = S_Z + S_mid` and `S_CM_z = N_Z + S_mid`, the ratio
+     `((S_CM_z - S_z) / N_z) / (E / N_z)` equals `(N_Z - S_Z) / E`, independent of `z` and `N_z`.
 
-5. **`W40-R5` (`W40-L09-04` — Borne élémentaire `B(W) ≤ 2` sur l'hypercube booléen `(Fin k → Bool)`)** :
-   - Pour tout `k ≥ 1` et toute fonction `W : (Fin k → Bool) → ℝ` positive non nulle (convention d'interprétation
-     externe `true ↦ λ = -1`, `false ↦ λ = +1`), le rapport de l'espérance conditionnelle à `σ 0 = true` sur
-     l'espérance inconditionnelle est borné par `2`.
+5. **`W40-R5` (`W40-L09-04` — Elementary bound `B(W) ≤ 2` on the Boolean hypercube `(Fin k → Bool)`)**:
+   - For every `k ≥ 1` and every positive-sum nonnegative function `W : (Fin k → Bool) → ℝ` (external interpretation
+     convention `true ↦ λ = -1`, `false ↦ λ = +1`), the ratio of the conditional expectation at `σ 0 = true`
+     to the unconditional expectation is bounded by `2`.
 
 @domain BilinearCauchy
 @role octic-twist-and-cauchy-annihilation
@@ -61,7 +61,7 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W40-R1` : Réduction bilinéaire partielle renforcée en `u* = 9/2 = 4,50` (`t_cut = 0,397 < 0,40`) -/
+/-! ## 1. `W40-R1`: Strengthened partial bilinear reduction at `u* = 9/2 = 4.50` (`t_cut = 0.397 < 0.40`) -/
 
 lemma log_7_6_lb : (1541506 / 10000000 : ℝ) ≤ Real.log (7 / 6) := by
   have h := log_ratio_lb (1 / 13) (by norm_num) (by norm_num) 4
@@ -70,7 +70,7 @@ lemma log_7_6_lb : (1541506 / 10000000 : ℝ) ≤ Real.log (7 / 6) := by
   norm_num [Finset.sum_range_succ] at h ⊢
   linarith
 
-/-- Borne inférieure certifiée `168915 / 100000 ≤ Lbound4 (9 / 2)` (vrai `≈ 1,689157`). -/
+/-- Certified lower bound `168915 / 100000 ≤ Lbound4 (9 / 2)` (true `≈ 1.689157`). -/
 lemma Lbound4_9_2_lb : (168915 / 100000 : ℝ) ≤ Lbound4 (9 / 2) := by
   rw [Lbound4_eq_simplified]
   have hmul : Real.log (9 / 2 - 1 : ℝ) = Real.log 3 + Real.log (7 / 6) := by
@@ -82,7 +82,7 @@ lemma Lbound4_9_2_lb : (168915 / 100000 : ℝ) ≤ Lbound4 (9 / 2) := by
   have h76 := log_7_6_lb
   linarith
 
-/-- Borne supérieure certifiée `2 * log (603 / 397) < 8365 / 10000` (`t_cut = 0,397 < 0,40`, vrai `≈ 0,835962`). -/
+/-- Certified upper bound `2 * log (603 / 397) < 8365 / 10000` (`t_cut = 0.397 < 0.40`, true `≈ 0.835962`). -/
 lemma two_mul_log_603_397_lt : 2 * Real.log (603 / 397 : ℝ) < 8365 / 10000 := by
   have hexp : (603 / 397 : ℝ) < Real.exp (41825 / 100000) := by
     have hsum := Real.sum_le_exp_of_nonneg (x := (41825 / 100000 : ℝ)) (by norm_num) 5
@@ -116,9 +116,9 @@ private lemma twin_primes_of_Tw_lb_w40 {K u c : ℝ} (hK : 0 < K) (hc : 0 < c)
   have h5 : (twinCount x : ℝ) ≤ N + 1 := by exact_mod_cast h4
   linarith
 
-/-- **Théorème `W40-R1a` (`Wflat2` en `u* = 9/2 = 4,50` avec `HPascMulti` `Δ = 127/1000`)** :
-avec `δ_loss ≤ 97950/100000` (`3,36448 * (C3_bal + (5/3)*C3_split + C4_bal) ≈ 0,979455`) et
-`HSWflat2 K (9/2) (8365/10000)`, il existe une infinité de nombres premiers jumeaux. -/
+/-- **Theorem `W40-R1a` (`Wflat2` at `u* = 9/2 = 4.50` with `HPascMulti` `Δ = 127/1000`)**:
+with `δ_loss ≤ 97950/100000` (`3.36448 * (C3_bal + (5/3)*C3_split + C4_bal) ≈ 0.979455`) and
+`HSWflat2 K (9/2) (8365/10000)`, there exist infinitely many twin primes. -/
 theorem twin_primes_of_Wflat2_PascadiMulti_u450
     (K : ℝ) (hK : 0 < K)
     (hN : HPascMulti K (9 / 2) (Lbound4 (9 / 2)) (127 / 1000))
@@ -139,11 +139,11 @@ theorem twin_primes_of_Wflat2_PascadiMulti_u450
     simp only [m, η]; ring
   nlinarith
 
-/-- **Théorème `W40-R1b` (`W40-L09-05` — Réduction bilinéaire partielle en `u* = 4,50`, coupure `t_cut = 0,397 < 0,40`)** :
-conditionnellement aux hypothèses `hsplit`, `heasy` (`limsup SW_easy / Π₂ ≤ 0`), `hhard`
-(`limsup SW_hard / Π₂ ≤ 2 * log (603 / 397)`), `hN` et `hLoss` (marge Lean `m ≥ 1,5e-4 > 0`),
-il existe une infinité de nombres premiers jumeaux (`3,82×` la marge GL64 exacte de `W33-R2` à `t_cut = 2/5`,
-`4,90×` avec la borne conservatrice `Δ = 127/1000`, numérique non formalisé). -/
+/-- **Theorem `W40-R1b` (`W40-L09-05` — Partial bilinear reduction at `u* = 4.50`, cutoff `t_cut = 0.397 < 0.40`)**:
+conditionally on hypotheses `hsplit`, `heasy` (`limsup SW_easy / Π₂ ≤ 0`), `hhard`
+(`limsup SW_hard / Π₂ ≤ 2 * log (603 / 397)`), `hN`, and `hLoss` (Lean margin `m ≥ 1.5e-4 > 0`),
+there exist infinitely many twin primes (`3.82×` the exact GL64 margin of `W33-R2` at `t_cut = 2/5`,
+`4.90×` with the conservative bound `Δ = 127/1000`, numerical unformalized). -/
 theorem twin_primes_of_partial_bilinear_Wflat2_u450
     (K : ℝ) (hK : 0 < K) (SW_easy SW_hard : ℕ → ℝ)
     (hsplit : ∀ x : ℕ, SWflat2 (9 / 2) x = SW_easy x + SW_hard x)
@@ -162,9 +162,9 @@ theorem twin_primes_of_partial_bilinear_Wflat2_u450
     nlinarith
   exact twin_primes_of_Wflat2_PascadiMulti_u450 K hK hN hLoss hSW
 
-/-! ## 2. `W40-R2` : Identité cyclotomique octique entière `Ftwist8Octic` en `ℤ[ζ₈]` (`ζ₈⁴ = -1`, `2 * Tw`) -/
+/-! ## 2. `W40-R2`: Integer octic cyclotomic identity `Ftwist8Octic` in `ℤ[ζ₈]` (`ζ₈⁴ = -1`, `2 * Tw`) -/
 
-/-- Prédicat : `(a₀, a₁, a₂, a₃)` représente une racine 8e de l'unité dans `ℤ[ζ₈]` (`ζ₈⁴ = -1`) ou `0`. -/
+/-- Predicate: `(a₀, a₁, a₂, a₃)` represents an 8th root of unity in `ℤ[ζ₈]` (`ζ₈⁴ = -1`) or `0`. -/
 def IsOcticVal (a₀ a₁ a₂ a₃ : ℝ) : Prop :=
   (a₀ = 0 ∧ a₁ = 0 ∧ a₂ = 0 ∧ a₃ = 0) ∨
   (a₀ = 1 ∧ a₁ = 0 ∧ a₂ = 0 ∧ a₃ = 0) ∨
@@ -176,13 +176,13 @@ def IsOcticVal (a₀ a₁ a₂ a₃ : ℝ) : Prop :=
   (a₀ = 0 ∧ a₁ = 0 ∧ a₂ = -1 ∧ a₃ = 0) ∨
   (a₀ = 0 ∧ a₁ = 0 ∧ a₂ = 0 ∧ a₃ = -1)
 
-/-- Multiplication exacte dans `ℤ[ζ₈]` (`ζ₈⁴ = -1`), sans `√2`. -/
+/-- Exact multiplication in `ℤ[ζ₈]` (`ζ₈⁴ = -1`), without `√2`. -/
 def z8mul0 (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : ℝ) : ℝ := a₀ * b₀ - a₁ * b₃ - a₂ * b₂ - a₃ * b₁
 def z8mul1 (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : ℝ) : ℝ := a₀ * b₁ + a₁ * b₀ - a₂ * b₃ - a₃ * b₂
 def z8mul2 (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : ℝ) : ℝ := a₀ * b₂ + a₁ * b₁ + a₂ * b₀ - a₃ * b₃
 def z8mul3 (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : ℝ) : ℝ := a₀ * b₃ + a₁ * b₂ + a₂ * b₁ + a₃ * b₀
 
-/-- **Identité octique entière à 2 formes linéaires en `ℤ[ζ₈]`** :
+/-- **Integer octic identity with 2 linear forms in `ℤ[ζ₈]`**:
 `Ftwist8Octic a₀ a₁ a₂ a₃ n = (-a₀ n + a₂ n + a₃ n) * ∑_{d²<n} μ(d) - ∑_{1<d ∧ d²<n} μ(d) * (a₁(n/d) + a₂(n/d) + a₃(n/d))`. -/
 def Ftwist8Octic (a₀ a₁ a₂ a₃ : ℕ → ℝ) (n : ℕ) : ℝ :=
   (-a₀ n + a₂ n + a₃ n) *
@@ -202,7 +202,7 @@ def HSFtwist8Octic (a₀ a₁ a₂ a₃ : ℕ → ℝ) (K u δ : ℝ) : Prop :=
 def HSFtwist8OcticBad (a₀ a₁ a₂ a₃ : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist8OcticBad a₀ a₁ a₂ a₃ u x ≤ (δ + ε) * Pi2 K x
 
-/-- Sur un premier `q`, `Ftwist8Octic = -a₀ q + a₂ q + a₃ q`. -/
+/-- On a prime `q`, `Ftwist8Octic = -a₀ q + a₂ q + a₃ q`. -/
 theorem Ftwist8Octic_prime {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q : ℕ} (hq : q.Prime) :
     Ftwist8Octic a₀ a₁ a₂ a₃ q = -a₀ q + a₂ q + a₃ q := by
   unfold Ftwist8Octic
@@ -226,7 +226,7 @@ theorem Ftwist8Octic_prime {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q : ℕ} (hq : q
   rw [hfilt1, hfilt2, Finset.sum_singleton, Finset.sum_empty, ArithmeticFunction.moebius_apply_one]
   ring
 
-/-- Sur un premier `q` à valeur dans `ℤ[ζ₈]`, **`1 - Ftwist8Octic ≤ 2`** (`2 * Tw`). -/
+/-- On a prime `q` valued in `ℤ[ζ₈]`, **`1 - Ftwist8Octic ≤ 2`** (`2 * Tw`). -/
 theorem one_sub_Ftwist8Octic_prime_le_two {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q : ℕ} (hq : q.Prime)
     (hval : IsOcticVal (a₀ q) (a₁ q) (a₂ q) (a₃ q)) :
     1 - Ftwist8Octic a₀ a₁ a₂ a₃ q ≤ 2 := by
@@ -236,7 +236,7 @@ theorem one_sub_Ftwist8Octic_prime_le_two {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q
     ⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩ | ⟨h0, h1, h2, h3⟩ <;>
     rw [h0, h2, h3] <;> norm_num
 
-/-- Sur un semi-premier `q₁ * q₂` (`q₁ < q₂`), `Ftwist8Octic = a₁ q₂ + a₂ q₂ + a₃ q₂` (indépendant de `χ(q₁)`). -/
+/-- On a semiprime `q₁ * q₂` (`q₁ < q₂`), `Ftwist8Octic = a₁ q₂ + a₂ q₂ + a₃ q₂` (independent of `χ(q₁)`). -/
 theorem Ftwist8Octic_semiprime {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂) :
     Ftwist8Octic a₀ a₁ a₂ a₃ (q₁ * q₂) = a₁ q₂ + a₂ q₂ + a₃ q₂ := by
@@ -275,14 +275,14 @@ theorem Ftwist8Octic_semiprime {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q₂ : 
       ArithmeticFunction.moebius_apply_one, ArithmeticFunction.moebius_apply_prime hq1, hdiv]
   ring
 
-/-- Sur `C₂`, `1 - Ftwist8Octic = 0` dès que `χ(q₂) ∈ {ζ₈, ζ₈², ζ₈³}` (**`3/8`** des états, vs `1/3` sextique). -/
+/-- On `C₂`, `1 - Ftwist8Octic = 0` whenever `χ(q₂) ∈ {ζ₈, ζ₈², ζ₈³}` (**`3/8`** of states, vs `1/3` sextic). -/
 theorem one_sub_Ftwist8Octic_semiprime_eq_zero {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂)
     (h123 : a₁ q₂ + a₂ q₂ + a₃ q₂ = 1) :
     1 - Ftwist8Octic a₀ a₁ a₂ a₃ (q₁ * q₂) = 0 := by
   rw [Ftwist8Octic_semiprime hq1 hq2 hlt, h123]; norm_num
 
-/-- Sur un tri-premier équilibré `q₁ < q₂ < q₃ < q₁ q₂`, formule exacte de `Ftwist8Octic`. -/
+/-- On a balanced triprime `q₁ < q₂ < q₃ < q₁ q₂`, exact formula for `Ftwist8Octic`. -/
 theorem Ftwist8Octic_triprime_bal {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hbal : q₃ < q₁ * q₂) :
@@ -361,9 +361,9 @@ theorem Ftwist8Octic_triprime_bal {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q₂
   · simp [ne_of_lt h12, ne_of_lt (lt_trans h12 h23)]
   · simp [hq1.ne_one.symm, hq2.ne_one.symm, hq3.ne_one.symm]
 
-/-- **Annulation exacte de `100 %` des `22/22` états à `0` et `1` exception sur `C₃,bal`** (zéro erreur `O(δ)`) :
-dès qu'au moins 2 facteurs valent `ζ₈ = (0, 1, 0, 0)` et le 3e est une racine 8e non nulle,
-**`1 - Ftwist8Octic = 0`** ! -/
+/-- **Exact cancellation of `100 %` of the `22/22` states with `0` and `1` exception on `C₃,bal`** (zero `O(δ)` error):
+whenever at least 2 factors equal `ζ₈ = (0, 1, 0, 0)` and the 3rd is a nonzero 8th root of unity,
+**`1 - Ftwist8Octic = 0`**! -/
 theorem one_sub_Ftwist8Octic_triprime_bal_zero_0_1_exc
     {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
@@ -409,7 +409,7 @@ theorem one_sub_Ftwist8Octic_triprime_bal_zero_0_1_exc
     · exact absurd h0 hnz1
     all_goals rw [h10, h11, h12', h13', h20, h21, h22, h23', h30, h31, h32, h33]; norm_num
 
-/-- Sur un tri-premier scindé `q₁ < q₂ < q₃` (`q₁ * q₂ < q₃`), `∑ μ(d) = 0` et
+/-- On a split triprime `q₁ < q₂ < q₃` (`q₁ * q₂ < q₃`), `∑ μ(d) = 0` and
 `Ftwist8Octic = (a₁ + a₂ + a₃)(q₂ q₃) + (a₁ + a₂ + a₃)(q₁ q₃) - (a₁ + a₂ + a₃)(q₃)`. -/
 theorem Ftwist8Octic_triprime_split {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
@@ -495,7 +495,7 @@ theorem Ftwist8Octic_triprime_split {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q�
   · simp [ne_of_lt h12, hq1_ne_q12]
   · simp [hq1.ne_one.symm, hq2.ne_one.symm, ne_of_lt hq12_gt1]
 
-/-- À `0` exception (`χ(q₁) = χ(q₂) = χ(q₃) = ζ₈`), **`1 - Ftwist8Octic = 0`** sur `C₃,split`. -/
+/-- At `0` exceptions (`χ(q₁) = χ(q₂) = χ(q₃) = ζ₈`), **`1 - Ftwist8Octic = 0`** on `C₃,split`. -/
 theorem one_sub_Ftwist8Octic_triprime_split_zero_exc
     {a₀ a₁ a₂ a₃ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
@@ -519,7 +519,7 @@ theorem one_sub_Ftwist8Octic_triprime_split_zero_exc
   rw [h10, h11, h12', h13', h20, h21, h22, h23', h30, h31, h32, h33]
   norm_num
 
-/-- **Inégalité combinatoire universelle `W40-R2`** (coefficient **`2 * Tw`**, zéro `λ`) :
+/-- **Universal combinatorial inequality `W40-R2`** (coefficient **`2 * Tw`**, zero `λ`):
 `Npos u x ≤ SFtwist8Octic a₀ a₁ a₂ a₃ u x + SFtwist8OcticBad a₀ a₁ a₂ a₃ u x + 2 * Tw u x`. -/
 theorem Npos_le_SFtwist8Octic_add_bad_add_two_Tw {a₀ a₁ a₂ a₃ : ℕ → ℝ}
     (hvals : ∀ q : ℕ, q.Prime → IsOcticVal (a₀ q) (a₁ q) (a₂ q) (a₃ q))
@@ -547,7 +547,7 @@ theorem Npos_le_SFtwist8Octic_add_bad_add_two_Tw {a₀ a₁ a₂ a₃ : ℕ → 
           ring
   linarith
 
-/-- **Théorème complet `W40-R2` (`Ftwist8Octic` + `HPascMulti` en `u = 4,65`, budget `1,984`, `2 * Tw`, zéro `λ`)**. -/
+/-- **Full theorem `W40-R2` (`Ftwist8Octic` + `HPascMulti` at `u = 4.65`, budget `1.984`, `2 * Tw`, zero `λ`)**. -/
 theorem twin_primes_of_Ftwist8Octic_PascadiMulti_bound
     (a₀ a₁ a₂ a₃ : ℕ → ℝ) (hvals : ∀ q : ℕ, q.Prime → IsOcticVal (a₀ q) (a₁ q) (a₂ q) (a₃ q))
     (K : ℝ) (hK : 0 < K) (δ_F δ_bad : ℝ)
@@ -570,14 +570,14 @@ theorem twin_primes_of_Ftwist8Octic_PascadiMulti_bound
     simp only [m, η]; ring
   nlinarith
 
-/-! ## 3. `W40-R3` : Identité discrète exacte de Cauchy pondérée par `(1 - s)^m` (`W40-L02-02` + `W40-G1`) -/
+/-! ## 3. `W40-R3`: Exact discrete Cauchy identity weighted by `(1 - s)^m` (`W40-L02-02` + `W40-G1`) -/
 
-/-- Racine primitive `K`-ième de l'unité `ω_K = exp(2πi / K)`. -/
+/-- Primitive `K`-th root of unity `ω_K = exp(2πi / K)`. -/
 def rootOfUnityC (K : ℕ) : ℂ :=
   Complex.exp ((2 * Real.pi / (K : ℝ)) * Complex.I)
 
-/-- Orthogonalité exacte sur le groupe cyclique `ℤ/Kℤ` :
-pour `0 < r < K`, `∑_{j < K} (ω_K^j)^r = 0`. -/
+/-- Exact orthogonality on the cyclic group `ℤ/Kℤ`:
+for `0 < r < K`, `∑_{j < K} (ω_K^j)^r = 0`. -/
 lemma sum_rootOfUnityC_pow_eq_zero {K r : ℕ} (hr0 : 0 < r) (hrK : r < K) :
     ∑ j ∈ Finset.range K, (rootOfUnityC K ^ j) ^ r = 0 := by
   have hKpos : (0 : ℝ) < K := by exact_mod_cast (lt_trans hr0 hrK)
@@ -622,9 +622,9 @@ lemma sum_rootOfUnityC_pow_eq_zero {K r : ℕ} (hr0 : 0 < r) (hrK : r < K) :
   rw [hpowK, sub_self] at hgeom
   exact (mul_eq_zero.mp hgeom).resolve_right (sub_ne_zero.mpr hne)
 
-/-- **Identité exacte de Cauchy pondérée par le noyau annulateur `(1 - s)^m` (`W40-G1`)** :
-pour tout polynôme `P(s) = ∑_{k ≤ d} a k * s^k`, tout entier `m` et tout `K > d + m`,
-`(1 / K) * ∑_{j < K} (1 - ω_K^j)^m * P(ω_K^j) = a 0` exactement (annule `s = 1` à l'ordre `m`). -/
+/-- **Exact Cauchy identity weighted by the annihilating kernel `(1 - s)^m` (`W40-G1`)**:
+for every polynomial `P(s) = ∑_{k ≤ d} a k * s^k`, every integer `m`, and every `K > d + m`,
+`(1 / K) * ∑_{j < K} (1 - ω_K^j)^m * P(ω_K^j) = a 0` exactly (cancels `s = 1` to order `m`). -/
 theorem discrete_cauchy_annihilation (a : ℕ → ℂ) (d m K : ℕ) (hK : d + m < K) :
     ((K : ℂ)⁻¹) *
       ∑ j ∈ Finset.range K,
@@ -632,7 +632,7 @@ theorem discrete_cauchy_annihilation (a : ℕ → ℂ) (d m K : ℕ) (hK : d + m
     a 0 := by
   have hKpos : 0 < K := by omega
   have hKne : (K : ℂ) ≠ 0 := by exact_mod_cast (ne_of_gt hKpos)
-  -- Développer (1 - s)^m par le binôme de Newton : ∑_{i ≤ m} (-1)^i * C(m, i) * s^i
+  -- Expand (1 - s)^m by the binomial theorem: ∑_{i ≤ m} (-1)^i * C(m, i) * s^i
   have hbinom : ∀ s : ℂ, (1 - s) ^ m = ∑ i ∈ Finset.range (m + 1), ((-1 : ℂ) ^ i * (Nat.choose m i : ℂ)) * s ^ i := by
     intro s
     rw [sub_eq_add_neg, add_comm, add_pow]
@@ -640,7 +640,7 @@ theorem discrete_cauchy_annihilation (a : ℕ → ℂ) (d m K : ℕ) (hK : d + m
     rw [one_pow, mul_one, neg_eq_neg_one_mul, mul_pow]
     ring
   simp_rw [hbinom]
-  -- Distribuer les sommes finies et échanger avec ∑_j
+  -- Distribute the finite sums and interchange with ∑_j
   have hdist : ∀ j : ℕ,
       (∑ i ∈ Finset.range (m + 1), ((-1 : ℂ) ^ i * (Nat.choose m i : ℂ)) * (rootOfUnityC K ^ j) ^ i) *
       (∑ k ∈ Finset.range (d + 1), a k * (rootOfUnityC K ^ j) ^ k) =
@@ -688,7 +688,7 @@ theorem discrete_cauchy_annihilation (a : ℕ → ℂ) (d m K : ℕ) (hK : d + m
   simp only [Finset.mem_range, Nat.zero_lt_succ, ↓reduceIte]
   field_simp [hKne]
 
-/-- **Majoration `L¹` exacte du terme constant par l'intégrale discrète pondérée par `‖1 - ω_K^j‖^m`**. -/
+/-- **Exact `L¹` upper bound on the constant term by the discrete integral weighted by `‖1 - ω_K^j‖^m`**. -/
 theorem re_const_coeff_le_cauchy_annihilation (a : ℕ → ℂ) (d m K : ℕ) (hK : d + m < K) :
     (a 0).re ≤
       ((K : ℝ)⁻¹) *
@@ -715,10 +715,10 @@ theorem re_const_coeff_le_cauchy_annihilation (a : ℕ → ℂ) (d m K : ℕ) (h
   have hinv : (0 : ℝ) ≤ (K : ℝ)⁻¹ := inv_nonneg.mpr hKpos.le
   linarith [mul_le_mul_of_nonneg_left h3 hinv]
 
-/-- **Théorème `W40-R3` (`W40-L02-02` + `W40-G1` + `W31-R2` — Réduction conditionnelle par Cauchy pondéré)** :
-pour des coefficients abstraits `a x k` reliés au terme constant réel par `hconst`
-(`(a x 0).re = Sp (193/50) x - M₀ x`), conditionnellement aux hypothèses `hgrid`, `hconst`, `hM₀`, `hCauchy`
-(`δ_M + δ_E ≤ 224/1000`), `hN`, `hC3` et `hI3num`, il existe une infinité de nombres premiers jumeaux. -/
+/-- **Theorem `W40-R3` (`W40-L02-02` + `W40-G1` + `W31-R2` — Conditional reduction via weighted Cauchy)**:
+for abstract coefficients `a x k` linked to the real constant term by `hconst`
+(`(a x 0).re = Sp (193/50) x - M₀ x`), conditionally on hypotheses `hgrid`, `hconst`, `hM₀`, `hCauchy`
+(`δ_M + δ_E ≤ 224/1000`), `hN`, `hC3`, and `hI3num`, there exist infinitely many twin primes. -/
 theorem twin_primes_of_unimodular_cauchy_annihilation
     (K_c : ℝ) (hK_c : 0 < K_c) (m : ℕ) (δ_M δ_E : ℝ) (hsum : δ_M + δ_E ≤ 224 / 1000)
     (a : ℕ → ℕ → ℂ) (d K_grid : ℕ → ℕ) (M₀ : ℕ → ℝ)
@@ -745,12 +745,12 @@ theorem twin_primes_of_unimodular_cauchy_annihilation
     nlinarith
   exact twin_primes_of_PascadiMulti_Lichtman_Sp_bound K_c hK_c hN hC3 hSp hI3num
 
-/-! ## 4. `W40-R4` (`W40-L02-04`) : Lemme algébrique (définitionnel) de dilution par Buchstab signé -/
+/-! ## 4. `W40-R4` (`W40-L02-04`): Algebraic (definitional) dilution lemma via signed Buchstab -/
 
-/-- **Lemme `W40-R4` (Identité algébrique de dilution par Buchstab signé)** :
-sous les définitions `S_z = S_Z + S_mid` et `S_CM_z = N_Z + S_mid`,
-le rapport `((S_CM_z - S_z) / N_z) / (E / N_z)` vaut exactement `(N_Z - S_Z) / E`
-(identité algébrique élémentaire, indépendante de `N_z` et `S_mid`). -/
+/-- **Lemma `W40-R4` (Algebraic dilution identity via signed Buchstab)**:
+under the definitions `S_z = S_Z + S_mid` and `S_CM_z = N_Z + S_mid`,
+the ratio `((S_CM_z - S_z) / N_z) / (E / N_z)` equals `(N_Z - S_Z) / E`
+(elementary algebraic identity, independent of `N_z` and `S_mid`). -/
 theorem signed_buchstab_dilution_invariance
     (S_z S_Z S_mid S_CM_z N_z N_Z E : ℝ)
     (hBuch : S_z = S_Z + S_mid)
@@ -761,12 +761,12 @@ theorem signed_buchstab_dilution_invariance
   field_simp [hNz, hE]
   ring
 
-/-! ## 5. `W40-R5` (`W40-L09-04`) : Borne élémentaire `B(W) ≤ 2` sur l'hypercube booléen -/
+/-! ## 5. `W40-R5` (`W40-L09-04`): Elementary bound `B(W) ≤ 2` on the Boolean hypercube -/
 
-/-- **Lemme `W40-R5` (Borne élémentaire `B(W) ≤ 2` sur `(Fin k → Bool)`)** :
-pour tout `k ≥ 1` et toute fonction de poids non négative `W : (Fin k → Bool) → ℝ` de somme positive
-(interprétation externe `true ↦ λ = -1`, `false ↦ λ = +1`), le rapport de l'espérance conditionnelle à
-`σ 0 = true` sur l'espérance inconditionnelle est `≤ 2`. -/
+/-- **Lemma `W40-R5` (Elementary bound `B(W) ≤ 2` on `(Fin k → Bool)`)**:
+for every `k ≥ 1` and every nonnegative weight function `W : (Fin k → Bool) → ℝ` with positive sum
+(external interpretation `true ↦ λ = -1`, `false ↦ λ = +1`), the ratio of the conditional expectation
+at `σ 0 = true` to the unconditional expectation is `≤ 2`. -/
 theorem liouville_conditional_ratio_le_two {k : ℕ} (hk : 1 ≤ k)
     (W : (Fin k → Bool) → ℝ) (hW : ∀ σ, 0 ≤ W σ) (hpos : 0 < ∑ σ, W σ) :
     ((∑ σ ∈ Finset.univ.filter (fun σ : Fin k → Bool => σ ⟨0, hk⟩ = true), W σ) / (2 : ℝ) ^ (k - 1)) /

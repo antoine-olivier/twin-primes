@@ -1,36 +1,36 @@
 import TwinPrimes.BilinearCauchy.OcticCauchy
 
 /-!
-# Vague W41 : Réduction bilinéaire partielle à cœur dur sans hypothèse de parité (`BV 0,448`, `Lichtman 0,439`, `Pascadi 5/8 0,436`), Cauchy radial `|s| = r < 1` sans pôle prétentieux, Double Cauchy sur le tore `𝕋²` & Borne inférieure exacte `L²` (Parseval)
+# Wave W41: Partial Bilinear Reduction with Unconditional Hard Core (`BV 0.448`, `Lichtman 0.439`, `Pascadi 5/8 0.436`), Radial Cauchy `|s| = r < 1` without Pretentious Pole, Double Cauchy on the Torus `𝕋²` & Exact `L²` Lower Bound (Parseval)
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`).
-Tous les théorèmes menant à `∀ N, ∃ p > N, p.Prime ∧ (p + 2).Prime` sont des **réductions conditionnelles**
-aux hypothèses analytiques explicites (`hN`, `hLoss`, `hsplit`, `heasy`, `hhard`, `hM₀`, `hCauchy`, `hC3`, `hI3num`).
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`).
+All theorems leading to `∀ N, ∃ p > N, p.Prime ∧ (p + 2).Prime` are **conditional reductions**
+to explicit analytic hypotheses (`hN`, `hLoss`, `hsplit`, `heasy`, `hhard`, `hM₀`, `hCauchy`, `hC3`, `hI3num`).
 
-1. **`W41-R1` (Réduction bilinéaire partielle `Wflat2` en `u* = 9/2 = 4,50` avec cœur dur sans hypothèse de parité)** :
-   - Contrairement à `W33-R2` (`t_cut = 0,40`) et `W40-R1` (`t_cut = 0,397`) qui utilisaient le facteur `2` (`CM-1+` / EH)
-     sur le cœur dur, `twin_primes_of_partial_bilinear_Wflat2_u450_uncond_core` accepte tout majorant de crible
-     supérieur 1D fourni en hypothèse `C_ub * log ((1 - t_cut) / t_cut) < 8365 / 10000` :
-     - **BV pur** (`C_ub = 4`) : **`t_cut = 448 / 1000 = 0,448`** ;
-     - **Lichtman** (`C_ub = 33645 / 10000`) : **`t_cut = 439 / 1000 = 0,439`** ;
-     - **Pascadi bilinéaire `5/8`** (`C_ub = 16 / 5 = 3,20`) : **`t_cut = 436 / 1000 = 0,436`**.
+1. **`W41-R1` (Partial bilinear reduction `Wflat2` at `u* = 9/2 = 4.50` with unconditional hard core)**:
+   - Unlike `W33-R2` (`t_cut = 0.40`) and `W40-R1` (`t_cut = 0.397`) which used the factor `2` (`CM-1+` / EH)
+     on the hard core, `twin_primes_of_partial_bilinear_Wflat2_u450_uncond_core` accepts any 1D upper sieve
+     bound supplied as a hypothesis `C_ub * log ((1 - t_cut) / t_cut) < 8365 / 10000`:
+     - **Pure BV** (`C_ub = 4`): **`t_cut = 448 / 1000 = 0.448`**;
+     - **Lichtman** (`C_ub = 33645 / 10000`): **`t_cut = 439 / 1000 = 0.439`**;
+     - **Pascadi bilinear `5/8`** (`C_ub = 16 / 5 = 3.20`): **`t_cut = 436 / 1000 = 0.436`**.
 
-2. **`W41-R2` (Identité de Cauchy radiale `|s| = r` sans pôle prétentieux & réduction conditionnelle `H₁ = 2`)** :
-   - `discrete_cauchy_radial_annihilation` : pour tout polynôme `P(s) = ∑_{k ≤ d} a_k s^k`, tout rayon `r : ℂ`
-     (en particulier `r ∈ (0, 1)` où `g_{r e^{iθ}}` n'a plus aucun pôle prétentieux en `s = 1`), tout `m` et tout `K > d + m`,
+2. **`W41-R2` (Radial Cauchy identity `|s| = r` without pretentious pole & conditional reduction `H₁ = 2`)**:
+   - `discrete_cauchy_radial_annihilation`: for any polynomial `P(s) = ∑_{k ≤ d} a_k s^k`, any radius `r : ℂ`
+     (in particular `r ∈ (0, 1)` where `g_{r e^{iθ}}` no longer has any pretentious pole at `s = 1`), any `m`, and any `K > d + m`,
      `(1 / K) * ∑_{j < K} (1 - r ω_K^j)^m * P(r ω_K^j) = a_0`.
-   - `twin_primes_of_radial_cauchy_bound` : couplé à `W31-R2` (`δ_M + δ_E ≤ 224/1000`), valide même pour `m = 0, r = 1/2`.
+   - `twin_primes_of_radial_cauchy_bound`: coupled with `W31-R2` (`δ_M + δ_E ≤ 224/1000`), valid even for `m = 0, r = 1/2`.
 
-3. **`W41-R3` (Identité de double Cauchy sur le tore 2-variables `𝕋²` & réduction conditionnelle `H₁ = 2`)** :
-   - `discrete_torus_cauchy_annihilation` : extraction exacte de `a 0 0` par double moyenne radiale pondérée
-     `(1 - r₁ ω₁^{j₁})^{m₁} (1 - r₂ ω₂^{j₂})^{m₂}` sur `K₁ × K₂` (`d₁ + m₁ < K₁`, `d₂ + m₂ < K₂`).
-   - `twin_primes_of_torus_cauchy_bound` : réduction conditionnelle `H₁ = 2` sur le tore `𝕋²`.
+3. **`W41-R3` (Double Cauchy identity on the 2-variable torus `𝕋²` & conditional reduction `H₁ = 2`)**:
+   - `discrete_torus_cauchy_annihilation`: exact extraction of `a 0 0` by weighted double radial average
+     `(1 - r₁ ω₁^{j₁})^{m₁} (1 - r₂ ω₂^{j₂})^{m₂}` on `K₁ × K₂` (`d₁ + m₁ < K₁`, `d₂ + m₂ < K₂`).
+   - `twin_primes_of_torus_cauchy_bound`: conditional reduction `H₁ = 2` on the torus `𝕋²`.
 
-4. **`W41-R4` (Borne inférieure exacte `L²` / Parseval-Cauchy pour tout noyau polynomial normalisé `w 0 = 1`)** :
-   - `discrete_cauchy_poly_kernel` + `norm_sq_const_coeff_le_poly_kernel_L2` : pour tout noyau polynomial
-     `W(s) = ∑_{i ≤ m} w_i s^i` avec `w 0 = 1`, tout polynôme `P(s) = ∑_{k ≤ d} a_k s^k`, tout rayon `r : ℂ`
-     et `K > d + m`, `‖a 0‖^2 ≤ (1/K) ∑_{j < K} (‖W(r ω_K^j)‖ * ‖P(r ω_K^j)‖)^2` (avec corollaire
-     `norm_sq_const_coeff_le_radial_cauchy_L2` pour `(1 - s)^m`).
+4. **`W41-R4` (Exact `L²` / Parseval-Cauchy lower bound for any normalized polynomial kernel `w 0 = 1`)**:
+   - `discrete_cauchy_poly_kernel` + `norm_sq_const_coeff_le_poly_kernel_L2`: for any polynomial kernel
+     `W(s) = ∑_{i ≤ m} w_i s^i` with `w 0 = 1`, any polynomial `P(s) = ∑_{k ≤ d} a_k s^k`, any radius `r : ℂ`,
+     and `K > d + m`, `‖a 0‖^2 ≤ (1/K) ∑_{j < K} (‖W(r ω_K^j)‖ * ‖P(r ω_K^j)‖)^2` (with corollary
+     `norm_sq_const_coeff_le_radial_cauchy_L2` for `(1 - s)^m`).
 
 @domain BilinearCauchy
 @role partial-bilinear-hard-core-reduction
@@ -46,9 +46,9 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W41-R1` : Réduction bilinéaire partielle à cœur dur sans hypothèse de parité (`u* = 9/2 = 4,50`) -/
+/-! ## 1. `W41-R1`: Partial bilinear reduction with unconditional hard core (`u* = 9/2 = 4.50`) -/
 
-/-- Borne certifiée BV pur (`C_ub = 4`, `t_cut = 0,448`) : `4 * log (552 / 448) < 8365 / 10000`. -/
+/-- Certified pure BV bound (`C_ub = 4`, `t_cut = 0.448`): `4 * log (552 / 448) < 8365 / 10000`. -/
 lemma four_mul_log_552_448_lt : 4 * Real.log (552 / 448 : ℝ) < 8365 / 10000 := by
   have hexp : (552 / 448 : ℝ) < Real.exp (20912 / 100000) := by
     have hsum := Real.sum_le_exp_of_nonneg (x := (20912 / 100000 : ℝ)) (by norm_num) 5
@@ -59,7 +59,7 @@ lemma four_mul_log_552_448_lt : 4 * Real.log (552 / 448 : ℝ) < 8365 / 10000 :=
     exact hexp
   linarith
 
-/-- Borne certifiée Lichtman (`C_ub = 33645/10000`, `t_cut = 0,439`) : `(33645/10000) * log (561/439) < 8365/10000`. -/
+/-- Certified Lichtman bound (`C_ub = 33645/10000`, `t_cut = 0.439`): `(33645/10000) * log (561/439) < 8365/10000`. -/
 lemma lichtman_mul_log_561_439_lt :
     (33645 / 10000 : ℝ) * Real.log (561 / 439 : ℝ) < 8365 / 10000 := by
   have hexp : (561 / 439 : ℝ) < Real.exp (2486 / 10000) := by
@@ -71,7 +71,7 @@ lemma lichtman_mul_log_561_439_lt :
     exact hexp
   linarith
 
-/-- Borne certifiée Pascadi `5/8` (`C_ub = 16/5 = 3,20`, `t_cut = 0,436`) : `(16/5) * log (564/436) < 8365/10000`. -/
+/-- Certified Pascadi `5/8` bound (`C_ub = 16/5 = 3.20`, `t_cut = 0.436`): `(16/5) * log (564/436) < 8365/10000`. -/
 lemma pascadi58_mul_log_564_436_lt :
     (16 / 5 : ℝ) * Real.log (564 / 436 : ℝ) < 8365 / 10000 := by
   have hexp : (564 / 436 : ℝ) < Real.exp (2614 / 10000) := by
@@ -83,10 +83,10 @@ lemma pascadi58_mul_log_564_436_lt :
     exact hexp
   linarith
 
-/-- **Théorème `W41-R1` (général — cœur dur sans hypothèse de parité)** :
-pour tout majorant supérieur `C_ub * log ((1 - t_cut) / t_cut) < 8365 / 10000` sur le cœur dur `SW_hard`,
-briser la parité sur la seule bande accessible `SW_easy` (`limsup SW_easy / Π₂ ≤ 0`) sous `hN`, `hLoss`
-implique conditionnellement l'infinité des nombres premiers jumeaux. -/
+/-- **Theorem `W41-R1` (general — hard core with no parity assumption)**:
+for any upper bound `C_ub * log ((1 - t_cut) / t_cut) < 8365 / 10000` on the hard core `SW_hard`,
+breaking parity on the accessible band `SW_easy` alone (`limsup SW_easy / Π₂ ≤ 0`) under `hN`, `hLoss`
+conditionally implies infinitely many twin primes. -/
 theorem twin_primes_of_partial_bilinear_Wflat2_u450_uncond_core
     (K : ℝ) (hK : 0 < K) (C_ub t_cut : ℝ)
     (hcore_lt : C_ub * Real.log ((1 - t_cut) / t_cut) < 8365 / 10000)
@@ -107,7 +107,7 @@ theorem twin_primes_of_partial_bilinear_Wflat2_u450_uncond_core
     nlinarith
   exact twin_primes_of_Wflat2_PascadiMulti_u450 K hK hN hLoss hSW
 
-/-- **Corollaire `W41-R1a` (BV pur `C_ub = 4`, `t_cut = 0,448`)**. -/
+/-- **Corollary `W41-R1a` (Pure BV `C_ub = 4`, `t_cut = 0.448`)**. -/
 theorem twin_primes_of_partial_bilinear_Wflat2_u450_BV_448
     (K : ℝ) (hK : 0 < K)
     (SW_easy SW_hard : ℕ → ℝ)
@@ -124,7 +124,7 @@ theorem twin_primes_of_partial_bilinear_Wflat2_u450_BV_448
   rw [hratio]
   exact four_mul_log_552_448_lt
 
-/-- **Corollaire `W41-R1b` (Lichtman `C_ub = 3,3645`, `t_cut = 0,439`)**. -/
+/-- **Corollary `W41-R1b` (Lichtman `C_ub = 3.3645`, `t_cut = 0.439`)**. -/
 theorem twin_primes_of_partial_bilinear_Wflat2_u450_Lichtman_439
     (K : ℝ) (hK : 0 < K)
     (SW_easy SW_hard : ℕ → ℝ)
@@ -141,7 +141,7 @@ theorem twin_primes_of_partial_bilinear_Wflat2_u450_Lichtman_439
   rw [hratio]
   exact lichtman_mul_log_561_439_lt
 
-/-- **Corollaire `W41-R1c` (Pascadi bilinéaire `5/8`, `C_ub = 16/5 = 3,20`, `t_cut = 0,436`)**. -/
+/-- **Corollary `W41-R1c` (Pascadi bilinear `5/8`, `C_ub = 16/5 = 3.20`, `t_cut = 0.436`)**. -/
 theorem twin_primes_of_partial_bilinear_Wflat2_u450_Pascadi58_436
     (K : ℝ) (hK : 0 < K)
     (SW_easy SW_hard : ℕ → ℝ)
@@ -158,10 +158,10 @@ theorem twin_primes_of_partial_bilinear_Wflat2_u450_Pascadi58_436
   rw [hratio]
   exact pascadi58_mul_log_564_436_lt
 
-/-! ## 2. `W41-R2` : Identité de Cauchy radiale `|s| = r` (sans pôle prétentieux pour `0 < r < 1`) & réduction `H₁ = 2` -/
+/-! ## 2. `W41-R2`: Radial Cauchy identity `|s| = r` (no pretentious pole for `0 < r < 1`) & reduction `H₁ = 2` -/
 
-/-- **Identité exacte de Cauchy radiale** : pour tout polynôme `P(s) = ∑_{k ≤ d} a_k s^k`,
-tout `r : ℂ` (en particulier `r ∈ (0, 1)`), tout `m ≥ 0` et tout `K > d + m`,
+/-- **Exact radial Cauchy identity**: for every polynomial `P(s) = ∑_{k ≤ d} a_k s^k`,
+every `r : ℂ` (in particular `r ∈ (0, 1)`), every `m ≥ 0`, and every `K > d + m`,
 `(1 / K) * ∑_{j < K} (1 - r * ω_K^j)^m * P(r * ω_K^j) = a 0`. -/
 theorem discrete_cauchy_radial_annihilation (a : ℕ → ℂ) (r : ℂ) (d m K : ℕ) (hK : d + m < K) :
     ((K : ℂ)⁻¹) *
@@ -225,7 +225,7 @@ theorem discrete_cauchy_radial_annihilation (a : ℕ → ℂ) (r : ℂ) (d m K :
   simp only [Finset.mem_range, Nat.zero_lt_succ, ↓reduceIte]
   field_simp [hKne]
 
-/-- **Majoration `L¹` radiale de `‖a 0‖`** sur le cercle `|s| = |r|`. -/
+/-- **Radial `L¹` upper bound on `‖a 0‖`** on the circle `|s| = |r|`. -/
 theorem norm_const_coeff_le_radial_cauchy (a : ℕ → ℂ) (r : ℂ) (d m K : ℕ) (hK : d + m < K) :
     ‖a 0‖ ≤
       ((K : ℝ)⁻¹) *
@@ -253,8 +253,8 @@ theorem norm_const_coeff_le_radial_cauchy (a : ℕ → ℂ) (r : ℂ) (d m K : �
   have hinv : (0 : ℝ) ≤ (K : ℝ)⁻¹ := inv_nonneg.mpr hKpos.le
   linarith [mul_le_mul_of_nonneg_left h3 hinv]
 
-/-- **Théorème `W41-R2` (Réduction conditionnelle `H₁ = 2` par Cauchy radial `|s| = |r|`)** :
-valide en particulier pour `m = 0` et `r = 1/2` (où `g_{r e^{iθ}}` n'a aucun pôle prétentieux en `s = 1`). -/
+/-- **Theorem `W41-R2` (Conditional reduction `H₁ = 2` via radial Cauchy `|s| = |r|`)**:
+valid in particular for `m = 0` and `r = 1/2` (where `g_{r e^{iθ}}` has no pretentious pole at `s = 1`). -/
 theorem twin_primes_of_radial_cauchy_bound
     (K_c : ℝ) (hK_c : 0 < K_c) (r : ℂ) (m : ℕ) (δ_M δ_E : ℝ) (hsum : δ_M + δ_E ≤ 224 / 1000)
     (a : ℕ → ℕ → ℂ) (d K_grid : ℕ → ℕ) (M₀ : ℕ → ℝ)
@@ -282,11 +282,11 @@ theorem twin_primes_of_radial_cauchy_bound
     nlinarith
   exact twin_primes_of_PascadiMulti_Lichtman_Sp_bound K_c hK_c hN hC3 hSp hI3num
 
-/-! ## 3. `W41-R3` : Identité exacte de double Cauchy sur le tore 2-variables `𝕋²` (`G01 × G02`) -/
+/-! ## 3. `W41-R3`: Exact double Cauchy identity on the 2-variable torus `𝕋²` (`G01 × G02`) -/
 
-/-- **Identité exacte de double Cauchy sur le tore `𝕋²`** :
-pour tout polynôme bivarié `P(s, t) = ∑_{k₁ ≤ d₁, k₂ ≤ d₂} a k₁ k₂ s^{k₁} t^{k₂}`, tous rayons `r₁, r₂ : ℂ`,
-tous `m₁, m₂ ≥ 0` et `K₁ > d₁ + m₁`, `K₂ > d₂ + m₂`, la double moyenne pondérée extrait exactement `a 0 0`. -/
+/-- **Exact double Cauchy identity on the torus `𝕋²`**:
+for every bivariate polynomial `P(s, t) = ∑_{k₁ ≤ d₁, k₂ ≤ d₂} a k₁ k₂ s^{k₁} t^{k₂}`, any radii `r₁, r₂ : ℂ`,
+any `m₁, m₂ ≥ 0`, and `K₁ > d₁ + m₁`, `K₂ > d₂ + m₂`, the weighted double average extracts `a 0 0` exactly. -/
 theorem discrete_torus_cauchy_annihilation
     (a : ℕ → ℕ → ℂ) (r₁ r₂ : ℂ) (d₁ d₂ m₁ m₂ K₁ K₂ : ℕ)
     (hK₁ : d₁ + m₁ < K₁) (hK₂ : d₂ + m₂ < K₂) :
@@ -360,7 +360,7 @@ theorem discrete_torus_cauchy_annihilation
   simp_rw [hinner]
   exact discrete_cauchy_radial_annihilation (fun k₁ => a k₁ 0) r₁ d₁ m₁ K₁ hK₁
 
-/-- **Majoration `L¹` sur le tore `𝕋²` de `‖a 0 0‖`**. -/
+/-- **`L¹` upper bound on the torus `𝕋²` for `‖a 0 0‖`**. -/
 theorem norm_const_coeff_le_torus_cauchy
     (a : ℕ → ℕ → ℂ) (r₁ r₂ : ℂ) (d₁ d₂ m₁ m₂ K₁ K₂ : ℕ)
     (hK₁ : d₁ + m₁ < K₁) (hK₂ : d₂ + m₂ < K₂) :
@@ -401,11 +401,11 @@ theorem norm_const_coeff_le_torus_cauchy
   have hinv : (0 : ℝ) ≤ (K₁ : ℝ)⁻¹ * (K₂ : ℝ)⁻¹ := by positivity
   linarith [mul_le_mul_of_nonneg_left h3 hinv]
 
-/-- **Théorème `W41-R3` (Réduction conditionnelle `H₁ = 2` sur le tore 2-variables `𝕋²`)** :
-pour des coefficients bivariés `a x k₁ k₂` reliés au terme constant par `hconst`
-(`(a x 0 0).re = Sp (193 / 50) x - M₀ x`), conditionnellement aux hypothèses `hgrid₁`, `hgrid₂`,
-`hconst`, `hM₀`, `hTorus` (`δ_M + δ_E ≤ 224 / 1000`), `hN`, `hC3` et `hI3num`, il existe une infinité
-de nombres premiers jumeaux. -/
+/-- **Theorem `W41-R3` (Conditional reduction `H₁ = 2` on the 2-variable torus `𝕋²`)**:
+for bivariate coefficients `a x k₁ k₂` linked to the constant term by `hconst`
+(`(a x 0 0).re = Sp (193 / 50) x - M₀ x`), conditionally on hypotheses `hgrid₁`, `hgrid₂`,
+`hconst`, `hM₀`, `hTorus` (`δ_M + δ_E ≤ 224 / 1000`), `hN`, `hC3`, and `hI3num`, there exist infinitely
+many twin primes. -/
 theorem twin_primes_of_torus_cauchy_bound
     (K_c : ℝ) (hK_c : 0 < K_c) (r₁ r₂ : ℂ) (m₁ m₂ : ℕ) (δ_M δ_E : ℝ)
     (hsum : δ_M + δ_E ≤ 224 / 1000)
@@ -440,9 +440,9 @@ theorem twin_primes_of_torus_cauchy_bound
     nlinarith
   exact twin_primes_of_PascadiMulti_Lichtman_Sp_bound K_c hK_c hN hC3 hSp hI3num
 
-/-! ## 4. `W41-R4` : Borne inférieure exacte `L²` (Parseval-Cauchy) pour tout noyau polynomial normalisé `w 0 = 1` -/
+/-! ## 4. `W41-R4`: Exact `L²` lower bound (Parseval-Cauchy) for any normalized polynomial kernel `w 0 = 1` -/
 
-/-- **Identité de Cauchy discrète pour un noyau polynomial arbitraire `W(s) = ∑_{i ≤ m} w_i s^i` (`w 0 = 1`)**. -/
+/-- **Discrete Cauchy identity for an arbitrary polynomial kernel `W(s) = ∑_{i ≤ m} w_i s^i` (`w 0 = 1`)**. -/
 theorem discrete_cauchy_poly_kernel (w a : ℕ → ℂ) (hw0 : w 0 = 1) (r : ℂ) (d m K : ℕ) (hK : d + m < K) :
     ((K : ℂ)⁻¹) *
       ∑ j ∈ Finset.range K,
@@ -497,9 +497,9 @@ theorem discrete_cauchy_poly_kernel (w a : ℕ → ℂ) (hw0 : w 0 = 1) (r : ℂ
   simp only [Finset.mem_range, Nat.zero_lt_succ, ↓reduceIte]
   field_simp [hKne]
 
-/-- **Théorème `W41-R4` général (Obstruction `L²` pour tout noyau polynomial normalisé `w 0 = 1`)** :
-aucun noyau polynomial `W(s) = 1 + ∑_{i=1}^m w_i s^i` ni changement de rayon `r` ne peut abaisser
-la norme `L²` sous `‖a 0‖`. -/
+/-- **General theorem `W41-R4` (`L²` obstruction for any normalized polynomial kernel `w 0 = 1`)**:
+no polynomial kernel `W(s) = 1 + ∑_{i=1}^m w_i s^i` nor radius change `r` can lower
+the `L²` norm below `‖a 0‖`. -/
 theorem norm_sq_const_coeff_le_poly_kernel_L2
     (w a : ℕ → ℂ) (hw0 : w 0 = 1) (r : ℂ) (d m K : ℕ) (hK : d + m < K) :
     ‖a 0‖ ^ 2 ≤
@@ -554,7 +554,7 @@ theorem norm_sq_const_coeff_le_poly_kernel_L2
     linarith
   exact le_trans hsq hdiv
 
-/-- **Corollaire `W41-R4` pour la famille `(1 - s)^m`**. -/
+/-- **Corollary `W41-R4` for the family `(1 - s)^m`**. -/
 theorem norm_sq_const_coeff_le_radial_cauchy_L2 (a : ℕ → ℂ) (r : ℂ) (d m K : ℕ) (hK : d + m < K) :
     ‖a 0‖ ^ 2 ≤
       ((K : ℝ)⁻¹) *

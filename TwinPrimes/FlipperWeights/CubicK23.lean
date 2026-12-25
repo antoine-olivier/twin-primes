@@ -1,31 +1,31 @@
 import TwinPrimes.FlipperWeights.QuarticK23
 
 /-!
-# Vague W35 : Basculeur cubique de Liouville d'ordre 3 pur `(23 - S)(2S - 7)²` et `(23 - S)(S - 4)²`
-# pour `k = 23`, diamètre `H(23) = 94` : comparaison au seuil Bombieri–Vinogradov pur (`θ = 1/2`), modèle i.i.d.
+# Wave W35: Pure Order-3 Cubic Liouville Flipper `(23 - S)(2S - 7)²` and `(23 - S)(S - 4)²`
+# for `k = 23`, Diameter `H(23) = 94`: Comparison to Pure Bombieri–Vinogradov (`θ = 1/2`), i.i.d. Model
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`):
 
-1. **`W35-R1` (Moments cubiques discrets exacts sur `{-1, +1}^k` — ordre 3 uniquement, zéro moment d'ordre 4)** :
-   Pour `S = ∑_{j=1}^k λ_j` (`λ_j ∈ {-1, +1}` i.i.d. uniformes), le poids cubique positif non-carré
-   `W_r(S) = (k - S) * (S - r)² ≥ 0` (toujours `≥ 0` car `S ≤ k`) vérifie :
+1. **`W35-R1` (Exact discrete cubic moments on `{-1, +1}^k` — order 3 only, zero order-4 moments)**:
+   For `S = ∑_{j=1}^k λ_j` (`λ_j ∈ {-1, +1}` i.i.d. uniform), the nonnegative non-square cubic weight
+   `W_r(S) = (k - S) * (S - r)² ≥ 0` (always `≥ 0` since `S ≤ k`) satisfies:
    - `E[(k - S)(S - r)²] = k * (k + r² + 2r)`,
    - `E[(k - S)(S - r)² | λ₁ = -1] = k² + k r² + 4 k r + 3k - 2 + r²`,
    - `B₃(k, r) = (k² + k r² + 4 k r + 3k - 2 + r²) / (k * (k + r² + 2r))`.
 
-2. **`W35-R2` (Comparaison au seuil Bombieri–Vinogradov `θ = 1/2` à `k = 23`, diamètre `H(23) = 94`, à l'ordre 3, modèle i.i.d.)** :
-   Alors que `W34` utilisait un carré de degré 4 `(S² - 8S)²` (moments d'ordre 4), les poids cubiques purs
-   - **`(23 - S)(2S - 7)²`** (`r = 7/2`) : `B₃(23, 7/2) = 4848 / 3887 ≈ 1,24723`, score BV `≈ 2,04422 > 2` (`+2,21 %`),
-   - **`(23 - S)(S - 4)²`** (`r = 4`, 100 % entiers unitaires) : `B₃(23, 4) = 1348 / 1081 ≈ 1,24699`, score BV `≈ 2,04382 > 2` (`+2,19 %`),
-   franchissent strictement Bombieri–Vinogradov pur dans le modèle de signes i.i.d., avec des moments d'**ordre 3** au plus.
-   Portée : aucun énoncé de la conjecture de Chowla n'est formalisé ici, ni son lien avec ces moments.
-   Le passage à des écarts récurrents entre premiers demanderait la positivité de la somme de `W35-R3`
-   sur des ensembles arbitrairement loin, pour un `23`-uplet admissible injectif ; elle n'est pas démontrée.
+2. **`W35-R2` (Comparison to the Bombieri–Vinogradov threshold `θ = 1/2` at `k = 23`, diameter `H(23) = 94`, at order 3, i.i.d. model)**:
+   Whereas `W34` used a degree-4 square `(S² - 8S)²` (order-4 moments), the pure cubic weights
+   - **`(23 - S)(2S - 7)²`** (`r = 7/2`): `B₃(23, 7/2) = 4848 / 3887 ≈ 1.24723`, BV score `≈ 2.04422 > 2` (`+2.21 %`),
+   - **`(23 - S)(S - 4)²`** (`r = 4`, 100 % monic integers): `B₃(23, 4) = 1348 / 1081 ≈ 1.24699`, BV score `≈ 2.04382 > 2` (`+2.19 %`),
+   strictly cross pure Bombieri–Vinogradov in the i.i.d. sign model, using moments of **order at most 3**.
+   Scope: no statement of Chowla's conjecture is formalized here, nor its link to these moments.
+   Passing to recurrent prime gaps would require positivity of the `W35-R3` sum
+   over arbitrarily far sets, for an injective admissible `23`-tuple; this is not proved.
 
-3. **`W35-R3` (Positivité ponctuelle sur `{-1, +1}^k` et principe des tiroirs Maynard–Tao cubique d'ordre 3)** :
-   Pour tout `k`-uplet `H : Fin k → ℕ`, toute fonction `S n ≤ k` et tout poids `W n ≥ 0`, si
+3. **`W35-R3` (Pointwise nonnegativity on `{-1, +1}^k` and order-3 cubic Maynard–Tao pigeonhole principle)**:
+   For any `k`-tuple `H : Fin k → ℕ`, any function `S n ≤ k`, and any weight `W n ≥ 0`, if
    `∑_{n ∈ I} W n * ((k : ℝ) - S n) * (S n - r)² * (∑_i 1_P(n + H i) - 1) > 0`,
-   alors il existe `n ∈ I` et deux indices distincts `i ≠ j` tels que `n + H i` et `n + H j` sont tous deux premiers.
+   then there exist `n ∈ I` and two distinct indices `i ≠ j` such that `n + H i` and `n + H j` are both prime.
 
 @domain FlipperWeights
 @role cubic-23-flipper-weight
@@ -39,10 +39,10 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W35-R1` : Moments cubiques discrets exacts sur `{-1, +1}^k` (ordre ≤ 3) -/
+/-! ## 1. `W35-R1`: Exact discrete cubic moments on `{-1, +1}^k` (order ≤ 3) -/
 
-/-- **Identité de moment cubique non conditionnelle sur `{-1, +1}^k`** :
-`E[(k - S)(S - r)²] = k * (k + r² + 2r)`. N'utilise que les moments d'ordre `≤ 3`. -/
+/-- **Unconditional cubic moment identity on `{-1, +1}^k`**:
+`E[(k - S)(S - r)²] = k * (k + r² + 2r)`. Uses only moments of order `≤ 3`. -/
 theorem hypercubeExpect_cubic_uncond (k : ℕ) (r : ℝ) :
     hypercubeExpect k (fun s => ((k : ℝ) - s) * (s - r) ^ 2) =
       (k : ℝ) * ((k : ℝ) + r ^ 2 + 2 * r) := by
@@ -55,8 +55,8 @@ theorem hypercubeExpect_cubic_uncond (k : ℕ) (r : ℝ) :
              hypercubeExpect_s3, hypercubeExpect_s2, hypercubeExpect_scale_s]
   ring
 
-/-- **Identité de moment cubique conditionnelle (`λ₁ = -1`, soit `S_{k+1} = S_k - 1`)** :
-`E[(n - S)(S - r)² | λ₁ = -1] = n² + n r² + 4 n r + 3n - 2 + r²` pour `n = k + 1`. -/
+/-- **Conditional cubic moment identity (`λ₁ = -1`, i.e., `S_{k+1} = S_k - 1`)**:
+`E[(n - S)(S - r)² | λ₁ = -1] = n² + n r² + 4 n r + 3n - 2 + r²` for `n = k + 1`. -/
 theorem hypercubeExpect_cubic_cond (k : ℕ) (r : ℝ) :
     hypercubeExpect k (fun s => (((k + 1 : ℕ) : ℝ) - (s - 1)) * ((s - 1) - r) ^ 2) =
       ((k + 1 : ℕ) : ℝ) ^ 2 + ((k + 1 : ℕ) : ℝ) * r ^ 2 +
@@ -74,12 +74,12 @@ theorem hypercubeExpect_cubic_cond (k : ℕ) (r : ℝ) :
   rw [hn]
   ring
 
-/-- Boost exact du poids cubique non-carré `(k - S) * (S - r)² ≥ 0` sur `{-1, +1}^k`. -/
+/-- Exact boost of the non-square cubic weight `(k - S) * (S - r)² ≥ 0` on `{-1, +1}^k`. -/
 def cubicFlipperBoost (k r : ℝ) : ℝ :=
   (k ^ 2 + k * r ^ 2 + 4 * k * r + 3 * k - 2 + r ^ 2) / (k * (k + r ^ 2 + 2 * r))
 
-/-- **Pont exact hypercube → `cubicFlipperBoost`** : pour tout `n = k + 1 ≥ 1` et `r ≥ 0`,
-le rapport exact `E[(n - S)(S - r)² | λ₁ = -1] / E[(n - S)(S - r)²]` vaut `cubicFlipperBoost (k + 1) r`. -/
+/-- **Exact hypercube → `cubicFlipperBoost` bridge**: for every `n = k + 1 ≥ 1` and `r ≥ 0`,
+the exact ratio `E[(n - S)(S - r)² | λ₁ = -1] / E[(n - S)(S - r)²]` equals `cubicFlipperBoost (k + 1) r`. -/
 theorem hypercubeExpect_cubic_ratio_eq (k : ℕ) (r : ℝ) :
     hypercubeExpect k (fun s => (((k + 1 : ℕ) : ℝ) - (s - 1)) * ((s - 1) - r) ^ 2) /
     hypercubeExpect (k + 1) (fun s => (((k + 1 : ℕ) : ℝ) - s) * (s - r) ^ 2) =
@@ -87,38 +87,38 @@ theorem hypercubeExpect_cubic_ratio_eq (k : ℕ) (r : ℝ) :
   rw [hypercubeExpect_cubic_cond, hypercubeExpect_cubic_uncond]
   rfl
 
-/-! ## 2. `W35-R2` : Comparaison au seuil Bombieri–Vinogradov (`θ = 1/2`) à `k = 23` à l'ordre 3 pur, modèle i.i.d. -/
+/-! ## 2. `W35-R2`: Comparison to the Bombieri–Vinogradov threshold (`θ = 1/2`) at `k = 23` at pure order 3, i.i.d. model -/
 
-/-- Pour `k = 23` et `r = 7/2` (polynôme cubique entier `(23 - S)(2S - 7)²`), `B₃(23, 7/2) = 4848 / 3887`. -/
+/-- For `k = 23` and `r = 7/2` (integer cubic polynomial `(23 - S)(2S - 7)²`), `B₃(23, 7/2) = 4848 / 3887`. -/
 theorem cubicFlipperBoost_23_7halves_eq :
     cubicFlipperBoost 23 (7 / 2) = 4848 / 3887 := by
   unfold cubicFlipperBoost
   norm_num
 
-/-- **Théorème `W35-R2a` (Franchissement strict du seuil BV pur `θ = 1/2` à l'ordre 3 par `(23 - S)(2S - 7)²`)** :
-à `k = 23`, `θ = 1/2`, `M₂₃ = 3,278`, `cubicFlipperBoost 23 (7/2) = 4848 / 3887` donne `2,04422 > 2` (`+2,21 %`). -/
+/-- **Theorem `W35-R2a` (Strict crossing of pure BV threshold `θ = 1/2` at order 3 by `(23 - S)(2S - 7)²`)**:
+at `k = 23`, `θ = 1/2`, `M₂₃ = 3.278`, `cubicFlipperBoost 23 (7/2) = 4848 / 3887` gives `2.04422 > 2` (`+2.21 %`). -/
 theorem cubic_flipper_23_7halves_beats_BV :
     2 < (1 / 2 : ℝ) * (3278 / 1000) * cubicFlipperBoost 23 (7 / 2) := by
   rw [cubicFlipperBoost_23_7halves_eq]
   norm_num
 
-/-- Pour `k = 23` et `r = 4` (polynôme cubique entier unitaire `(23 - S)(S - 4)²`), `B₃(23, 4) = 1348 / 1081`. -/
+/-- For `k = 23` and `r = 4` (monic integer cubic polynomial `(23 - S)(S - 4)²`), `B₃(23, 4) = 1348 / 1081`. -/
 theorem cubicFlipperBoost_23_4_eq :
     cubicFlipperBoost 23 4 = 1348 / 1081 := by
   unfold cubicFlipperBoost
   norm_num
 
-/-- **Théorème `W35-R2b` (Franchissement strict du seuil BV pur `θ = 1/2` à l'ordre 3 par `(23 - S)(S - 4)²`)** :
-à `k = 23`, `θ = 1/2`, `M₂₃ = 3,278`, `cubicFlipperBoost 23 4 = 1348 / 1081` donne `2,04382 > 2` (`+2,19 %`). -/
+/-- **Theorem `W35-R2b` (Strict crossing of pure BV threshold `θ = 1/2` at order 3 by `(23 - S)(S - 4)²`)**:
+at `k = 23`, `θ = 1/2`, `M₂₃ = 3.278`, `cubicFlipperBoost 23 4 = 1348 / 1081` gives `2.04382 > 2` (`+2.19 %`). -/
 theorem cubic_flipper_23_4_beats_BV :
     2 < (1 / 2 : ℝ) * (3278 / 1000) * cubicFlipperBoost 23 4 := by
   rw [cubicFlipperBoost_23_4_eq]
   norm_num
 
-/-! ## 3. `W35-R3` : Positivité ponctuelle sur `{-1, +1}^k` et principe des tiroirs cubique -/
+/-! ## 3. `W35-R3`: Pointwise nonnegativity on `{-1, +1}^k` and cubic pigeonhole principle -/
 
-/-- **Positivité ponctuelle du poids cubique** : pour toute famille `lam : Fin k → ℝ` bornée par `1`
-(en particulier `lam i = λ(n + h_i) ∈ {-1, +1}`), on a `((k : ℝ) - ∑ i, lam i) * (∑ i, lam i - r)² ≥ 0`. -/
+/-- **Pointwise nonnegativity of the cubic weight**: for every family `lam : Fin k → ℝ` bounded above by `1`
+(in particular `lam i = λ(n + h_i) ∈ {-1, +1}`), we have `((k : ℝ) - ∑ i, lam i) * (∑ i, lam i - r)² ≥ 0`. -/
 theorem cubic_weight_nonneg_of_sum_le {k : ℕ} (lam : Fin k → ℝ)
     (hlam : ∀ i : Fin k, lam i ≤ 1) (r : ℝ) :
     0 ≤ ((k : ℝ) - ∑ i : Fin k, lam i) * ((∑ i : Fin k, lam i) - r) ^ 2 := by
@@ -128,10 +128,10 @@ theorem cubic_weight_nonneg_of_sum_le {k : ℕ} (lam : Fin k → ℝ)
       _ = (k : ℝ) := by simp
   exact mul_nonneg (sub_nonneg.mpr hsum) (sq_nonneg _)
 
-/-- **Théorème `W35-R3` (Principe des tiroirs exact pour le poids cubique d'ordre 3 `(k - S n) * (S n - r)² ≥ 0`)** :
-si la somme pondérée `∑_{n ∈ I} W n * ((k : ℝ) - S n) * (S n - r)² * (∑_{i : Fin k} 1_P(n + H i) - 1) > 0`
-avec `W n ≥ 0` et `S n ≤ k`, alors il existe `n ∈ I` et deux indices distincts `i ≠ j` tels que
-`n + H i` et `n + H j` soient tous deux premiers. -/
+/-- **Theorem `W35-R3` (Exact pigeonhole principle for the order-3 cubic weight `(k - S n) * (S n - r)² ≥ 0`)**:
+if the weighted sum `∑_{n ∈ I} W n * ((k : ℝ) - S n) * (S n - r)² * (∑_{i : Fin k} 1_P(n + H i) - 1) > 0`
+with `W n ≥ 0` and `S n ≤ k`, then there exist `n ∈ I` and two distinct indices `i ≠ j` such that
+`n + H i` and `n + H j` are both prime. -/
 theorem exists_two_primes_of_cubic_flipper_pos {k : ℕ} (H : Fin k → ℕ)
     (I : Finset ℕ) (W S : ℕ → ℝ) (r : ℝ)
     (hW : ∀ n ∈ I, 0 ≤ W n)

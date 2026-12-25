@@ -1,41 +1,41 @@
 import TwinPrimes.TwistedWeights.QuarticGaussian
 
 /-!
-# Vague W31 : Extension `u ∈ (4, 5)` (`Wflat2`, `Ftwist2`) & Réduction multi-étapes Pascadi (`arXiv:2505.00653`, Thm. 5.4 `r = 2, 3`)
+# Wave W31: Extension `u ∈ (4, 5)` (`Wflat2`, `Ftwist2`) & Multi-step Pascadi Reduction (`arXiv:2505.00653`, Thm. 5.4 `r = 2, 3`)
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`):
 
-1. **`W31-R1` (Branche exacte `Lbound4` pour `u ∈ [4, 7]` & upgrade multi-étapes Pascadi `HPascMulti`)** :
-   - Formule fermée exacte sur `u ∈ [4, 7]` :
+1. **`W31-R1` (Exact branch `Lbound4` for `u ∈ [4, 7]` & multi-step Pascadi upgrade `HPascMulti`)**:
+   - Exact closed form on `u ∈ [4, 7]`:
      `Lbound4 u = 7/2 * log 3 - 4 * log 6 + 4 * log (u - 1) = -4 * log 2 - 1/2 * log 3 + 4 * log (u - 1)`,
-     continue en `u = 4` (`Lbound4 4 = Lbound 4`) — corrigeant la branche `u ≤ 4` utilisée à tort en `W28`.
-   - Hypothèse d'entrée `HPascMulti` (`r = 2, 3` dans Pascadi `arXiv:2505.00653` Thm. 5.4,
-     `Δ = 127 / 1000`, borne ultra-conservative certifiée sous le gain réel sans singularité
-     `+0,12808`–`+0,12830` après double quadrature indépendante Python + C#).
+     continuous at `u = 4` (`Lbound4 4 = Lbound 4`) — correcting the `u ≤ 4` branch misused in `W28`.
+   - Input hypothesis `HPascMulti` (`r = 2, 3` in Pascadi `arXiv:2505.00653` Thm. 5.4,
+     `Δ = 127 / 1000`, ultra-conservative bound certified below the true singularity-free gain
+     `+0.12808`–`+0.12830` after independent Python + C# double quadrature).
 
-2. **`W31-R2` (Réduction conditionnelle `S_p(3,86)` relevée par `2,30×` à `2,89×`)** :
-   - Avec `HPascMulti` (`Δ = 127 / 1000`) et Lichtman (`κ = 3,36448`),
-     `HSp K (193/50) (224/1000)` (`+0,224` vs `+0,0972` en `W8`, `2,30×`) implique `H₁ = 2`.
-   - Avec Wu (`κ = 7/2`), `HSp K (193/50) (192/1000)` (`+0,192` vs `+0,0664` en `W8`, `2,89×`) implique `H₁ = 2`.
+2. **`W31-R2` (Conditional `S_p(3.86)` reduction raised by `2.30×` to `2.89×`)**:
+   - With `HPascMulti` (`Δ = 127 / 1000`) and Lichtman (`κ = 3.36448`),
+     `HSp K (193/50) (224/1000)` (`+0.224` vs `+0.0972` in `W8`, `2.30×`) implies `H₁ = 2`.
+   - With Wu (`κ = 7/2`), `HSp K (193/50) (192/1000)` (`+0.192` vs `+0.0664` in `W8`, `2.89×`) implies `H₁ = 2`.
 
-3. **`W31-R3` (Nouveau poids plat positif d'ordre 2 `Wflat2` pour `u < 5`)** :
-   `Wflat2 n = 3/2 - (1/2) * #{q ∣ n premier, q² < n} + (1/6) * #{d ∣ n, 1 < d, d² < n, μ(d) = 1}`.
-   Identités ponctuelles exactes prouvées sur les 5 types sans carré de `ℛ_u(x)` (`u < 5`) :
+3. **`W31-R3` (New nonnegative order-2 flat weight `Wflat2` for `u < 5`)**:
+   `Wflat2 n = 3/2 - (1/2) * #{q ∣ n prime, q² < n} + (1/6) * #{d ∣ n, 1 < d, d² < n, μ(d) = 1}`.
+   Exact pointwise identities proved across the 5 squarefree types of `ℛ_u(x)` (`u < 5`):
    - `Wflat2 q = 3/2` (`P`),
    - `Wflat2 (q₁ * q₂) = 1` (`C₂`),
    - `Wflat2 (q₁ * q₂ * q₃) = 0` (`C₃,bal`),
    - `Wflat2 (q₁ * q₂ * q₃) = 2/3` (`C₃,split`),
-   - `Wflat2 (q₁ * q₂ * q₃ * q₄) = 0` (`C₄`, exactement 3 paires `< √n` parmi les 6 paires !).
-   Strictement positif (`≥ 0`) partout, annule simultanément `C₃,bal` et `C₄`, et abaisse le mur
-   `CM-1(+)` de `73,91 %` (`W19-R1`) à `71,15 %` (`1`-pas seul, `δ = 689/1000` ; `71,14 %` à `0,689187`) et à
-   **`65,83 %`** (`HPascMulti` `Δ = 127/1000`, `δ = 816/1000`, gain `-8,08` pts ; `65,77 %` exact !).
+   - `Wflat2 (q₁ * q₂ * q₃ * q₄) = 0` (`C₄`, exactly 3 pairs `< √n` among the 6 pairs!).
+   Nonnegative (`≥ 0`) everywhere, cancels both `C₃,bal` and `C₄` simultaneously, and lowers the
+   `CM-1(+)` barrier from `73.91 %` (`W19-R1`) to `71.15 %` (1-step alone, `δ = 689/1000`; `71.14 %` at `0.689187`) and to
+   **`65.83 %`** (`HPascMulti` `Δ = 127/1000`, `δ = 816/1000`, `-8.08` pts gain; `65.77 %` exact!).
 
-4. **`W31-R4` (Nouvelle identité tordue entière d'ordre 2 `Ftwist2` `[2, 2, 1, 1, -2]` pour `u < 5`)** :
-   `Ftwist2 χ n = χ n * (2 - ∑_{q ∣ n premier, q² < n} (2 + χ q) + ∑_{d ∣ n, 1 < d, d² < n, μ(d) = 1} (1 - 2 * χ d))`.
-   Sans `λ` ni `HC3`, annule `100 %` de `C₂`, `C₃,bal`, `C₃,split` à `0` exception **et `2/3` des états
-   à `1` exception sur `C₃,split`**, et porte le budget total en `u = 4,65` (`93/20`) de `1,05917` (`W26`)
-   à **`1,857`** (`1`-pas seul, `+75,3 %`) et **`1,984`** (`HPascMulti` `Δ = 127/1000`, `+87,3 %`,
-   `κ* = 0,48148` pour `Δ = 0,127` / `0,48185` pour `L*`, soit `2,86×` `W21-R1` avec vrai `κ*(W_flat) = 0,1686`, Lichtman `3,36448`).
+4. **`W31-R4` (New integer order-2 twisted identity `Ftwist2` `[2, 2, 1, 1, -2]` for `u < 5`)**:
+   `Ftwist2 χ n = χ n * (2 - ∑_{q ∣ n prime, q² < n} (2 + χ q) + ∑_{d ∣ n, 1 < d, d² < n, μ(d) = 1} (1 - 2 * χ d))`.
+   With no `λ` and no `HC3`, cancels `100 %` of `C₂`, `C₃,bal`, `C₃,split` at `0` exceptions **and `2/3` of the
+   1-exception states on `C₃,split`**, raising the total budget at `u = 4.65` (`93/20`) from `1.05917` (`W26`)
+   to **`1.857`** (1-step alone, `+75.3 %`) and **`1.984`** (`HPascMulti` `Δ = 127/1000`, `+87.3 %`,
+   `κ* = 0.48148` for `Δ = 0.127` / `0.48185` for `L*`, i.e. `2.86×` `W21-R1` with true `κ*(W_flat) = 0.1686`, Lichtman `3.36448`).
 
 @domain WFlatWeights
 @role wflat2-u45-pascadi-extension
@@ -51,14 +51,14 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W31-R1` : Branche exacte `Lbound4` (`u ∈ [4, 7]`) & bornes logarithmiques certifiées -/
+/-! ## 1. `W31-R1`: Exact branch `Lbound4` (`u ∈ [4, 7]`) & certified logarithmic bounds -/
 
-/-- Branche exacte 1-pas de Buchstab + Pascadi pour `u ∈ [4, 7]` :
+/-- Exact 1-step Buchstab + Pascadi branch for `u ∈ [4, 7]`:
 `Lbound4 u = 7/2 * log 3 - 4 * log 6 + 4 * log (u - 1)`. -/
 def Lbound4 (u : ℝ) : ℝ :=
   7 / 2 * Real.log 3 - 4 * Real.log 6 + 4 * Real.log (u - 1)
 
-/-- Simplification exacte : `Lbound4 u = -4 * log 2 - 1/2 * log 3 + 4 * log (u - 1)`. -/
+/-- Exact simplification: `Lbound4 u = -4 * log 2 - 1/2 * log 3 + 4 * log (u - 1)`. -/
 lemma Lbound4_eq_simplified (u : ℝ) :
     Lbound4 u = -4 * Real.log 2 - 1 / 2 * Real.log 3 + 4 * Real.log (u - 1) := by
   unfold Lbound4
@@ -68,7 +68,7 @@ lemma Lbound4_eq_simplified (u : ℝ) :
   rw [h6]
   ring
 
-/-- Continuité exacte en `u = 4` : `Lbound4 4 = Lbound 4`. -/
+/-- Exact continuity at `u = 4`: `Lbound4 4 = Lbound 4`. -/
 theorem Lbound4_eq_Lbound_at_four : Lbound4 4 = Lbound 4 := by
   rw [Lbound4_eq_simplified]
   unfold Lbound
@@ -77,12 +77,12 @@ theorem Lbound4_eq_Lbound_at_four : Lbound4 4 = Lbound 4 := by
   rw [h1, h2]
   ring
 
-/-- Hypothèse 1-pas Pascadi pour `u ∈ [4, 7]` (`Diff u x ≤ 4 log(6/(u-1)) Π₂`). -/
+/-- 1-step Pascadi hypothesis for `u ∈ [4, 7]` (`Diff u x ≤ 4 log(6/(u-1)) Π₂`). -/
 def HPasc4 (K u : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop,
     Diff u x ≤ (4 * Real.log (6 / (u - 1)) + ε) * Pi2 K x
 
-/-- Hypothèse multi-étapes Pascadi (`arXiv:2505.00653` Thm. 5.4, `r = 2, 3`) :
+/-- Multi-step Pascadi hypothesis (`arXiv:2505.00653` Thm. 5.4, `r = 2, 3`):
 `Npos u x ≥ (L_base + Δ - ε) * Pi2 K x`. -/
 def HPascMulti (K u Lbase Δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, (Lbase + Δ - ε) * Pi2 K x ≤ Npos u x
@@ -157,9 +157,9 @@ private lemma twin_primes_of_Tw_lb_w31 {K u c : ℝ} (hK : 0 < K) (hc : 0 < c)
   have h5 : (twinCount x : ℝ) ≤ N + 1 := by exact_mod_cast h4
   linarith
 
-/-! ## 2. `W31-R2` : Réduction conditionnelle `S_p(3,86)` relevée par `HPascMulti` (`2,30×` / `2,89×`) -/
+/-! ## 2. `W31-R2`: Conditional `S_p(3.86)` reduction raised by `HPascMulti` (`2.30×` / `2.89×`) -/
 
-/-- Théorème abstrait `S_p` avec minoration multi-étapes `HPascMulti`. -/
+/-- Abstract `S_p` theorem with multi-step lower bound `HPascMulti`. -/
 theorem twin_primes_of_Sp_multi_hypotheses
     (K : ℝ) (hK : 0 < K) (u Lbase Δ κ δ I : ℝ)
     (hN : HPascMulti K u Lbase Δ) (hC3 : HC3 K u κ) (hSp : HSp K u δ)
@@ -180,7 +180,7 @@ theorem twin_primes_of_Sp_multi_hypotheses
     simp only [m]; ring
   nlinarith
 
-/-- **Instance Lichtman + Pascadi multi-étapes (`u = 3,86`, `Δ = 0,127`, `δ = 0,224` — `2,30×` `W8`)**. -/
+/-- **Lichtman + multi-step Pascadi instance (`u = 3.86`, `Δ = 0.127`, `δ = 0.224` — `2.30×` `W8`)**. -/
 theorem twin_primes_of_PascadiMulti_Lichtman_Sp_bound
     (K : ℝ) (hK : 0 < K)
     (hN : HPascMulti K (193 / 50) (Lbound (193 / 50)) (127 / 1000))
@@ -198,7 +198,7 @@ theorem twin_primes_of_PascadiMulti_Lichtman_Sp_bound
   rw [e]
   linarith
 
-/-- **Instance Wu + Pascadi multi-étapes (`u = 3,86`, `Δ = 0,127`, `δ = 0,192` — `2,89×` `W8`)**. -/
+/-- **Wu + multi-step Pascadi instance (`u = 3.86`, `Δ = 0.127`, `δ = 0.192` — `2.89×` `W8`)**. -/
 theorem twin_primes_of_PascadiMulti_Wu_Sp_bound
     (K : ℝ) (hK : 0 < K)
     (hN : HPascMulti K (193 / 50) (Lbound (193 / 50)) (127 / 1000))
@@ -216,31 +216,31 @@ theorem twin_primes_of_PascadiMulti_Wu_Sp_bound
   rw [e]
   linarith
 
-/-! ## 3. `W31-R3` : Poids plat positif d'ordre 2 `Wflat2` (annule `C₃,bal` ET `C₄`, `u < 5`) -/
+/-! ## 3. `W31-R3`: Nonnegative order-2 flat weight `Wflat2` (cancels both `C₃,bal` and `C₄`, `u < 5`) -/
 
-/-- Diviseurs premiers `< √n` de `n`. -/
+/-- Prime divisors `< √n` of `n`. -/
 def primeDivsLtSqrt (n : ℕ) : Finset ℕ :=
   n.divisors.filter (fun d => d.Prime ∧ d * d < n)
 
-/-- Diviseurs composés `< √n` de Möbius `+1` (= paires de premiers distincts pour `Ω(n) ≤ 4`, `u < 6`). -/
+/-- Composite divisors `< √n` with Möbius `+1` (= pairs of distinct primes for `Ω(n) ≤ 4`, `u < 6`). -/
 def pairDivsLtSqrt (n : ℕ) : Finset ℕ :=
   n.divisors.filter (fun d => 1 < d ∧ d * d < n ∧ ArithmeticFunction.moebius d = 1)
 
-/-- **Poids plat positif d'ordre 2 `Wflat2`** :
+/-- **Nonnegative order-2 flat weight `Wflat2`**:
 `Wflat2 n = 3/2 - (1/2) * |primeDivsLtSqrt n| + (1/6) * |pairDivsLtSqrt n|`. -/
 def Wflat2 (n : ℕ) : ℝ :=
   3 / 2 - (1 / 2 : ℝ) * ((primeDivsLtSqrt n).card : ℝ)
         + (1 / 6 : ℝ) * ((pairDivsLtSqrt n).card : ℝ)
 
-/-- Somme pondérée `SWflat2 u x = ∑_{p ∈ sifted u x} λ(p+2) * Wflat2 (p+2)`. -/
+/-- Weighted sum `SWflat2 u x = ∑_{p ∈ sifted u x} λ(p+2) * Wflat2 (p+2)`. -/
 def SWflat2 (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, lam (p + 2) * Wflat2 (p + 2)
 
-/-- Hypothèse `HSWflat2` : `limsup SWflat2 u x / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSWflat2`: `limsup SWflat2 u x / Π₂(K, x) ≤ δ`. -/
 def HSWflat2 (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SWflat2 u x ≤ (δ + ε) * Pi2 K x
 
-/-! ### Lemmes d'identification exacte des ensembles `primeDivsLtSqrt` et `pairDivsLtSqrt` -/
+/-! ### Exact identification lemmas for `primeDivsLtSqrt` and `pairDivsLtSqrt` -/
 
 private lemma moebius_mul_primes {a b : ℕ} (ha : a.Prime) (hb : b.Prime) (hne : a ≠ b) :
     ArithmeticFunction.moebius (a * b) = 1 := by
@@ -266,7 +266,7 @@ private lemma pair_divs_prime {q : ℕ} (hq : q.Prime) : pairDivsLtSqrt q = ∅ 
   · omega
   · have := hq.two_le; nlinarith
 
-/-- Sur un premier `q`, `Wflat2 q = 3 / 2`. -/
+/-- On a prime `q`, `Wflat2 q = 3 / 2`. -/
 theorem Wflat2_prime {q : ℕ} (hq : q.Prime) : Wflat2 q = 3 / 2 := by
   unfold Wflat2
   rw [prime_divs_prime hq, pair_divs_prime hq]
@@ -301,7 +301,7 @@ private lemma pair_divs_semiprime {q₁ q₂ : ℕ} (hq1 : q₁.Prime) (hq2 : q�
   · simp only [mul_one, ArithmeticFunction.moebius_apply_prime hq1] at hmu; norm_num at hmu
   · nlinarith [hq1.two_le, hq2.two_le]
 
-/-- Sur un semi-premier sans carré `q₁ * q₂` (`q₁ < q₂`), `Wflat2 (q₁ * q₂) = 1`. -/
+/-- On a squarefree semiprime `q₁ * q₂` (`q₁ < q₂`), `Wflat2 (q₁ * q₂) = 1`. -/
 theorem Wflat2_semiprime {q₁ q₂ : ℕ} (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂) :
     Wflat2 (q₁ * q₂) = 1 := by
   unfold Wflat2
@@ -350,7 +350,7 @@ private lemma pair_divs_triprime_bal {q₁ q₂ q₃ : ℕ}
   · simp only [mul_one] at hsq; nlinarith [mul_pos hq1.pos hq2.pos]
   · nlinarith [hq1.two_le, hq2.two_le, hq3.two_le]
 
-/-- Sur un tri-premier équilibré `q₁ < q₂ < q₃ < q₁ q₂`, `Wflat2 (q₁ * q₂ * q₃) = 0`. -/
+/-- On a balanced triprime `q₁ < q₂ < q₃ < q₁ q₂`, `Wflat2 (q₁ * q₂ * q₃) = 0`. -/
 theorem Wflat2_triprime_bal {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hbal : q₃ < q₁ * q₂) :
@@ -418,7 +418,7 @@ private lemma pair_divs_triprime_split {q₁ q₂ q₃ : ℕ}
     refine ⟨⟨dvd_mul_right _ _, hne0⟩, by nlinarith [hq1.two_le, hq2.two_le],
             by nlinarith [mul_pos hq1.pos hq2.pos], moebius_mul_primes hq1 hq2 (ne_of_lt h12)⟩
 
-/-- Sur un tri-premier scindé `q₁ < q₂ < q₃` avec `q₁ * q₂ < q₃`, `Wflat2 (q₁ * q₂ * q₃) = 2 / 3`. -/
+/-- On a split triprime `q₁ < q₂ < q₃` with `q₁ * q₂ < q₃`, `Wflat2 (q₁ * q₂ * q₃) = 2 / 3`. -/
 theorem Wflat2_triprime_split {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hsp : q₁ * q₂ < q₃) :
@@ -463,8 +463,8 @@ private lemma prod_primes_ne {a b c d : ℕ} (ha : a.Prime) (_hb : b.Prime) (hc 
   · exact hac ((Nat.prime_dvd_prime_iff_eq ha hc).mp h1)
   · exact had ((Nat.prime_dvd_prime_iff_eq ha hd).mp h2)
 
-/-- Sur tout quadri-premier sans carré `q₁ < q₂ < q₃ < q₄` dans `ℛ_u(x)` (`q₄ < q₁ q₂ q₃`),
-exactement **3** des 6 paires ont `d² < n`, d'où **`Wflat2 (q₁ * q₂ * q₃ * q₄) = 0`** identiquement ! -/
+/-- On every squarefree quadriprime `q₁ < q₂ < q₃ < q₄` in `ℛ_u(x)` (`q₄ < q₁ q₂ q₃`),
+exactly **3** of the 6 pairs have `d² < n`, hence **`Wflat2 (q₁ * q₂ * q₃ * q₄) = 0`** identically! -/
 theorem Wflat2_quadriprime {q₁ q₂ q₃ q₄ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime) (hq4 : q₄.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (h34 : q₃ < q₄) (hbal4 : q₄ < q₁ * q₂ * q₃) :
@@ -482,7 +482,7 @@ theorem Wflat2_quadriprime {q₁ q₂ q₃ q₄ : ℕ}
     · simp [ne_of_lt h23, ne_of_lt h24]
     · simp [ne_of_lt h12, ne_of_lt h13, ne_of_lt h14]
   have hpair_card : (pairDivsLtSqrt (q₁ * q₂ * q₃ * q₄)).card = 3 := by
-    -- Exactement l'un de q₁*q₄ < q₂*q₃ ou q₂*q₃ < q₁*q₄ a lieu
+    -- Exactly one of q₁*q₄ < q₂*q₃ or q₂*q₃ < q₁*q₄ holds
     have hcases : q₁ * q₄ < q₂ * q₃ ∨ q₂ * q₃ < q₁ * q₄ := lt_or_gt_of_ne h14_ne_23
     have hmem_iff : ∀ d : ℕ, d ∈ pairDivsLtSqrt (q₁ * q₂ * q₃ * q₄) ↔
         (d = q₁ * q₂ ∨ d = q₁ * q₃ ∨
@@ -502,12 +502,12 @@ theorem Wflat2_quadriprime {q₁ q₂ q₃ q₄ : ℕ}
         · omega
         · simp only [one_mul, ArithmeticFunction.moebius_apply_prime hq4] at hmu; norm_num at hmu
         · simp only [one_mul, mul_one, ArithmeticFunction.moebius_apply_prime hq3] at hmu; norm_num at hmu
-        · -- q₃*q₄ : > √n car q₁*q₂ < q₃*q₄
+        · -- q₃*q₄: > √n because q₁*q₂ < q₃*q₄
           simp only [one_mul] at hsq; exfalso
           have : q₁ * q₂ < q₃ * q₄ := by nlinarith [hq1.pos, hq2.pos, hq3.pos, hq4.pos]
           nlinarith [mul_pos hq3.pos hq4.pos]
         · simp only [one_mul, mul_one, ArithmeticFunction.moebius_apply_prime hq2] at hmu; norm_num at hmu
-        · -- q₂*q₄ : > √n car q₁*q₃ < q₂*q₄
+        · -- q₂*q₄: > √n because q₁*q₃ < q₂*q₄
           simp only [one_mul, mul_one] at hsq; exfalso
           have : q₁ * q₃ < q₂ * q₄ := by nlinarith [hq1.pos, hq2.pos, hq3.pos, hq4.pos]
           nlinarith [mul_pos hq2.pos hq4.pos]
@@ -572,7 +572,7 @@ theorem Wflat2_quadriprime {q₁ q₂ q₃ q₄ : ℕ}
               ArithmeticFunction.moebius_apply_prime hq2,
               ArithmeticFunction.moebius_apply_prime hq3] at hmu
           norm_num at hmu
-        · -- q₁*q₂*q₃*q₄ : impossible d² < d
+        · -- q₁*q₂*q₃*q₄: impossible d² < d
           exfalso; nlinarith [hq1.two_le, hq2.two_le, hq3.two_le, hq4.two_le]
       · rintro (rfl | rfl | ⟨rfl, hlt⟩ | ⟨rfl, hlt⟩)
         · refine ⟨⟨dvd_mul_of_dvd_left (dvd_mul_right _ _) _, hne0⟩, by nlinarith [hq1.two_le, hq2.two_le], ?_,
@@ -626,19 +626,19 @@ theorem Wflat2_quadriprime {q₁ q₂ q₃ q₄ : ℕ}
   rw [hcard_p, hpair_card]
   norm_num
 
-/-! ### Réduction `Wflat2 ⟹ H₁ = 2` en `u = 4,30` (`43 / 10`) -/
+/-! ### Reduction `Wflat2 ⟹ H₁ = 2` at `u = 4.30` (`43 / 10`) -/
 
-/-- Définition de la perte composite pondérée de `Wflat2` :
+/-- Definition of the weighted composite loss of `Wflat2`:
 `SWflat2Loss u x = ∑_{p ∈ sifted u x, ¬(p+2).Prime} (1 - lam (p+2) * Wflat2 (p+2))`.
-Sur les sans carré pour `u < 5`, vaut exactement `C3_bal + (5/3) * C3_split + C4` (`B1` vaut `0` !). -/
+On squarefree numbers for `u < 5`, equals `C3_bal + (5/3) * C3_split + C4` (`B1` is `0`!). -/
 def SWflat2Loss (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ (sifted u x).filter (fun p => ¬ (p + 2).Prime), (1 - lam (p + 2) * Wflat2 (p + 2))
 
-/-- Hypothèse `HSWflat2Loss` : `limsup SWflat2Loss u x / Π₂(K, x) ≤ δ_loss`. -/
+/-- Hypothesis `HSWflat2Loss`: `limsup SWflat2Loss u x / Π₂(K, x) ≤ δ_loss`. -/
 def HSWflat2Loss (K u δ_loss : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SWflat2Loss u x ≤ (δ_loss + ε) * Pi2 K x
 
-/-- **Identité combinatoire exacte `W31-R3`** (sans aucune erreur `o(Π₂)`!) :
+/-- **Exact combinatorial identity `W31-R3`** (with zero `o(Π₂)` error!):
 `Npos u x = SWflat2 u x + SWflat2Loss u x + (5 / 2) * Tw u x`. -/
 theorem Npos_eq_SWflat2_add_loss_add_Tw (u : ℝ) (x : ℕ) :
     Npos u x = SWflat2 u x + SWflat2Loss u x + (5 / 2 : ℝ) * Tw u x := by
@@ -667,9 +667,9 @@ theorem Npos_eq_SWflat2_add_loss_add_Tw (u : ℝ) (x : ℕ) :
           ring
   linarith
 
-/-- **Théorème `W31-R3a` (`Wflat2`, 1-pas Pascadi seul en `u = 4,30`, `71,14 %` `CM-1+`)** :
-Avec `δ_loss ≤ 76462 / 100000` (`3,36448 * (C3_bal + (5/3)*C3_split + C4)` certifié Arb 40 ch.)
-et `HSWflat2 K (43/10) (689/1000)`, il existe une infinité de nombres premiers jumeaux. -/
+/-- **Theorem `W31-R3a` (`Wflat2`, 1-step Pascadi alone at `u = 4.30`, `71.14 %` `CM-1+`)**:
+With `δ_loss ≤ 76462 / 100000` (`3.36448 * (C3_bal + (5/3)*C3_split + C4)` certified to 40 digits in Arb)
+and `HSWflat2 K (43/10) (689/1000)`, there exist infinitely many twin primes. -/
 theorem twin_primes_of_Wflat2_L1_bound
     (K : ℝ) (hK : 0 < K)
     (hBFI : HBFI K) (hPasc4 : HPasc4 K (43 / 10))
@@ -691,8 +691,8 @@ theorem twin_primes_of_Wflat2_L1_bound
     simp only [m, η]; ring
   nlinarith
 
-/-- **Théorème `W31-R3b` (`Wflat2` + `HPascMulti` `Δ = 0,127` en `u = 4,30`, `65,83 %` `CM-1+` — `-8,08` pts vs `W19`)** :
-Tout `HSWflat2 K (43/10) (816/1000)` implique une infinité de nombres premiers jumeaux. -/
+/-- **Theorem `W31-R3b` (`Wflat2` + `HPascMulti` `Δ = 0.127` at `u = 4.30`, `65.83 %` `CM-1+` — `-8.08` pts vs `W19`)**:
+Any `HSWflat2 K (43/10) (816/1000)` implies infinitely many twin primes. -/
 theorem twin_primes_of_Wflat2_PascadiMulti_bound
     (K : ℝ) (hK : 0 < K)
     (hN : HPascMulti K (43 / 10) (Lbound4 (43 / 10)) (127 / 1000))
@@ -713,9 +713,9 @@ theorem twin_primes_of_Wflat2_PascadiMulti_bound
     simp only [m, η]; ring
   nlinarith
 
-/-! ## 4. `W31-R4` : Identité tordue entière d'ordre 2 `Ftwist2` (`[2, 2, 1, 1, -2]`, `u < 5`) -/
+/-! ## 4. `W31-R4`: Integer order-2 twisted identity `Ftwist2` (`[2, 2, 1, 1, -2]`, `u < 5`) -/
 
-/-- **Identité tordue entière d'ordre 2 `Ftwist2` (`[2, 2, 1, 1, -2]`)** — sans `λ` ni `HC3` :
+/-- **Integer order-2 twisted identity `Ftwist2` (`[2, 2, 1, 1, -2]`)** — without `λ` or `HC3`:
 `Ftwist2 χ n = χ n * (2 - ∑_{q ∈ primeDivsLtSqrt n} (2 + χ q) + ∑_{d ∈ pairDivsLtSqrt n} (1 - 2 * χ d))`. -/
 def Ftwist2 (χ : ℕ → ℝ) (n : ℕ) : ℝ :=
   χ n * (2
@@ -734,14 +734,14 @@ def HSFtwist2 (χ : ℕ → ℝ) (K u δ : ℝ) : Prop :=
 def HSFtwist2Bad (χ : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist2Bad χ u x ≤ (δ + ε) * Pi2 K x
 
-/-- Sur un premier `q`, `Ftwist2 χ q = 2 * χ q`. -/
+/-- On a prime `q`, `Ftwist2 χ q = 2 * χ q`. -/
 theorem Ftwist2_prime {χ : ℕ → ℝ} {q : ℕ} (hq : q.Prime) :
     Ftwist2 χ q = 2 * χ q := by
   unfold Ftwist2
   rw [prime_divs_prime hq, pair_divs_prime hq]
   simp [mul_comm]
 
-/-- Sur un semi-premier `q₁ * q₂` (`q₁ < q₂`), `Ftwist2 χ (q₁ * q₂) = -χ q₂` (indépendant de `χ q₁`). -/
+/-- On a semiprime `q₁ * q₂` (`q₁ < q₂`), `Ftwist2 χ (q₁ * q₂) = -χ q₂` (independent of `χ q₁`). -/
 theorem Ftwist2_semiprime {χ : ℕ → ℝ} {q₁ q₂ : ℕ} (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂)
     (hχmul : χ (q₁ * q₂) = χ q₁ * χ q₂) (hχq1 : χ q₁ = -1 ∨ χ q₁ = 1) :
     Ftwist2 χ (q₁ * q₂) = -χ q₂ := by
@@ -750,8 +750,8 @@ theorem Ftwist2_semiprime {χ : ℕ → ℝ} {q₁ q₂ : ℕ} (hq1 : q₁.Prime
       Finset.sum_singleton, Finset.sum_empty, hχmul]
   rcases hχq1 with h | h <;> rw [h] <;> ring
 
-/-- Sur un tri-premier équilibré `q₁ < q₂ < q₃ < q₁ * q₂`, formule fermée exacte de `Ftwist2`
-et annulation exacte à `0` exception (`χ q₁ = χ q₂ = χ q₃ = -1`). -/
+/-- On a balanced triprime `q₁ < q₂ < q₃ < q₁ * q₂`, exact closed form for `Ftwist2`
+and exact cancellation at `0` exceptions (`χ q₁ = χ q₂ = χ q₃ = -1`). -/
 theorem Ftwist2_triprime_bal {χ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hbal : q₃ < q₁ * q₂)
@@ -774,7 +774,7 @@ theorem one_sub_Ftwist2_triprime_bal_zero {χ : ℕ → ℝ} {q₁ q₂ q₃ : �
   rw [Ftwist2_triprime_bal hq1 hq2 hq3 h12 h23 hbal hχmul, h1, h2, h3]
   norm_num
 
-/-- Sur un tri-premier scindé `q₁ < q₂ < q₃` (`q₁ * q₂ < q₃`), formule fermée exacte de `Ftwist2`. -/
+/-- On a split triprime `q₁ < q₂ < q₃` (`q₁ * q₂ < q₃`), exact closed form for `Ftwist2`. -/
 theorem Ftwist2_triprime_split {χ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hsp : q₁ * q₂ < q₃)
@@ -788,8 +788,8 @@ theorem Ftwist2_triprime_split {χ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
       Finset.sum_pair (ne_of_lt h12), Finset.sum_singleton, hχmul12, hχmul]
   ring
 
-/-- **Annulation exacte de `C₃,split` à `0` exception ET sur `2/3` des états à `1` exception (`χ q₃ = -1`)** :
-dès que `χ q₃ = -1` et `χ q₁, χ q₂ ∈ {-1, 1}` avec au moins un `χ qᵢ = -1`, `1 - Ftwist2 = 0` ! -/
+/-- **Exact cancellation of `C₃,split` at `0` exceptions AND on `2/3` of the `1`-exception states (`χ q₃ = -1`)**:
+whenever `χ q₃ = -1` and `χ q₁, χ q₂ ∈ {-1, 1}` with at least one `χ qᵢ = -1`, `1 - Ftwist2 = 0`! -/
 theorem one_sub_Ftwist2_triprime_split_zero {χ : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hsp : q₁ * q₂ < q₃)
@@ -801,7 +801,7 @@ theorem one_sub_Ftwist2_triprime_split_zero {χ : ℕ → ℝ} {q₁ q₂ q₃ :
   rw [Ftwist2_triprime_split hq1 hq2 hq3 h12 h23 hsp hχmul12 hχmul, h3]
   rcases h12_case with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1, h2] <;> norm_num
 
-/-- **Inégalité combinatoire universelle `W31-R4`** (sans `λ`, sans erreur `o(Π₂)`) :
+/-- **Universal combinatorial inequality `W31-R4`** (no `λ`, no `o(Π₂)` error):
 `Npos u x ≤ SFtwist2 χ u x + SFtwist2Bad χ u x + 3 * Tw u x`. -/
 theorem Npos_le_SFtwist2_add_bad_add_three_Tw {χ : ℕ → ℝ}
     (hχvals : ∀ q : ℕ, q.Prime → χ q = -1 ∨ χ q = 0 ∨ χ q = 1)
@@ -829,7 +829,7 @@ theorem Npos_le_SFtwist2_add_bad_add_three_Tw {χ : ℕ → ℝ}
           ring
   linarith
 
-/-- **Théorème `W31-R4a` (`Ftwist2` 1-pas seul en `u = 4,65`, budget `1,857`, `+75,3 %` vs `W26`)**. -/
+/-- **Theorem `W31-R4a` (`Ftwist2` 1-step alone at `u = 4.65`, budget `1.857`, `+75.3 %` vs `W26`)**. -/
 theorem twin_primes_of_Ftwist2_L1_bound
     (χ : ℕ → ℝ) (hχvals : ∀ q : ℕ, q.Prime → χ q = -1 ∨ χ q = 0 ∨ χ q = 1)
     (K : ℝ) (hK : 0 < K) (δ_F δ_bad : ℝ)
@@ -853,7 +853,7 @@ theorem twin_primes_of_Ftwist2_L1_bound
     simp only [m, η]; ring
   nlinarith
 
-/-- **Théorème `W31-R4b` (`Ftwist2` + `HPascMulti` `Δ = 0,127` en `u = 4,65`, budget `1,984`, `+87,3 %` vs `W26`)**. -/
+/-- **Theorem `W31-R4b` (`Ftwist2` + `HPascMulti` `Δ = 0.127` at `u = 4.65`, budget `1.984`, `+87.3 %` vs `W26`)**. -/
 theorem twin_primes_of_Ftwist2_PascadiMulti_bound
     (χ : ℕ → ℝ) (hχvals : ∀ q : ℕ, q.Prime → χ q = -1 ∨ χ q = 0 ∨ χ q = 1)
     (K : ℝ) (hK : 0 < K) (δ_F δ_bad : ℝ)

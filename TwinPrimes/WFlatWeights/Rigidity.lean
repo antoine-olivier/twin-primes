@@ -2,26 +2,26 @@ import TwinPrimes.AlgebraicGeometry.HypersurfaceCeiling
 import TwinPrimes.WFlatWeights.SiegelCharacters
 
 /-!
-# Résultats exacts de la vague W23 (`W23-R1`, `W23-R2`, `W23-R3`)
+# Exact Results of Wave W23 (`W23-R1`, `W23-R2`, `W23-R3`)
 
-1. **`W23-R1` (Rigidité signée globale de `W_flat` sur tout `ℝ`, extension de `W20-R1`)** :
-   Pour la famille à un paramètre réel `Wa a n = 1 + a * ∑_{d ∣ n, d² < n} μ(d)`
-   (qui vaut `1 + a` sur `ℙ`, `1` sur `P₂`, et `1 - 2a` sur `C₃`), la borne critique
-   `Scrit Np_lb D1_ub C3_ub a` atteint son **unique maximum global sur tout `ℝ`**
-   (y compris parmi les poids signés `a > 1/2` où `Wa a C₃ < 0`) exactement en `a = 1/2`
-   (`W_flat`), dès que `Np_lb < D1_ub` et `Np_lb - D1_ub + 4 * C3_ub > 0`.
-2. **`W23-R2` (Rigidité multi-caractères `r = 1` & raffinement quadratique `4,041 %` de `W21-R1`)** :
-   - Toute combinaison linéaire `f = c₁ χ₁ + c₂ χ₂ + c₁₂ χ₁ χ₂` satisfaisant les bornes
-     prétentieuses sur `ℙ` (`c₁ + c₂ - c₁₂ ≤ 1`) et `P₂` (`c₁ + c₂ + c₁₂ ≥ 1`) vérifie
-     `0 ≤ c₁₂` et `err₁ + err₂ = 2 + 2 * c₁₂ ≥ 2` (`r = 1` optimal).
-   - Le couplage bilinéaire exact `δ * (1 - δ)` relève le seuil uniforme de `W21-R1`
-     à `δ ≤ 4041 / 100000` (`4,041 %`, gain `+4,21 %` relatif).
-3. **`W23-R3` (Plafond universel `≤ 5/6 < 1` sur les intersections complètes de `n - 1` quadriques dans `ℙⁿ`)** :
-   Pour tout `n ≥ 3`, l'exposant de taille de famille d'une courbe intersection complète
-   de `n - 1` quadriques dans `ℙⁿ` (degré du discriminant de Benoist 2012 :
-   `(n - 1) * n * (n + 1) * 2^(n - 3)`) vaut exactement `(n + 2) / (n * 2^(n - 2)) ≤ 5 / 6 < 1`,
-   avec égalité unique en `n = 3` (intersection de 2 quadriques dans `ℙ³`, `20 / 24 = 5 / 6`,
-   second plongement canonique d'une courbe elliptique).
+1. **`W23-R1` (Global signed rigidity of `W_flat` over all of `ℝ`, extending `W20-R1`)**:
+   For the one-real-parameter family `Wa a n = 1 + a * ∑_{d ∣ n, d² < n} μ(d)`
+   (which equals `1 + a` on `ℙ`, `1` on `P₂`, and `1 - 2a` on `C₃`), the critical bound
+   `Scrit Np_lb D1_ub C3_ub a` attains its **unique global maximum over all `ℝ`**
+   (including among signed weights `a > 1/2` where `Wa a C₃ < 0`) at `a = 1/2`
+   (`W_flat`), whenever `Np_lb < D1_ub` and `Np_lb - D1_ub + 4 * C3_ub > 0`.
+2. **`W23-R2` (Multi-character rigidity `r = 1` & quadratic refinement `4.041 %` of `W21-R1`)**:
+   - Every linear combination `f = c₁ χ₁ + c₂ χ₂ + c₁₂ χ₁ χ₂` satisfying the pretentious
+     bounds on `ℙ` (`c₁ + c₂ - c₁₂ ≤ 1`) and `P₂` (`c₁ + c₂ + c₁₂ ≥ 1`) satisfies
+     `0 ≤ c₁₂` and `err₁ + err₂ = 2 + 2 * c₁₂ ≥ 2` (`r = 1` optimal).
+   - The exact bilinear coupling `δ * (1 - δ)` raises the uniform threshold of `W21-R1`
+     to `δ ≤ 4041 / 100000` (`4.041 %`, a `+4.21 %` relative gain).
+3. **`W23-R3` (Universal ceiling `≤ 5/6 < 1` on complete intersections of `n - 1` quadrics in `ℙⁿ`)**:
+   For every `n ≥ 3`, the family-size exponent of a complete intersection curve
+   of `n - 1` quadrics in `ℙⁿ` (Benoist 2012 discriminant degree:
+   `(n - 1) * n * (n + 1) * 2^(n - 3)`) is exactly `(n + 2) / (n * 2^(n - 2)) ≤ 5 / 6 < 1`,
+   with unique equality at `n = 3` (intersection of 2 quadrics in `ℙ³`, `20 / 24 = 5 / 6`,
+   second canonical embedding of an elliptic curve).
 
 @domain WFlatWeights
 @role wflat-signed-rigidity
@@ -33,7 +33,7 @@ import TwinPrimes.WFlatWeights.SiegelCharacters
 
 namespace TwinSp
 
-/-! ## 1. Théorème `W23-R1` : rigidité signée globale de `W_flat` sur tout `ℝ` -/
+/-! ## 1. Theorem `W23-R1`: global signed rigidity of `W_flat` over all `ℝ` -/
 
 noncomputable def Wa (a : ℝ) (n : ℕ) : ℝ :=
   1 + a * ∑ d ∈ n.divisors.filter (fun d => d * d < n),
@@ -65,15 +65,15 @@ theorem Wa_triprime (a : ℝ) {q₁ q₂ q₃ : ℕ}
   rw [Wa_eq_linear_Wflat, Wflat_triprime hq1 hq2 hq3 h12 h13 h23 hb1 hb2 hb3]
   ring
 
-/-- Seuil critique `S_crit(a)` sur tout `a ∈ ℝ` (positif `a ≤ 1/2` et signé `a > 1/2`). -/
+/-- Critical threshold `S_crit(a)` over all `a ∈ ℝ` (nonnegative `a ≤ 1/2` and signed `a > 1/2`). -/
 noncomputable def Scrit (Np_lb D1_ub C3_ub a : ℝ) : ℝ :=
   if a ≤ 1 / 2 then
     (1 + a) * Np_lb - a * D1_ub - 2 * (1 - 2 * a) * C3_ub
   else
     (1 + a) * Np_lb - a * D1_ub
 
-/-- **Théorème `W23-R1`** : sous `Np_lb < D1_ub` et `0 < Np_lb - D1_ub + 4 * C3_ub`,
-`W_flat` (`a = 1/2`) est l'unique maximum global strict de `Scrit` sur tout `ℝ`. -/
+/-- **Theorem `W23-R1`**: under `Np_lb < D1_ub` and `0 < Np_lb - D1_ub + 4 * C3_ub`,
+`W_flat` (`a = 1/2`) is the unique strict global maximum of `Scrit` over all `ℝ`. -/
 theorem Scrit_le_half (Np_lb D1_ub C3_ub a : ℝ)
     (h1 : Np_lb < D1_ub)
     (h2 : 0 < Np_lb - D1_ub + 4 * C3_ub) :
@@ -98,26 +98,26 @@ theorem Scrit_strict_lt_half (Np_lb D1_ub C3_ub a : ℝ)
   · have ha' : 1 / 2 < a := not_le.mp ha
     nlinarith
 
-/-! ## 2. Théorème `W23-R2` : rigidité multi-caractères (`r = 1`) & raffinement quadratique -/
+/-! ## 2. Theorem `W23-R2`: multi-character rigidity (`r = 1`) & quadratic refinement -/
 
-/-- Rigidité `r = 2` caractères quadratiques : toute combinaison prétentieuse satisfait
-`0 ≤ c₁₂` et `err₁ + err₂ = 2 + 2 * c₁₂ ≥ 2`. -/
+/-- Rigidity for `r = 2` quadratic characters: every pretentious combination satisfies
+`0 ≤ c₁₂` and `err₁ + err₂ = 2 + 2 * c₁₂ ≥ 2`. -/
 theorem multi_char_r2_rigidity (c₁ c₂ c₁₂ : ℝ)
     (hP : c₁ + c₂ - c₁₂ ≤ 1)
     (hP2 : 1 ≤ c₁ + c₂ + c₁₂) :
     0 ≤ c₁₂ ∧ 2 ≤ (1 + c₁ - c₂ + c₁₂) + (1 - c₁ + c₂ + c₁₂) := by
   constructor <;> linarith
 
-/-- Raffinement quadratique exact de `W21-R1` : `δ ≤ 4041/100000` garantit
-`δ * (1 - δ) ≤ 38779/1000000` (gain `+4,21 %` relatif sur le seuil linéaire `3,878 %`). -/
+/-- Exact quadratic refinement of `W21-R1`: `δ ≤ 4041/100000` guarantees
+`δ * (1 - δ) ≤ 38779/1000000` (`+4.21 %` relative gain over the linear threshold `3.878 %`). -/
 theorem siegel_quadratic_threshold_improvement {δ : ℝ}
     (_h0 : 0 ≤ δ) (hδ : δ ≤ 4041 / 100000) :
     δ * (1 - δ) ≤ 38779 / 1000000 := by
   nlinarith
 
-/-! ## 3. Théorème `W23-R3` : plafond universel `≤ 5/6 < 1` pour `n - 1` quadriques dans `ℙⁿ` -/
+/-! ## 3. Theorem `W23-R3`: universal ceiling `≤ 5/6 < 1` for `n - 1` quadrics in `ℙⁿ` -/
 
-/-- Forme entière exacte : pour tout `n ≥ 3`, `6 * (n + 2) ≤ 5 * n * 2^(n - 2)`. -/
+/-- Exact integer form: for all `n ≥ 3`, `6 * (n + 2) ≤ 5 * n * 2^(n - 2)`. -/
 theorem quadric_ci_exponent_nat {n : ℕ} (hn : 3 ≤ n) :
     6 * (n + 2) ≤ 5 * n * 2 ^ (n - 2) := by
   induction n, hn using Nat.le_induction with
@@ -128,8 +128,8 @@ theorem quadric_ci_exponent_nat {n : ℕ} (hn : 3 ≤ n) :
     have hpow : 1 ≤ 2 ^ (k - 2) := Nat.one_le_two_pow
     nlinarith
 
-/-- Théorème `W23-R3` (forme réelle) : pour toute intersection complète lisse de `n - 1`
-quadriques dans `ℙⁿ` (`n ≥ 3`), l'exposant `(n + 2) / (n * 2^(n - 2))` est `≤ 5/6 < 1`. -/
+/-- Theorem `W23-R3` (real form): for every smooth complete intersection of `n - 1`
+quadrics in `ℙⁿ` (`n ≥ 3`), the exponent `(n + 2) / (n * 2^(n - 2))` is `≤ 5/6 < 1`. -/
 theorem quadric_ci_exponent_le_five_sixths {n : ℕ} (hn : 3 ≤ n) :
     ((n + 2 : ℕ) : ℝ) / ((n : ℝ) * (2 : ℝ) ^ (n - 2)) ≤ 5 / 6 := by
   have hnat := quadric_ci_exponent_nat hn
@@ -141,7 +141,7 @@ theorem quadric_ci_exponent_le_five_sixths {n : ℕ} (hn : 3 ≤ n) :
   simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_add, Nat.cast_ofNat] at hcast ⊢
   linarith
 
-/-- Égalité exacte `5/6` en `n = 3` (intersection complète de deux quadriques dans `ℙ³`,
+/-- Exact equality `5/6` at `n = 3` (complete intersection of two quadrics in `ℙ³`,
 `20 / 24 = 5 / 6`). -/
 theorem two_quadrics_P3_exponent_exact :
     ((2 * Nat.choose (3 + 2) 2 : ℕ) : ℝ) / (24 : ℝ) = 5 / 6 := by

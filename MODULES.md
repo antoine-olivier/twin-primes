@@ -6,11 +6,11 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 
 ## Summary
 
-- **Modules**: **143** across **15** domains
-- **Theorems**: **921** (`lemma`: 236, `structure`: 32, `def`: 576)
-- **Axiom checks (`#print axioms`)**: **739**
+- **Modules**: **145** across **15** domains
+- **Theorems**: **944** (`lemma`: 245, `structure`: 32, `def`: 589)
+- **Axiom checks (`#print axioms`)**: **760**
 - **Hygiene gate**: **PASS** (`0` sorry, `0` axiom decls, `0` native_decide, `0` local paths)
-- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `4a5ff8d0f1af`)
+- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `20b0636b039c`)
 
 ## Domains
 
@@ -24,7 +24,7 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 | [`DispersionBounds`](#dispersionbounds) | 2 | 12 | 0 | 0 | 17 | 10 |
 | [`FlipperWeights`](#flipperweights) | 5 | 60 | 10 | 0 | 7 | 60 |
 | [`GapInteriors`](#gapinteriors) | 4 | 16 | 0 | 0 | 1 | 16 |
-| [`ParityBarriers`](#paritybarriers) | 18 | 79 | 15 | 0 | 50 | 62 |
+| [`ParityBarriers`](#paritybarriers) | 20 | 102 | 24 | 0 | 63 | 83 |
 | [`ShortGapFrequency`](#shortgapfrequency) | 34 | 108 | 87 | 6 | 127 | 90 |
 | [`SignedSumReduction`](#signedsumreduction) | 3 | 13 | 33 | 0 | 21 | 13 |
 | [`Targets`](#targets) | 4 | 15 | 0 | 0 | 1 | 15 |
@@ -131,7 +131,7 @@ Folder: [`TwinPrimes/GapInteriors/`](TwinPrimes/GapInteriors/) · 4 modules · 1
 
 ## ParityBarriers
 
-Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 18 modules · 79 theorems · 62 axiom checks
+Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 20 modules · 102 theorems · 83 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -139,8 +139,10 @@ Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 18 modules
 | [`CarrySquare.lean`](TwinPrimes/ParityBarriers/CarrySquare.lean) | carry-square-rigidity | proved | 4 | 0 | 0 | 0 | 3 | `carry_bound`, `square_of_short_product`, `witness_boundary_B54` |
 | [`CentralQuadratic.lean`](TwinPrimes/ParityBarriers/CentralQuadratic.lean) | central-quadratic-weight-bounds | proved | 9 | 0 | 0 | 3 | 4 | `f`, `gap`, `margin`, `f_zero`, +8 more |
 | [`CommonWeight.lean`](TwinPrimes/ParityBarriers/CommonWeight.lean) | common-weight-obstruction | proved | 3 | 0 | 0 | 4 | 3 | `ExactOn`, `combination`, `exact_combination`, `obstruction`, +3 more |
+| [`ConjugateBilateral.lean`](TwinPrimes/ParityBarriers/ConjugateBilateral.lean) | reduction | verified | 9 | 0 | 0 | 6 | 9 | `m2Psi`, `lowSigma`, `psiPlus`, `psiMinus`, +11 more |
 | [`DisjointBlocks.lean`](TwinPrimes/ParityBarriers/DisjointBlocks.lean) | disjoint-block-decay | proved | 2 | 0 | 0 | 1 | 1 | `block`, `second_block_strict` |
 | [`GramLift.lean`](TwinPrimes/ParityBarriers/GramLift.lean) | finite-gram-system-solver | proved | 2 | 0 | 0 | 0 | 1 | `norm_le_twice_image`, `solve` |
+| [`MobiusDegreeObstruction.lean`](TwinPrimes/ParityBarriers/MobiusDegreeObstruction.lean) | obstruction | verified | 14 | 9 | 0 | 7 | 12 | `subsetSig`, `sigPartition`, `isBlockUnion`, `subsetSig_eq_iff`, +21 more |
 | [`OddCorrelation.lean`](TwinPrimes/ParityBarriers/OddCorrelation.lean) | signed-odd-correlation-identity | proved | 3 | 0 | 0 | 4 | 3 | `bracket`, `g`, `oddBlock`, `signed_identity`, +3 more |
 | [`ParityObstruction.lean`](TwinPrimes/ParityBarriers/ParityObstruction.lean) | obstruction | verified | 10 | 0 | 0 | 0 | 10 | `coupling_surplus_identity`, `coupling_rho_lower_bound`, `coupling_rho_numeric_j2f`, `coupling_rho_gain_h1h1`, +6 more |
 | [`PartitionMass.lean`](TwinPrimes/ParityBarriers/PartitionMass.lean) | bilinear-partition-mass-conservation | proved | 4 | 0 | 0 | 1 | 4 | `perturb`, `row`, `admissible`, `mass`, +1 more |

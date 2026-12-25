@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "4a5ff8d0f1af01fc804bfa4ee237bc305d9c2cb6289c60440a0cd0638861ed55",
+  "corpus_sha256": "20b0636b039c7d588c40dacec8f3f9468bf368e3a9f371d81fc4300c66974e5a",
   "summary": {
-    "module_count": 143,
+    "module_count": 145,
     "domain_count": 15,
-    "theorem_count": 921,
-    "lemma_count": 236,
+    "theorem_count": 944,
+    "lemma_count": 245,
     "structure_count": 32,
-    "def_count": 576,
-    "print_axioms_count": 739,
+    "def_count": 589,
+    "print_axioms_count": 760,
     "hygiene": {
       "status": "pass",
       "sorry_count": 0,
@@ -149,19 +149,21 @@
     },
     {
       "domain": "ParityBarriers",
-      "module_count": 18,
-      "theorem_count": 79,
-      "lemma_count": 15,
+      "module_count": 20,
+      "theorem_count": 102,
+      "lemma_count": 24,
       "structure_count": 0,
-      "def_count": 50,
-      "print_axioms_count": 62,
+      "def_count": 63,
+      "print_axioms_count": 83,
       "modules": [
         "TwinPrimes/ParityBarriers/BlockRigidity.lean",
         "TwinPrimes/ParityBarriers/CarrySquare.lean",
         "TwinPrimes/ParityBarriers/CentralQuadratic.lean",
         "TwinPrimes/ParityBarriers/CommonWeight.lean",
+        "TwinPrimes/ParityBarriers/ConjugateBilateral.lean",
         "TwinPrimes/ParityBarriers/DisjointBlocks.lean",
         "TwinPrimes/ParityBarriers/GramLift.lean",
+        "TwinPrimes/ParityBarriers/MobiusDegreeObstruction.lean",
         "TwinPrimes/ParityBarriers/OddCorrelation.lean",
         "TwinPrimes/ParityBarriers/ParityObstruction.lean",
         "TwinPrimes/ParityBarriers/PartitionMass.lean",
@@ -332,7 +334,7 @@
       "path": "TwinPrimes/AlgebraicGeometry/BenoistHilbertCodim2.lean",
       "module": "TwinPrimes.AlgebraicGeometry.BenoistHilbertCodim2",
       "domain": "AlgebraicGeometry",
-      "sha256": "c42616c598d3a39c693e4c59fe4f95b2dd6421064147d3f6d47e6f489f1c9f25",
+      "sha256": "a0ec98fc6bd910f05957ac7b912cb990a25e47ae997c888a77b61c5caa030d5f",
       "imports": [
         "TwinPrimes.AlgebraicGeometry.HypersurfaceCeiling"
       ],
@@ -382,7 +384,7 @@
       "path": "TwinPrimes/AlgebraicGeometry/HypersurfaceCeiling.lean",
       "module": "TwinPrimes.AlgebraicGeometry.HypersurfaceCeiling",
       "domain": "AlgebraicGeometry",
-      "sha256": "c2a087f479ba6bc51ceee462efa4e6f99748f71d5da2f244925d029e1714d93e",
+      "sha256": "4adef5d733fddb25b72a0b1c448eb8aed467606fc230fe84f128dcfe7bb753cf",
       "imports": [
         "TwinPrimes.WFlatWeights.Definition"
       ],
@@ -435,7 +437,7 @@
       "path": "TwinPrimes/AlgebraicGeometry/QuadricIntersections.lean",
       "module": "TwinPrimes.AlgebraicGeometry.QuadricIntersections",
       "domain": "AlgebraicGeometry",
-      "sha256": "3788c7b5c3cd03fa5e653266e54ae1f84ff791322557f7082733eeaace8afedf",
+      "sha256": "fa53765e0eca07be0a26a79cef193f9fa6eccaffedef7c8df2706341f84d8719",
       "imports": [
         "TwinPrimes.WFlatWeights.Rigidity"
       ],
@@ -481,7 +483,7 @@
       "path": "TwinPrimes/BilinearCauchy/CauchyHardCore.lean",
       "module": "TwinPrimes.BilinearCauchy.CauchyHardCore",
       "domain": "BilinearCauchy",
-      "sha256": "b7b3df8aca430f306998a10e337ed08d4ea670a480f5dbea6d0c8e4680381b9e",
+      "sha256": "c0902936af2c04fd3a64d7575c99926e040e94bc9a5dc73ff12900181de1c26c",
       "imports": [
         "TwinPrimes.BilinearCauchy.OcticCauchy"
       ],
@@ -538,7 +540,7 @@
       "path": "TwinPrimes/BilinearCauchy/OcticCauchy.lean",
       "module": "TwinPrimes.BilinearCauchy.OcticCauchy",
       "domain": "BilinearCauchy",
-      "sha256": "72e2f1324fb6fda56461a731efd1a724d831a94d946c529abfc5de6553c2b13a",
+      "sha256": "636d0cefe1b2a8829393a665a61cb36d5579f1b9a02a6469219d19883beaa57b",
       "imports": [
         "TwinPrimes.TwistedWeights.SexticEisenstein",
         "Mathlib.Analysis.SpecialFunctions.Complex.Log"
@@ -612,7 +614,7 @@
       "path": "TwinPrimes/BilinearCauchy/ParityExclusion.lean",
       "module": "TwinPrimes.BilinearCauchy.ParityExclusion",
       "domain": "BilinearCauchy",
-      "sha256": "b8a300e3b5dbcf8f5e0ccd8b6367b7a5e201222577f6e92aaa1b0c57f0f1b5b6",
+      "sha256": "b8475fff0c804e605ba2cdcaf3064d79e8519a00da7a4bad90a620e6e6bc98ef",
       "imports": [
         "TwinPrimes.BilinearCauchy.CauchyHardCore"
       ],
@@ -652,7 +654,7 @@
       "path": "TwinPrimes/BoundedGapSieve/Admissible94.lean",
       "module": "TwinPrimes.BoundedGapSieve.Admissible94",
       "domain": "BoundedGapSieve",
-      "sha256": "3b60bb894052bb833e230fb3d1c0714b9854c0d056c32b37916aeae5225e5fdd",
+      "sha256": "e5d18764c5fbb90496a200ecdd95dc6bc6e3138d94f289efb64582b8f237fe36",
       "imports": [
         "Mathlib.Data.Nat.Prime.Basic",
         "Mathlib.Data.Finset.Card",
@@ -1925,7 +1927,7 @@
       "path": "TwinPrimes/FlipperWeights/AntiPairK38.lean",
       "module": "TwinPrimes.FlipperWeights.AntiPairK38",
       "domain": "FlipperWeights",
-      "sha256": "7c3a327eb0ff9645425e0df9d91004e3aee155261c29cc46fd58e6607ff36718",
+      "sha256": "8072e93c6cf095ac8115471438e84a94a2ef3888a8ba0a7fb219149b5a8bdacb",
       "imports": [
         "TwinPrimes.FlipperWeights.LinearK37Siegel"
       ],
@@ -1975,7 +1977,7 @@
       "path": "TwinPrimes/FlipperWeights/CubicK23.lean",
       "module": "TwinPrimes.FlipperWeights.CubicK23",
       "domain": "FlipperWeights",
-      "sha256": "e9a62fd77d02bea3ff542d996c239bfd498e0701bca1b17797e9c187efba0117",
+      "sha256": "decc8806ea3aab95d38646cc35f05befb77740ce70f7780cfca892cf14d67bf0",
       "imports": [
         "TwinPrimes.FlipperWeights.QuarticK23"
       ],
@@ -2026,7 +2028,7 @@
       "path": "TwinPrimes/FlipperWeights/LinearK37Siegel.lean",
       "module": "TwinPrimes.FlipperWeights.LinearK37Siegel",
       "domain": "FlipperWeights",
-      "sha256": "d4bb02c46699a975f0e8fa74a78ee79e241f2aeac55c53599612234261892f54",
+      "sha256": "950676bcde1117a27b472a95299e536b7bbc98708aa08f82f62518d15b8abfbe",
       "imports": [
         "TwinPrimes.FlipperWeights.QuadraticK37"
       ],
@@ -2090,7 +2092,7 @@
       "path": "TwinPrimes/FlipperWeights/QuadraticK37.lean",
       "module": "TwinPrimes.FlipperWeights.QuadraticK37",
       "domain": "FlipperWeights",
-      "sha256": "9530ccd42eb0c403bc58d765027968b7dd430b7d7dc1e6c5b7fa979717a832f3",
+      "sha256": "d50cf74aebc8779aca02aaf6d9d06404fad4d40437c6440acf9089eef31a5ecf",
       "imports": [
         "TwinPrimes.FlipperWeights.CubicK23"
       ],
@@ -2146,7 +2148,7 @@
       "path": "TwinPrimes/FlipperWeights/QuarticK23.lean",
       "module": "TwinPrimes.FlipperWeights.QuarticK23",
       "domain": "FlipperWeights",
-      "sha256": "c5c24738e367c4f1bd34306ab8a2a3ea7eb4fd44227ad3d95292044cdbada82b",
+      "sha256": "d2bbb583ead34231b05e06387894905b00c93f0b20aecaa738a8b68a4489c59b",
       "imports": [
         "TwinPrimes.TwistedWeights.SexticEisenstein"
       ],
@@ -2558,6 +2560,75 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/ParityBarriers/ConjugateBilateral.lean",
+      "module": "TwinPrimes.ParityBarriers.ConjugateBilateral",
+      "domain": "ParityBarriers",
+      "sha256": "8ee6e759aba0945469e0db2efad748ca1b690cc0a74533a800ceb681315fae7c",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "counts": {
+        "theorem": 9,
+        "lemma": 0,
+        "structure": 0,
+        "def": 6,
+        "print_axioms": 9
+      },
+      "main_declarations": [
+        "m2Psi",
+        "lowSigma",
+        "psiPlus",
+        "psiMinus",
+        "conjugateFormPointwise",
+        "conjugateFormBilateral",
+        "psiPlus_eq",
+        "psiMinus_eq",
+        "conjugate_c3c3_vanishes_iff",
+        "conjugate_L23_pointwise_identity",
+        "conjugate_L23_pointwise_le_N",
+        "conjugate_L23_self_le_sq",
+        "conjugate_L23_bilateral_identity",
+        "conjugate_L23_bilateral_le_N",
+        "bilateral_five_ninths_S2_le_N"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "reduction",
+        "status": "verified",
+        "requires": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "provides": [
+          "m2Psi",
+          "lowSigma",
+          "psiPlus",
+          "psiMinus",
+          "conjugateFormPointwise",
+          "conjugateFormBilateral",
+          "psiPlus_eq",
+          "psiMinus_eq",
+          "conjugate_c3c3_vanishes_iff",
+          "conjugate_L23_pointwise_identity",
+          "conjugate_L23_pointwise_le_N",
+          "conjugate_L23_self_le_sq",
+          "conjugate_L23_bilateral_identity",
+          "conjugate_L23_bilateral_le_N",
+          "bilateral_five_ninths_S2_le_N"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.ParityObstruction",
+          "TwinPrimes.ParityBarriers.MobiusDegreeObstruction"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/ParityBarriers/DisjointBlocks.lean",
       "module": "TwinPrimes.ParityBarriers.DisjointBlocks",
       "domain": "ParityBarriers",
@@ -2626,6 +2697,95 @@
         "combines_with": [
           "ParityChenContract",
           "ParityChenTarget"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ParityBarriers/MobiusDegreeObstruction.lean",
+      "module": "TwinPrimes.ParityBarriers.MobiusDegreeObstruction",
+      "domain": "ParityBarriers",
+      "sha256": "9ac09a56fd54bbdce34d10a9e07bc92b09dd30f7eeca1627326f4959b4c2562b",
+      "imports": [
+        "Mathlib.Data.Setoid.Basic",
+        "Mathlib.Data.Setoid.Partition",
+        "Mathlib.Data.Fintype.Pigeonhole",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Finite.Prod",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "counts": {
+        "theorem": 14,
+        "lemma": 9,
+        "structure": 0,
+        "def": 7,
+        "print_axioms": 12
+      },
+      "main_declarations": [
+        "subsetSig",
+        "sigPartition",
+        "isBlockUnion",
+        "subsetSig_eq_iff",
+        "sigPartition_rel_iff",
+        "all_isBlockUnion_iff_le_sigPartition",
+        "card_binary_signatures",
+        "partition_of_r_subsets_card_le",
+        "exists_same_signature_of_two_pow_lt",
+        "exists_merge_pair_of_two_pow_lt",
+        "sigPartition_ne_bot_of_two_pow_lt",
+        "lowerSet",
+        "strictLowerSet",
+        "mobiusBot",
+        "mobiusBot_bot",
+        "mobiusBot_of_ne_bot",
+        "sum_mobiusBot_lowerSet",
+        "mobiusBot_unique",
+        "sum_mobiusBot_eq_zero_of_ne_bot",
+        "r_linear_divisor_vanishes_on_mobius",
+        "r_divisor_indicator_vanishes_on_mobius",
+        "weighted_r_linear_vanishes_on_mobius",
+        "pairFamily",
+        "quadratic_sieve_blind_to_rank5",
+        "quadratic_sieve_functional_blind_to_rank5"
+      ],
+      "metadata": {
+        "domain": "ParityBarriers",
+        "role": "obstruction",
+        "status": "verified",
+        "requires": [
+          "Mathlib.Data.Setoid.Basic",
+          "Mathlib.Data.Setoid.Partition",
+          "Mathlib.Data.Fintype.Pigeonhole",
+          "Mathlib.Data.Fintype.BigOperators",
+          "Mathlib.Data.Fintype.Pi",
+          "Mathlib.Data.Fintype.EquivFin",
+          "Mathlib.Data.Finite.Prod",
+          "Mathlib.Algebra.BigOperators.Ring.Finset"
+        ],
+        "provides": [
+          "subsetSig",
+          "sigPartition",
+          "isBlockUnion",
+          "partition_of_r_subsets_card_le",
+          "exists_same_signature_of_two_pow_lt",
+          "exists_merge_pair_of_two_pow_lt",
+          "sigPartition_ne_bot_of_two_pow_lt",
+          "mobiusBot",
+          "mobiusBot_bot",
+          "sum_mobiusBot_lowerSet",
+          "mobiusBot_unique",
+          "r_linear_divisor_vanishes_on_mobius",
+          "r_divisor_indicator_vanishes_on_mobius",
+          "weighted_r_linear_vanishes_on_mobius",
+          "quadratic_sieve_blind_to_rank5",
+          "quadratic_sieve_functional_blind_to_rank5"
+        ],
+        "combines_with": [
+          "TwinPrimes.ParityBarriers.Rank4DivisorTest",
+          "TwinPrimes.ParityBarriers.ParityObstruction",
+          "TwinPrimes.ParityBarriers.ConjugateBilateral"
         ]
       },
       "hygiene_issues": []
@@ -4960,7 +5120,7 @@
       "path": "TwinPrimes/SignedSumReduction/Lambda2.lean",
       "module": "TwinPrimes.SignedSumReduction.Lambda2",
       "domain": "SignedSumReduction",
-      "sha256": "8770203aefeb0b2eee5d6a6a235d883f5f0551f6ed9dcbbc1d7f489907969a7b",
+      "sha256": "1a2d6a36e24feec58cadc88e9330e3af87aea6a88a4c009046037e7b1b98e495",
       "imports": [
         "TwinPrimes.SignedSumReduction.SignedSum",
         "TwinPrimes.SignedSumReduction.PublishedInstances",
@@ -5020,7 +5180,7 @@
       "path": "TwinPrimes/SignedSumReduction/PublishedInstances.lean",
       "module": "TwinPrimes.SignedSumReduction.PublishedInstances",
       "domain": "SignedSumReduction",
-      "sha256": "f71956a175bb3baf025937941a27c80ab084f2e55d5b00da4e58975050def45a",
+      "sha256": "f22e66137bed2b8fd727a5745cdc315651e86a496d10c78d5d2874f24f18ee8e",
       "imports": [
         "TwinPrimes.SignedSumReduction.SignedSum",
         "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
@@ -5070,7 +5230,7 @@
       "path": "TwinPrimes/SignedSumReduction/SignedSum.lean",
       "module": "TwinPrimes.SignedSumReduction.SignedSum",
       "domain": "SignedSumReduction",
-      "sha256": "ee06325e6661763b06dee4ec552d868bf3f6519d79a8add307e67b209db25822",
+      "sha256": "c42a3f659eb5b40c8994fbd99aab2b1375233808cb0aca82360bb2317a81912b",
       "imports": [
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
         "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
@@ -7534,7 +7694,7 @@
       "path": "TwinPrimes/TwistedWeights/ImpliesTwinPrimes.lean",
       "module": "TwinPrimes.TwistedWeights.ImpliesTwinPrimes",
       "domain": "TwistedWeights",
-      "sha256": "a192cbba2f838c83c64d7173d4064a761cb291cf959a594086a83c128466ec17",
+      "sha256": "81afd423175f20802e0247e4ef0c7cd1439dac47e3038b6e6b668a9f7e43afc2",
       "imports": [
         "TwinPrimes.TwistedWeights.Quadratic"
       ],
@@ -7583,7 +7743,7 @@
       "path": "TwinPrimes/TwistedWeights/Quadratic.lean",
       "module": "TwinPrimes.TwistedWeights.Quadratic",
       "domain": "TwistedWeights",
-      "sha256": "9501c41d540ead952b1d62277e5418a7e1d24cdef4dd4c80747478c6522e7191",
+      "sha256": "15ea8732994937d0c1775a3d7940384722aea48be80b9afc59771bcc389ed2de",
       "imports": [
         "TwinPrimes.WFlatWeights.SiegelCharacters"
       ],
@@ -7639,7 +7799,7 @@
       "path": "TwinPrimes/TwistedWeights/QuarticGaussian.lean",
       "module": "TwinPrimes.TwistedWeights.QuarticGaussian",
       "domain": "TwistedWeights",
-      "sha256": "b96f50a5686ef44ddf51b8cd020a1b5b42ed250159427980fe0e3e11a11b9070",
+      "sha256": "3caa641a5b9df1a28d896762d1fb947d118fd2c0e724ce4b2b24752ab08d59a0",
       "imports": [
         "TwinPrimes.TwistedWeights.ImpliesTwinPrimes"
       ],
@@ -7698,7 +7858,7 @@
       "path": "TwinPrimes/TwistedWeights/SexticEisenstein.lean",
       "module": "TwinPrimes.TwistedWeights.SexticEisenstein",
       "domain": "TwistedWeights",
-      "sha256": "2f430d4d236450a727fc59269fa1ff648908961da9e8f5c0a0a194a035bba45a",
+      "sha256": "f85af5e1f821a18f91689bf201491c237eb5977d0dc54c1ee8a3a22b41e62470",
       "imports": [
         "TwinPrimes.WFlatWeights.FunctionalRigidity"
       ],
@@ -7759,7 +7919,7 @@
       "path": "TwinPrimes/WFlatWeights/Definition.lean",
       "module": "TwinPrimes.WFlatWeights.Definition",
       "domain": "WFlatWeights",
-      "sha256": "b90ec22b48ef60194271cbb02e8fc4c52a11692ecf7537e232bc707538ab3792",
+      "sha256": "e3b9d76151e4e10d42a56dd85c1c4f159b52ab67f1f5e3dd3186dd4f8901ebc7",
       "imports": [
         "TwinPrimes.SignedSumReduction.SignedSum",
         "TwinPrimes.SignedSumReduction.PublishedInstances",
@@ -7815,7 +7975,7 @@
       "path": "TwinPrimes/WFlatWeights/ExtensionU4U5.lean",
       "module": "TwinPrimes.WFlatWeights.ExtensionU4U5",
       "domain": "WFlatWeights",
-      "sha256": "86a1c79f5c51df63e049d2447ee664180ffc99f20e5b80f25773f5780c5cd82a",
+      "sha256": "ab346062210970c001f39a8a6403e890ca48ec29d7b3e81f5e4298c3a0cfdf4a",
       "imports": [
         "TwinPrimes.TwistedWeights.QuarticGaussian"
       ],
@@ -7897,7 +8057,7 @@
       "path": "TwinPrimes/WFlatWeights/FunctionalRigidity.lean",
       "module": "TwinPrimes.WFlatWeights.FunctionalRigidity",
       "domain": "WFlatWeights",
-      "sha256": "f59bccf8e48b3e244c5462dc9931065de2ce4ad3ef859740d89823de79b906ab",
+      "sha256": "ef427d1f8952165145a843c2697a61a8d27e3ec4ef5eae5cb4270d697fbb8551",
       "imports": [
         "TwinPrimes.WFlatWeights.ExtensionU4U5"
       ],
@@ -7958,7 +8118,7 @@
       "path": "TwinPrimes/WFlatWeights/Rigidity.lean",
       "module": "TwinPrimes.WFlatWeights.Rigidity",
       "domain": "WFlatWeights",
-      "sha256": "b4af832bbd6d3138e6adef79507497f8a854c638ae077f757e8b55f641152282",
+      "sha256": "70b1c6b5b576a1261b359de93c534f29fae11a80de4600bcb2cd81aeb54f6cb4",
       "imports": [
         "TwinPrimes.AlgebraicGeometry.HypersurfaceCeiling",
         "TwinPrimes.WFlatWeights.SiegelCharacters"
@@ -8016,7 +8176,7 @@
       "path": "TwinPrimes/WFlatWeights/SiegelCharacters.lean",
       "module": "TwinPrimes.WFlatWeights.SiegelCharacters",
       "domain": "WFlatWeights",
-      "sha256": "bf4986edaea44020162118f54190d6afd111433d1e98c2901c88f6e5ad178406",
+      "sha256": "37e137e423ea59b58a3846f0db8af09d2611b5abe8bbf939ea28604801845e6f",
       "imports": [
         "TwinPrimes.WFlatWeights.Definition"
       ],

@@ -1,31 +1,31 @@
 import TwinPrimes.TwistedWeights.SexticEisenstein
 
 /-!
-# Vague W34 : Basculeur de Liouville quartique `(S² - 8S)²` pour `k = 23`, diamètre `H(23) = 94` : comparaison au seuil Bombieri–Vinogradov pur (`θ = 1/2`), modèle i.i.d.
+# Wave W34: Quartic Liouville Flipper `(S² - 8S)²` for `k = 23`, Diameter `H(23) = 94`: Comparison to the Pure Bombieri–Vinogradov Threshold (`θ = 1/2`), i.i.d. Model
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`):
 
-1. **`W34-R1` (Formule fermée universelle du boost quartique `B₄(k, c)` et optimum exact `1 + √(3k - 2) / k`)** :
-   Pour `S = ∑_{j=1}^k λ_j` (`λ_j ∈ {-1, +1}` i.i.d. uniformes), le poids positif carré `P(S)² = (S² - c * S)² ≥ 0`
-   vérifie :
+1. **`W34-R1` (Universal closed form for the quartic boost `B₄(k, c)` and exact optimum `1 + √(3k - 2) / k`)**:
+   For `S = ∑_{j=1}^k λ_j` (`λ_j ∈ {-1, +1}` i.i.d. uniform), the nonnegative squared weight `P(S)² = (S² - c * S)² ≥ 0`
+   satisfies:
    - `E[(S² - c S)²] = k (3k - 2) + c² k`,
    - `E[(S² - c S)² | λ₁ = -1] = k (3k - 2) + c² k + 2 c (3k - 2)`,
-   - `B₄(k, c) = 1 + 2 c (3k - 2) / (k (3k - 2) + c² k) ≤ 1 + √(3k - 2) / k` (AM-GM exact, atteint en `c = √(3k - 2)`).
+   - `B₄(k, c) = 1 + 2 c (3k - 2) / (k (3k - 2) + c² k) ≤ 1 + √(3k - 2) / k` (exact AM-GM, attained at `c = √(3k - 2)`).
 
-2. **`W34-R2` (Comparaison au seuil Bombieri–Vinogradov `θ = 1/2` pour `k = 23`, diamètre `H(23) = 94`, modèle i.i.d.)** :
-   - Le basculeur quadratique `(1 - β S)²` (`B₂(23) = 1 + 1/√23 ≈ 1,20851`) échoue strictement sous BV pur
-     (`(1/2) * 3,278 * (1 + 1/√23) < 2`).
-   - Le basculeur quartique entier **`(S² - 8 S)²`** (`c = 8`, zéro irrationnelle) atteint le boost rationnel exact
-     **`B₄(23, 8) = 4085 / 3013 ≈ 1,35579`** et franchit strictement le seuil BV pur :
-     **`(1/2) * (3278 / 1000) * (4085 / 3013) > 2`** (`≈ 2,22214 > 2`, marge `+11,1 %` !).
-   Portée : comparaison numérique dans le modèle de signes i.i.d. Aucun énoncé de la conjecture de Chowla
-   n'est formalisé ici. Le passage à des écarts récurrents entre premiers demanderait la positivité de la
-   somme de `W34-R3` sur des ensembles arbitrairement loin ; elle n'est pas démontrée.
+2. **`W34-R2` (Comparison to the Bombieri–Vinogradov threshold `θ = 1/2` for `k = 23`, diameter `H(23) = 94`, i.i.d. model)**:
+   - The quadratic flipper `(1 - β S)²` (`B₂(23) = 1 + 1/√23 ≈ 1.20851`) strictly fails under pure BV
+     (`(1/2) * 3.278 * (1 + 1/√23) < 2`).
+   - The integer quartic flipper **`(S² - 8 S)²`** (`c = 8`, no irrationals) achieves the exact rational boost
+     **`B₄(23, 8) = 4085 / 3013 ≈ 1.35579`** and strictly crosses the pure BV threshold:
+     **`(1/2) * (3278 / 1000) * (4085 / 3013) > 2`** (`≈ 2.22214 > 2`, `+11.1 %` margin!).
+   Scope: numerical comparison in the i.i.d. sign model. No statement of Chowla's conjecture
+   is formalized here. Passing to recurrent prime gaps would require positivity of the
+   `W34-R3` sum over arbitrarily far sets; this is not proved.
 
-3. **`W34-R3` (Principe des tiroirs Maynard–Tao pondéré par `(S² - 8 S)² ≥ 0`)** :
-   Pour tout `k`-uplet `H : Fin k → ℕ` et tout poids `W ≥ 0`, si
+3. **`W34-R3` (Maynard–Tao pigeonhole principle weighted by `(S² - 8 S)² ≥ 0`)**:
+   For any `k`-tuple `H : Fin k → ℕ` and any weight `W ≥ 0`, if
    `∑_{n ∈ I} W n * (S n ^ 2 - 8 * S n) ^ 2 * (∑_{i} 1_P(n + H i) - 1) > 0`,
-   alors il existe `n ∈ I` et deux indices distincts `i ≠ j` tels que `n + H i` et `n + H j` sont tous deux premiers.
+   then there exist `n ∈ I` and two distinct indices `i ≠ j` such that `n + H i` and `n + H j` are both prime.
 
 @domain FlipperWeights
 @role quartic-23-flipper-weight
@@ -39,10 +39,10 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W34-R1` : Moments discrets exacts sur `{-1, +1}^k` et boost quartique universel `B₄(k, c)` -/
+/-! ## 1. `W34-R1`: Exact discrete moments on `{-1, +1}^k` and universal quartic boost `B₄(k, c)` -/
 
-/-- Espérance exacte sur l'hypercube discret `{-1, +1}^k` muni de la mesure uniforme
-(`S₀ = 0`, `S_{k+1} = S_k ± 1` avec probabilité `1/2` chacun). -/
+/-- Exact expectation on the discrete hypercube `{-1, +1}^k` endowed with the uniform measure
+(`S₀ = 0`, `S_{k+1} = S_k ± 1` with probability `1/2` each). -/
 def hypercubeExpect : ℕ → (ℝ → ℝ) → ℝ
   | 0, f => f 0
   | k + 1, f => (hypercubeExpect k (fun s => f (s + 1)) + hypercubeExpect k (fun s => f (s - 1))) / 2
@@ -122,7 +122,7 @@ lemma hypercubeExpect_s4 (k : ℕ) : hypercubeExpect k (fun s => s ^ 4) = k * (3
                hypercubeExpect_scale_s, hypercubeExpect_s2, hypercubeExpect_s3, ih]
     push_cast; ring
 
-/-- **Identité de moment non conditionnelle sur `{-1, +1}^k`** :
+/-- **Unconditional moment identity on `{-1, +1}^k`**:
 `E[(S² - c S)²] = k * (3k - 2) + c² * k`. -/
 theorem hypercubeExpect_quartic_uncond (k : ℕ) (c : ℝ) :
     hypercubeExpect k (fun s => (s ^ 2 - c * s) ^ 2) = (k : ℝ) * (3 * k - 2) + c ^ 2 * k := by
@@ -133,7 +133,7 @@ theorem hypercubeExpect_quartic_uncond (k : ℕ) (c : ℝ) :
              hypercubeExpect_s3, hypercubeExpect_s2]
   ring
 
-/-- **Identité de moment conditionnelle (`λ₁ = -1`, soit `S_{k+1} = S_k - 1`)** :
+/-- **Conditional moment identity (`λ₁ = -1`, i.e., `S_{k+1} = S_k - 1`)**:
 `E[(S² - c S)² | λ₁ = -1] = (k+1) * (3(k+1) - 2) + c² * (k+1) + 2c * (3(k+1) - 2)`. -/
 theorem hypercubeExpect_quartic_cond (k : ℕ) (c : ℝ) :
     hypercubeExpect k (fun s => ((s - 1) ^ 2 - c * (s - 1)) ^ 2) =
@@ -148,12 +148,12 @@ theorem hypercubeExpect_quartic_cond (k : ℕ) (c : ℝ) :
              hypercubeExpect_s4, hypercubeExpect_s3, hypercubeExpect_s2, hypercubeExpect_scale_s]
   push_cast; ring
 
-/-- Boost exact du poids carré `(S² - c * S)² ≥ 0` sur `{-1, +1}^k` sans corrélation de Chowla. -/
+/-- Exact boost of the squared weight `(S² - c * S)² ≥ 0` on `{-1, +1}^k` without Chowla correlation. -/
 def quarticFlipperBoost (k c : ℝ) : ℝ :=
   1 + (2 * c * (3 * k - 2)) / (k * (3 * k - 2) + c ^ 2 * k)
 
-/-- **Pont exact hypercube → `quarticFlipperBoost`** : pour tout `n = k + 1 ≥ 1`, le rapport exact
-`E[(S² - c S)² | λ₁ = -1] / E[(S² - c S)²]` vaut `quarticFlipperBoost (k + 1) c`. -/
+/-- **Exact hypercube → `quarticFlipperBoost` bridge**: for every `n = k + 1 ≥ 1`, the exact ratio
+`E[(S² - c S)² | λ₁ = -1] / E[(S² - c S)²]` equals `quarticFlipperBoost (k + 1) c`. -/
 theorem hypercubeExpect_quartic_ratio_eq (k : ℕ) (c : ℝ) :
     hypercubeExpect k (fun s => ((s - 1) ^ 2 - c * (s - 1)) ^ 2) /
     hypercubeExpect (k + 1) (fun s => (s ^ 2 - c * s) ^ 2) =
@@ -168,8 +168,8 @@ theorem hypercubeExpect_quartic_ratio_eq (k : ℕ) (c : ℝ) :
     positivity
   rw [div_eq_iff hden, add_mul, one_mul, div_mul_cancel₀ _ hden]
 
-/-- **Théorème `W34-R1a` (Majoration AM-GM exacte)** :
-pour tout `k ≥ 2` et tout `c ∈ ℝ`, `quarticFlipperBoost k c ≤ 1 + Real.sqrt (3 * k - 2) / k`. -/
+/-- **Theorem `W34-R1a` (Exact AM-GM upper bound)**:
+for all `k ≥ 2` and all `c ∈ ℝ`, `quarticFlipperBoost k c ≤ 1 + Real.sqrt (3 * k - 2) / k`. -/
 theorem quarticFlipperBoost_le_opt {k c : ℝ} (hk : 2 ≤ k) :
     quarticFlipperBoost k c ≤ 1 + Real.sqrt (3 * k - 2) / k := by
   unfold quarticFlipperBoost
@@ -191,8 +191,8 @@ theorem quarticFlipperBoost_le_opt {k c : ℝ} (hk : 2 ≤ k) :
     exact mul_le_mul_of_nonneg_right hamgm (by positivity)
   linarith
 
-/-- **Théorème `W34-R1b` (Atteinte exacte de l'optimum)** :
-en `c = Real.sqrt (3 * k - 2)`, `quarticFlipperBoost k (Real.sqrt (3 * k - 2)) = 1 + Real.sqrt (3 * k - 2) / k`. -/
+/-- **Theorem `W34-R1b` (Exact attainment of the optimum)**:
+at `c = Real.sqrt (3 * k - 2)`, `quarticFlipperBoost k (Real.sqrt (3 * k - 2)) = 1 + Real.sqrt (3 * k - 2) / k`. -/
 theorem quarticFlipperBoost_eq_opt {k : ℝ} (hk : 2 ≤ k) :
     quarticFlipperBoost k (Real.sqrt (3 * k - 2)) = 1 + Real.sqrt (3 * k - 2) / k := by
   unfold quarticFlipperBoost
@@ -203,16 +203,16 @@ theorem quarticFlipperBoost_eq_opt {k : ℝ} (hk : 2 ≤ k) :
   field_simp [hk0, h3k_ne]
   ring
 
-/-! ## 2. `W34-R2` : Comparaison au seuil Bombieri–Vinogradov (`θ = 1/2`) à `k = 23` (diamètre `H(23) = 94`, modèle i.i.d.) -/
+/-! ## 2. `W34-R2`: Comparison to the Bombieri–Vinogradov threshold (`θ = 1/2`) at `k = 23` (diameter `H(23) = 94`, i.i.d. model) -/
 
-/-- Pour `k = 23` et `c = 8` (polynôme pur entier `S² - 8 S`), `quarticFlipperBoost 23 8 = 4085 / 3013`. -/
+/-- For `k = 23` and `c = 8` (pure integer polynomial `S² - 8 S`), `quarticFlipperBoost 23 8 = 4085 / 3013`. -/
 theorem quarticFlipperBoost_23_8_eq :
     quarticFlipperBoost 23 8 = 4085 / 3013 := by
   unfold quarticFlipperBoost
   norm_num
 
-/-- **Théorème `W34-R2a` (Échec du basculeur quadratique sous BV pur)** :
-à `k = 23`, `θ = 1/2`, `M₂₃ = 3,278`, le boost quadratique maximal `1 + 1/√23` échoue strictement (`< 2`). -/
+/-- **Theorem `W34-R2a` (Failure of the quadratic flipper under pure BV)**:
+at `k = 23`, `θ = 1/2`, `M₂₃ = 3.278`, the maximal quadratic boost `1 + 1/√23` strictly fails (`< 2`). -/
 theorem quadratic_flipper_23_fails_BV :
     (1 / 2 : ℝ) * (3278 / 1000) * (1 + 1 / Real.sqrt 23) < 2 := by
   have hsq : (479 / 100 : ℝ) < Real.sqrt 23 := by
@@ -223,19 +223,19 @@ theorem quadratic_flipper_23_fails_BV :
     linarith
   linarith
 
-/-- **Théorème `W34-R2b` (Franchissement strict du seuil BV pur `θ = 1/2` par `(S² - 8 S)²`)** :
-à `k = 23`, `θ = 1/2`, `M₂₃ = 3,278`, le poids carré entier `(S² - 8 S)²` donne `2,22214 > 2` (marge `+11,1 %`). -/
+/-- **Theorem `W34-R2b` (Strict crossing of the pure BV threshold `θ = 1/2` by `(S² - 8 S)²`)**:
+at `k = 23`, `θ = 1/2`, `M₂₃ = 3.278`, the integer squared weight `(S² - 8 S)²` gives `2.22214 > 2` (`+11.1 %` margin). -/
 theorem quartic_flipper_23_8_beats_BV :
     2 < (1 / 2 : ℝ) * (3278 / 1000) * quarticFlipperBoost 23 8 := by
   rw [quarticFlipperBoost_23_8_eq]
   norm_num
 
-/-! ## 3. `W34-R3` : Critère Maynard–Tao pondéré par `(S² - 8 S)² ≥ 0` -/
+/-! ## 3. `W34-R3`: Maynard–Tao criterion weighted by `(S² - 8 S)² ≥ 0` -/
 
-/-- **Théorème `W34-R3` (Principe des tiroirs exact pour tout poids carré `(S n ^ 2 - c * S n) ^ 2 ≥ 0`)** :
-si la somme pondérée `∑_{n ∈ I} W n * (S n ^ 2 - c * S n) ^ 2 * (∑_{i : Fin k} 1_P(n + H i) - 1) > 0`
-avec `W n ≥ 0`, alors il existe `n ∈ I` et deux indices distincts `i ≠ j` tels que `n + H i` et `n + H j`
-soient tous deux premiers. -/
+/-- **Theorem `W34-R3` (Exact pigeonhole principle for any squared weight `(S n ^ 2 - c * S n) ^ 2 ≥ 0`)**:
+if the weighted sum `∑_{n ∈ I} W n * (S n ^ 2 - c * S n) ^ 2 * (∑_{i : Fin k} 1_P(n + H i) - 1) > 0`
+with `W n ≥ 0`, then there exist `n ∈ I` and two distinct indices `i ≠ j` such that `n + H i` and `n + H j`
+are both prime. -/
 theorem exists_two_primes_of_quartic_flipper_pos {k : ℕ} (H : Fin k → ℕ)
     (I : Finset ℕ) (W S : ℕ → ℝ) (c : ℝ)
     (hW : ∀ n ∈ I, 0 ≤ W n)

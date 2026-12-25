@@ -1,29 +1,29 @@
 import TwinPrimes.WFlatWeights.ExtensionU4U5
 
 /-!
-# Vague W32 : Rigidité fonctionnelle infinie de `Wflat2` (`u ∈ (4, 6)` + transition de phase en `u = 6`), Identité cubique d'Eisenstein `Ftwist3Cubic` en entiers purs `ℤ[ω]`, et `Ftwist2_quadriprime`
+# Wave W32: Infinite-dimensional Functional Rigidity of `Wflat2` (`u ∈ (4, 6)` + Phase Transition at `u = 6`), Eisenstein Cubic Identity `Ftwist3Cubic` in Pure Integers `ℤ[ω]`, and `Ftwist2_quadriprime`
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`):
 
-1. **`W32-R1` (Rigidité fonctionnelle infini-dimensionnelle de `Wflat2` sur `u ∈ (4, 6)` & transition de phase exacte en `u = 6`)** :
-   - Pour tout `u ∈ (4, 6)` et tout profil continu/arbitraire `(c₀, g₁, g₂)` normalisé sur `C₂`
-     (`c₀ + g₁ t = 1` sur `[1/u, 1/2]`) et positif sur `C₃,bal` et `C₄,bal`, on a nécessairement
-     `c₀ ≤ 3/2`, `g₁ t ≥ -1/2`, et au point `c₀ = 3/2` (`g₁ ≡ -1/2`) le témoin diagonal
-     `(s/2, s/2, s/2, 1 - 3s/2) ∈ C₄,bal` force **`g₂ s ≥ 1/6`** ponctuellement sur **tout** `[2/u, 1/2)`.
-   - Pour tout `u > 6` et `s ∈ [2/u, 1/3)`, le témoin diagonal sort de `C₄,bal` vers `C₄,split`
-     (`1 - 3s/2 > 1/2`), prouvant que **`u = 6`** est la transition de phase exacte.
+1. **`W32-R1` (Infinite-dimensional functional rigidity of `Wflat2` on `u ∈ (4, 6)` & exact phase transition at `u = 6`)**:
+   - For every `u ∈ (4, 6)` and every continuous/arbitrary profile `(c₀, g₁, g₂)` normalized on `C₂`
+     (`c₀ + g₁ t = 1` on `[1/u, 1/2]`) and nonnegative on `C₃,bal` and `C₄,bal`, we necessarily have
+     `c₀ ≤ 3/2`, `g₁ t ≥ -1/2`, and at `c₀ = 3/2` (`g₁ ≡ -1/2`) the diagonal witness
+     `(s/2, s/2, s/2, 1 - 3s/2) ∈ C₄,bal` forces **`g₂ s ≥ 1/6`** pointwise on **all** of `[2/u, 1/2)`.
+   - For every `u > 6` and `s ∈ [2/u, 1/3)`, the diagonal witness leaves `C₄,bal` for `C₄,split`
+     (`1 - 3s/2 > 1/2`), proving that **`u = 6`** is the exact phase transition.
 
-2. **`W32-R2` (Identité tordue cubique d'Eisenstein `Ftwist3Cubic` en entiers purs `ℤ[ω]`, `0` racine carrée, `0` fraction, `0` `λ`)** :
-   - En coordonnées d'Eisenstein `χ(n) = a(n) + b(n) ω` (`ω² + ω + 1 = 0`, `(a, b) ∈ {(0,0), (1,0), (0,1), (-1,-1)}`) :
+2. **`W32-R2` (Eisenstein cubic twisted identity `Ftwist3Cubic` in pure integers `ℤ[ω]`, `0` square roots, `0` fractions, `0` `λ`)**:
+   - In Eisenstein coordinates `χ(n) = a(n) + b(n) ω` (`ω² + ω + 1 = 0`, `(a, b) ∈ {(0,0), (1,0), (0,1), (-1,-1)}`):
      `Ftwist3Cubic a b n = (a n - 2 * b n) * ∑_{d ∣ n, d² < n} μ(d) + ∑_{d ∣ n, 1 < d ∧ d² < n} μ(d) * (2 * a (n/d) - b (n/d))`.
-   - Identités ponctuelles exactes sur `P`, `C₂` (`6/9` états à `1 - F = 0`, indépendant de `χ(q₁)`),
-     et `C₃,bal` (`100 %` des états à `0` **et** `1` exception autour de `ω` donnent `1 - F = 0`, zéro erreur `O(δ)` !).
-   - Inégalité combinatoire universelle `Npos u x ≤ SFtwist3Cubic a b u x + SFtwist3CubicBad a b u x + 3 * Tw u x`
-     et théorèmes complets `H₁ = 2` (`u = 3,99`, budgets `1,05917` 1-pas et `1,186` Pascadi multi-étapes `Δ = 127/1000`).
+   - Exact pointwise identities on `P`, `C₂` (`6/9` states with `1 - F = 0`, independent of `χ(q₁)`),
+     and `C₃,bal` (`100 %` of states with `0` **and** `1` exception around `ω` give `1 - F = 0`, zero `O(δ)` error!).
+   - Universal combinatorial inequality `Npos u x ≤ SFtwist3Cubic a b u x + SFtwist3CubicBad a b u x + 3 * Tw u x`
+     and complete theorems `H₁ = 2` (`u = 3.99`, budgets `1.05917` 1-step and `1.186` multi-step Pascadi `Δ = 127/1000`).
 
-3. **`W32-R3` (Pénalité exacte `+6` de `Ftwist2` sur `C₄,bal` à `0` exception)** :
-   - Pour tout quadri-premier sans carré `q₁ < q₂ < q₃ < q₄ < q₁ q₂ q₃` avec `χ(qᵢ) = -1`,
-     `Ftwist2 χ (q₁ * q₂ * q₃ * q₄) = -5` et `1 - Ftwist2 χ (q₁ * q₂ * q₃ * q₄) = 6`.
+3. **`W32-R3` (Exact `+6` penalty of `Ftwist2` on `C₄,bal` at `0` exceptions)**:
+   - For every squarefree quadriprime `q₁ < q₂ < q₃ < q₄ < q₁ q₂ q₃` with `χ(qᵢ) = -1`,
+     `Ftwist2 χ (q₁ * q₂ * q₃ * q₄) = -5` and `1 - Ftwist2 χ (q₁ * q₂ * q₃ * q₄) = 6`.
 
 @domain WFlatWeights
 @role wflat2-functional-rigidity-and-cubic-twist
@@ -39,11 +39,11 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## 1. `W32-R1` : Rigidité fonctionnelle infinie de `Wflat2` sur `u ∈ (4, 6)` & transition en `u = 6` -/
+/-! ## 1. `W32-R1`: Infinite-dimensional functional rigidity of `Wflat2` on `u ∈ (4, 6)` & transition at `u = 6` -/
 
-/-- **Rigidité de `c₀` et `g₁` sur `C₂` + `C₃,bal`** :
-si `c₀ + g₁ t = 1` sur `[1/u, 1/2]` et `c₀ + 3 * g₁ (1/3) ≥ 0` (point diagonal de `C₃,bal`,
-valide dès que `u > 3`), alors `c₀ ≤ 3/2` et `g₁ t ≥ -1/2` pour tout `t ∈ [1/u, 1/2]`. -/
+/-- **Rigidity of `c₀` and `g₁` on `C₂` + `C₃,bal`**:
+if `c₀ + g₁ t = 1` on `[1/u, 1/2]` and `c₀ + 3 * g₁ (1/3) ≥ 0` (diagonal point of `C₃,bal`,
+valid whenever `u > 3`), then `c₀ ≤ 3/2` and `g₁ t ≥ -1/2` for all `t ∈ [1/u, 1/2]`. -/
 theorem Wflat2_functional_rigidity_c0_g1
     {u c₀ : ℝ} {g₁ : ℝ → ℝ} (hu : 3 < u)
     (hC2 : ∀ t : ℝ, 1 / u ≤ t → t ≤ 1 / 2 → c₀ + g₁ t = 1)
@@ -60,11 +60,11 @@ theorem Wflat2_functional_rigidity_c0_g1
   have ht := hC2 t ht1 ht2
   linarith
 
-/-- **Théorème `W32-R1a` (Rigidité fonctionnelle infini-dimensionnelle de `g₂` sur `u ∈ (4, 6)`)** :
-pour tout `u ∈ (4, 6)` et toute fonction `g₂ : ℝ → ℝ` telle que le poids d'ordre 2
-`W(t₁, t₂, t₃, t₄) = 3/2 - 2 + g₂(t₁+t₂) + g₂(t₁+t₃) + g₂(t₂+t₃)` soit `≥ 0` sur la clôture de `C₄,bal(u)`
+/-- **Theorem `W32-R1a` (Infinite-dimensional functional rigidity of `g₂` on `u ∈ (4, 6)`)**:
+for every `u ∈ (4, 6)` and every function `g₂ : ℝ → ℝ` such that the order-2 weight
+`W(t₁, t₂, t₃, t₄) = 3/2 - 2 + g₂(t₁+t₂) + g₂(t₁+t₃) + g₂(t₂+t₃)` is `≥ 0` on the closure of `C₄,bal(u)`
 (`1/u ≤ t₁ ≤ t₂ ≤ t₃ ≤ t₄ ≤ 1/2`, `t₁ + t₂ + t₃ + t₄ = 1`, `t₂ + t₃ ≤ 1/2`),
-on a **`1 / 6 ≤ g₂ s`** ponctuellement pour **tout** `s ∈ [2/u, 1/2)`. -/
+we have **`1 / 6 ≤ g₂ s`** pointwise for **every** `s ∈ [2/u, 1/2)`. -/
 theorem Wflat2_functional_rigidity_g2_ge_one_sixth
     {u : ℝ} {g₂ : ℝ → ℝ} (hu4 : 4 < u) (hu6 : u < 6)
     (hC4 : ∀ t₁ t₂ t₃ t₄ : ℝ,
@@ -91,10 +91,10 @@ theorem Wflat2_functional_rigidity_g2_ge_one_sixth
   rw [hss] at hpos
   linarith
 
-/-- **Théorème `W32-R1b` (Transition de phase exacte en `u = 6`)** :
-dès que `u > 6`, l'intervalle `[2/u, 1/3)` est non vide et pour tout `s ∈ [2/u, 1/3)`,
-le témoin diagonal `(s/2, s/2, s/2, 1 - 3s/2)` sort de `C₄,bal` (`t₄ > 1/2`),
-de sorte que `C₄,split` n'impose plus que `g₂ s ≥ 0` (et non `1/6`). -/
+/-- **Theorem `W32-R1b` (Exact phase transition at `u = 6`)**:
+whenever `u > 6`, the interval `[2/u, 1/3)` is nonempty and for every `s ∈ [2/u, 1/3)`,
+the diagonal witness `(s/2, s/2, s/2, 1 - 3s/2)` exits `C₄,bal` (`t₄ > 1/2`),
+so that `C₄,split` only enforces `g₂ s ≥ 0` (rather than `1/6`). -/
 theorem Wflat2_phase_transition_at_six
     {u : ℝ} (hu6 : 6 < u) :
     2 / u < 1 / 3 ∧ ∀ s : ℝ, 2 / u ≤ s → s < 1 / 3 → (1 / 2 : ℝ) < 1 - 3 * (s / 2) := by
@@ -105,17 +105,17 @@ theorem Wflat2_phase_transition_at_six
   · intro s _ hs_lt
     linarith
 
-/-! ## 2. `W32-R2` : Identité cubique d'Eisenstein `Ftwist3Cubic` en entiers purs `ℤ[ω]` -/
+/-! ## 2. `W32-R2`: Eisenstein cubic identity `Ftwist3Cubic` in pure integers `ℤ[ω]` -/
 
-/-- Prédicat : `(a, b)` représente une racine cubique de l'unité dans `ℤ[ω]` (`1, ω, ω²`) ou `0`. -/
+/-- Predicate: `(a, b)` represents a cube root of unity in `ℤ[ω]` (`1, ω, ω²`) or `0`. -/
 def IsEisensteinCubicVal (a b : ℝ) : Prop :=
   (a = 0 ∧ b = 0) ∨ (a = 1 ∧ b = 0) ∨ (a = 0 ∧ b = 1) ∨ (a = -1 ∧ b = -1)
 
-/-- Multiplication d'Eisenstein `(a₁ + b₁ ω)(a₂ + b₂ ω)` avec `ω² + ω + 1 = 0`. -/
+/-- Eisenstein multiplication `(a₁ + b₁ ω)(a₂ + b₂ ω)` with `ω² + ω + 1 = 0`. -/
 def emulRe (a₁ b₁ a₂ b₂ : ℝ) : ℝ := a₁ * a₂ - b₁ * b₂
 def emulIm (a₁ b₁ a₂ b₂ : ℝ) : ℝ := a₁ * b₂ + b₁ * a₂ - b₁ * b₂
 
-/-- **Identité tordue cubique d'Eisenstein `Ftwist3Cubic`** (100 % entiers purs, zéro `√3`, zéro `λ`) :
+/-- **Eisenstein cubic twisted identity `Ftwist3Cubic`** (100 % pure integers, zero `√3`, zero `λ`):
 `Ftwist3Cubic a b n = (a n - 2 * b n) * ∑_{d ∣ n, d² < n} μ(d)`
 `                     + ∑_{d ∣ n, 1 < d ∧ d² < n} μ(d) * (2 * a (n/d) - b (n/d))`. -/
 def Ftwist3Cubic (a b : ℕ → ℝ) (n : ℕ) : ℝ :=
@@ -124,23 +124,23 @@ def Ftwist3Cubic (a b : ℕ → ℝ) (n : ℕ) : ℝ :=
   ∑ d ∈ n.divisors.filter (fun d => 1 < d ∧ d * d < n),
       (ArithmeticFunction.moebius d : ℝ) * (2 * a (n / d) - b (n / d))
 
-/-- Somme globale `SFtwist3Cubic a b u x = ∑_{p ∈ sifted u x} Ftwist3Cubic a b (p + 2)`. -/
+/-- Global sum `SFtwist3Cubic a b u x = ∑_{p ∈ sifted u x} Ftwist3Cubic a b (p + 2)`. -/
 def SFtwist3Cubic (a b : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, Ftwist3Cubic a b (p + 2)
 
-/-- Somme d'erreur sur les composites de `sifted u x`. -/
+/-- Error sum over composites in `sifted u x`. -/
 def SFtwist3CubicBad (a b : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ (sifted u x).filter (fun p => ¬ (p + 2).Prime), (1 - Ftwist3Cubic a b (p + 2))
 
-/-- Hypothèse `HSFtwist3Cubic` : `limsup SFtwist3Cubic / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSFtwist3Cubic`: `limsup SFtwist3Cubic / Π₂(K, x) ≤ δ`. -/
 def HSFtwist3Cubic (a b : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist3Cubic a b u x ≤ (δ + ε) * Pi2 K x
 
-/-- Hypothèse `HSFtwist3CubicBad` : `limsup SFtwist3CubicBad / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSFtwist3CubicBad`: `limsup SFtwist3CubicBad / Π₂(K, x) ≤ δ`. -/
 def HSFtwist3CubicBad (a b : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist3CubicBad a b u x ≤ (δ + ε) * Pi2 K x
 
-/-- Sur un premier `q`, `Ftwist3Cubic a b q = a q - 2 * b q`. -/
+/-- On a prime `q`, `Ftwist3Cubic a b q = a q - 2 * b q`. -/
 theorem Ftwist3Cubic_prime {a b : ℕ → ℝ} {q : ℕ} (hq : q.Prime) :
     Ftwist3Cubic a b q = a q - 2 * b q := by
   unfold Ftwist3Cubic
@@ -164,15 +164,15 @@ theorem Ftwist3Cubic_prime {a b : ℕ → ℝ} {q : ℕ} (hq : q.Prime) :
   rw [hfilt1, hfilt2, Finset.sum_singleton, Finset.sum_empty, ArithmeticFunction.moebius_apply_one]
   ring
 
-/-- Sur un premier `q` à valeur cubique d'Eisenstein, `1 - Ftwist3Cubic a b q ≤ 3`. -/
+/-- On an Eisenstein cubic-valued prime `q`, `1 - Ftwist3Cubic a b q ≤ 3`. -/
 theorem one_sub_Ftwist3Cubic_prime_le_three {a b : ℕ → ℝ} {q : ℕ} (hq : q.Prime)
     (hval : IsEisensteinCubicVal (a q) (b q)) :
     1 - Ftwist3Cubic a b q ≤ 3 := by
   rw [Ftwist3Cubic_prime hq]
   rcases hval with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1, h2] <;> norm_num
 
-/-- Sur un semi-premier `q₁ * q₂` (`q₁ < q₂`), `Ftwist3Cubic a b (q₁ * q₂) = -(2 * a q₂ - b q₂)`
-(indépendant de `χ(q₁)` !). -/
+/-- On a semiprime `q₁ * q₂` (`q₁ < q₂`), `Ftwist3Cubic a b (q₁ * q₂) = -(2 * a q₂ - b q₂)`
+(independent of `χ(q₁)`!). -/
 theorem Ftwist3Cubic_semiprime {a b : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂) :
     Ftwist3Cubic a b (q₁ * q₂) = -(2 * a q₂ - b q₂) := by
@@ -211,7 +211,7 @@ theorem Ftwist3Cubic_semiprime {a b : ℕ → ℝ} {q₁ q₂ : ℕ}
       ArithmeticFunction.moebius_apply_one, ArithmeticFunction.moebius_apply_prime hq1, hdiv]
   ring
 
-/-- Sur `C₂`, `1 - Ftwist3Cubic = 0` sur **`6/9` (`66,7 %`)** des états (dès que `χ(q₂) ∈ {ω, ω²}`). -/
+/-- On `C₂`, `1 - Ftwist3Cubic = 0` on **`6/9` (`66.7 %`)** of states (whenever `χ(q₂) ∈ {ω, ω²}`). -/
 theorem one_sub_Ftwist3Cubic_semiprime_eq_zero {a b : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂)
     (hgood : (a q₂ = 0 ∧ b q₂ = 1) ∨ (a q₂ = -1 ∧ b q₂ = -1)) :
@@ -219,7 +219,7 @@ theorem one_sub_Ftwist3Cubic_semiprime_eq_zero {a b : ℕ → ℝ} {q₁ q₂ : 
   rw [Ftwist3Cubic_semiprime hq1 hq2 hlt]
   rcases hgood with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1, h2] <;> norm_num
 
-/-- Sur un tri-premier équilibré `q₁ < q₂ < q₃ < q₁ q₂`, formule exacte de `Ftwist3Cubic`. -/
+/-- On a balanced triprime `q₁ < q₂ < q₃ < q₁ q₂`, exact formula for `Ftwist3Cubic`. -/
 theorem Ftwist3Cubic_triprime_bal {a b : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (hbal : q₃ < q₁ * q₂) :
@@ -298,9 +298,9 @@ theorem Ftwist3Cubic_triprime_bal {a b : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
   · simp [ne_of_lt h12, ne_of_lt (lt_trans h12 h23)]
   · simp [hq1.ne_one.symm, hq2.ne_one.symm, hq3.ne_one.symm]
 
-/-- **Annulation exacte à `0` ET `1` exception sur `C₃,bal`** (zéro erreur linéaire `O(δ)` !) :
-si `(a, b)` est multiplicatif dans `ℤ[ω]` et qu'au moins 2 des 3 facteurs valent `ω = (0, 1)`,
-alors **`1 - Ftwist3Cubic a b (q₁ * q₂ * q₃) = 0`** ! -/
+/-- **Exact cancellation at `0` AND `1` exception on `C₃,bal`** (zero `O(δ)` linear error!):
+if `(a, b)` is multiplicative in `ℤ[ω]` and at least 2 of the 3 factors equal `ω = (0, 1)`,
+then **`1 - Ftwist3Cubic a b (q₁ * q₂ * q₃) = 0`**! -/
 theorem one_sub_Ftwist3Cubic_triprime_bal_zero_0_1_exc
     {a b : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
@@ -340,7 +340,7 @@ theorem one_sub_Ftwist3Cubic_triprime_bal_zero_0_1_exc
     · rw [ha1, hb1, ha2, hb2, ha3, hb3]; norm_num
     · rw [ha1, hb1, ha2, hb2, ha3, hb3]; norm_num
 
-/-- **Inégalité combinatoire universelle `W32-R2`** (sans `λ`, sans erreur `o(Π₂)`) :
+/-- **Universal combinatorial inequality `W32-R2`** (no `λ`, no `o(Π₂)` error):
 `Npos u x ≤ SFtwist3Cubic a b u x + SFtwist3CubicBad a b u x + 3 * Tw u x`. -/
 theorem Npos_le_SFtwist3Cubic_add_bad_add_three_Tw {a b : ℕ → ℝ}
     (hvals : ∀ q : ℕ, q.Prime → IsEisensteinCubicVal (a q) (b q))
@@ -390,7 +390,7 @@ private lemma twin_primes_of_Tw_lb_w32 {K u c : ℝ} (hK : 0 < K) (hc : 0 < c)
   have h5 : (twinCount x : ℝ) ≤ N + 1 := by exact_mod_cast h4
   linarith
 
-/-- **Théorème complet `W32-R2` (`Ftwist3Cubic` + Pascadi multi-étapes en `u = 3,99`, budget `1,186`, zéro `λ`, zéro `HC3`)**. -/
+/-- **Full theorem `W32-R2` (`Ftwist3Cubic` + multi-step Pascadi at `u = 3.99`, budget `1.186`, zero `λ`, zero `HC3`)**. -/
 theorem twin_primes_of_Ftwist3Cubic_PascadiMulti_bound
     (a b : ℕ → ℝ) (hvals : ∀ q : ℕ, q.Prime → IsEisensteinCubicVal (a q) (b q))
     (K : ℝ) (hK : 0 < K) (δ_F δ_bad : ℝ)
@@ -425,7 +425,7 @@ theorem twin_primes_of_Ftwist3Cubic_PascadiMulti_bound
     simp only [m, η]; ring
   nlinarith
 
-/-! ## 3. `W32-R3` : Pénalité exacte `+6` de `Ftwist2` sur `C₄,bal` à `0` exception -/
+/-! ## 3. `W32-R3`: Exact `+6` penalty of `Ftwist2` on `C₄,bal` at `0` exceptions -/
 
 private lemma prod_primes_ne_w32 {a b c d : ℕ} (ha : a.Prime) (_hb : b.Prime) (hc : c.Prime) (hd : d.Prime)
     (hac : a ≠ c) (had : a ≠ d) : a * b ≠ c * d := by
@@ -435,8 +435,8 @@ private lemma prod_primes_ne_w32 {a b c d : ℕ} (ha : a.Prime) (_hb : b.Prime) 
   · exact hac ((Nat.prime_dvd_prime_iff_eq ha hc).mp h1)
   · exact had ((Nat.prime_dvd_prime_iff_eq ha hd).mp h2)
 
-/-- **Théorème `W32-R3`** : sur tout quadri-premier sans carré `q₁ < q₂ < q₃ < q₄ < q₁ q₂ q₃`
-avec `χ(qᵢ) = -1` (0 exception), `Ftwist2 χ (q₁ * q₂ * q₃ * q₄) = -5` et **`1 - Ftwist2 = 6`**. -/
+/-- **Theorem `W32-R3`**: on every squarefree quadriprime `q₁ < q₂ < q₃ < q₄ < q₁ q₂ q₃`
+with `χ(qᵢ) = -1` (0 exceptions), `Ftwist2 χ (q₁ * q₂ * q₃ * q₄) = -5` and **`1 - Ftwist2 = 6`**. -/
 theorem Ftwist2_quadriprime_zero_exc {χ : ℕ → ℝ} {q₁ q₂ q₃ q₄ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime) (hq4 : q₄.Prime)
     (h12 : q₁ < q₂) (h23 : q₂ < q₃) (h34 : q₃ < q₄) (hbal4 : q₄ < q₁ * q₂ * q₃)
@@ -469,7 +469,7 @@ theorem Ftwist2_quadriprime_zero_exc {χ : ℕ → ℝ} {q₁ q₂ q₃ q₄ : �
       · exact ⟨⟨dvd_mul_of_dvd_left (dvd_mul_left _ _) _, hne0⟩, hq3,
           by nlinarith [hq3.pos, hq1.two_le, hq2.two_le, hq4.two_le]⟩
       · exact ⟨⟨dvd_mul_left _ _, hne0⟩, hq4, by nlinarith [hq4.pos]⟩
-  -- Utiliser Wflat2_quadriprime pour obtenir directement (pairDivsLtSqrt n).card = 3 !
+  -- Use Wflat2_quadriprime directly to obtain (pairDivsLtSqrt n).card = 3!
   have hwf := Wflat2_quadriprime hq1 hq2 hq3 hq4 h12 h23 h34 hbal4
   unfold Wflat2 at hwf
   rw [hprimes] at hwf

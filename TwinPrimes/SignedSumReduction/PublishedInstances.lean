@@ -3,11 +3,11 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Instances publiées du théorème central (Wu 2004, Lichtman 2025)
+# Published Instances of the Central Theorem (Wu 2004, Lichtman 2025)
 
-Les bornes de logarithmes (L(u) ≥ …) sont PROUVÉES ici (séries de Mathlib + `norm_num`).
-Seule l'intégrale I₃(u) (dilogarithmique, sans forme close dans Mathlib) reste une hypothèse
-numérique nommée `hI3num` (vérifiée numériquement en haute précision externe).
+The logarithmic bounds (L(u) ≥ …) are PROVED here (Mathlib series + `norm_num`).
+Only the integral I₃(u) (dilogarithmic, with no closed form in Mathlib) remains a named
+numerical hypothesis `hI3num` (verified numerically to high precision externally).
 
 @domain SignedSumReduction
 @role published-sp-reduction-instances
@@ -19,7 +19,7 @@ numérique nommée `hI3num` (vérifiée numériquement en haute précision exter
 
 namespace TwinSp
 
-/-- Série de log((1+x)/(1-x)) tronquée : minorant (termes ≥ 0). -/
+/-- Truncated series of log((1+x)/(1-x)): lower bound (terms ≥ 0). -/
 lemma log_ratio_lb (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x < 1) (n : ℕ) :
     ∑ k ∈ Finset.range n, 2 * (1 / (2 * (k : ℝ) + 1)) * x ^ (2 * k + 1)
       ≤ Real.log ((1 + x) / (1 - x)) := by
@@ -53,8 +53,8 @@ lemma log2_ub : Real.log 2 ≤ 6931471808 / 10000000000 := by
   norm_num at this ⊢
   linarith
 
-/-- **Instance Wu 2004 (Lemme 7, κ = 7/2), u = 3,84, δ = 0,066.**
-Hypothèses : H1 (BFI), H2 (Pascadi), H3 (Wu), H4 (borne S_p, OUVERTE), numérique `hI3num`. -/
+/-- **Wu 2004 Instance (Lemma 7, κ = 7/2), u = 3.84, δ = 0.066.**
+Hypotheses: H1 (BFI), H2 (Pascadi), H3 (Wu), H4 (bound on S_p, OPEN), numerical `hI3num`. -/
 theorem twin_primes_of_Wu_Sp_bound
     (K : ℝ) (hK : 0 < K)
     (hBFI : HBFI K) (hPasc : HPasc K (96 / 25)) (hC3 : HC3 K (96 / 25) (7 / 2))
@@ -71,8 +71,8 @@ theorem twin_primes_of_Wu_Sp_bound
   rw [e]
   linarith
 
-/-- **Instance Lichtman (Prop 6.3, arXiv:2109.02851, κ = 3,36448), u = 3,86, δ = 0,0972.**
-(Le seuil exact est 0,0972342 ; l'arrondi supérieur 0,097235 n'est pas certifié par Lean.) -/
+/-- **Lichtman Instance (Prop 6.3, arXiv:2109.02851, κ = 3.36448), u = 3.86, δ = 0.0972.**
+(The exact threshold is 0.0972342; the upper rounding 0.097235 is not certified by Lean.) -/
 theorem twin_primes_of_Lichtman_Sp_bound
     (K : ℝ) (hK : 0 < K)
     (hBFI : HBFI K) (hPasc : HPasc K (193 / 50)) (hC3 : HC3 K (193 / 50) (10514 / 3125))

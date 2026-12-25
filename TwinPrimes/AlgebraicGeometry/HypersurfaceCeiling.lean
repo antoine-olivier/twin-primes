@@ -1,18 +1,18 @@
 import TwinPrimes.WFlatWeights.Definition
 
 /-!
-# Résultats exacts de la vague W20 (`W20-R2` & `W20-R1`)
+# Exact Results of Wave W20 (`W20-R2` & `W20-R1`)
 
-1. **`W20-R2` (Plafond universel ≤ 5/6 pour toutes les hypersurfaces projectives lisses de `ℙⁿ`)** :
-   Pour tous entiers `n ≥ 2` et `d ≥ 3`,
+1. **`W20-R2` (Universal ceiling ≤ 5/6 for all smooth projective hypersurfaces in `ℙⁿ`)**:
+   For all integers `n ≥ 2` and `d ≥ 3`,
      `Nat.choose (n + d) d / ((n + 1) * (d - 1)^n) ≤ 5 / 6 < 1`,
-   avec égalité unique en `(n, d) = (2, 3)` (cubiques planes) et `35 / 108` pour les
-   surfaces K3 quartiques (`n = 3, d = 4`). Étend `W16-R2` (courbes planes) à toute dimension
-   face au seuil de réflexion modulaire `Y ≫ N`.
-2. **`W20-R1` (Identité algébrique du piège `W₁`)** :
-   Pour `W1(n) = 1 + ∑_{d ∣ n, d² < n} μ(d)` (`c = 1`), on a `W1 q = 2`, `W1 (q₁ * q₂) = 1`,
-   et `W1 (q₁ * q₂ * q₃) = -1` (violation de positivité sur `C₃`), d'où `λ(n) W1(n) = 1 - 3·1_P(n)`
-   sur `sifted u x` (`u < 4`).
+   with unique equality at `(n, d) = (2, 3)` (plane cubics) and `35 / 108` for
+   quartic K3 surfaces (`n = 3, d = 4`). Extends `W16-R2` (plane curves) to arbitrary dimension
+   at the modular reflection threshold `Y ≫ N`.
+2. **`W20-R1` (Algebraic identity for the `W₁` trap)**:
+   For `W1(n) = 1 + ∑_{d ∣ n, d² < n} μ(d)` (`c = 1`), we have `W1 q = 2`, `W1 (q₁ * q₂) = 1`,
+   and `W1 (q₁ * q₂ * q₃) = -1` (positivity violation on `C₃`), hence `λ(n) W1(n) = 1 - 3·1_P(n)`
+   on `sifted u x` (`u < 4`).
 
 @domain AlgebraicGeometry
 @role hypersurface-exponent-ceiling
@@ -24,9 +24,9 @@ import TwinPrimes.WFlatWeights.Definition
 
 namespace TwinSp
 
-/-! ## 1. Théorème `W20-R2` : plafond universel ≤ 5/6 sur les hypersurfaces lisses de `ℙⁿ` -/
+/-! ## 1. Theorem `W20-R2`: universal ceiling ≤ 5/6 on smooth hypersurfaces in `ℙⁿ` -/
 
-/-- Lemme de base `n = 2` : `6 * C(2 + d, d) ≤ 5 * 3 * (d - 1)^2` pour tout `d ≥ 3`. -/
+/-- Base lemma `n = 2`: `6 * C(2 + d, d) ≤ 5 * 3 * (d - 1)^2` for all `d ≥ 3`. -/
 theorem hypersurface_base_n2 {d : ℕ} (hd : 3 ≤ d) :
     6 * Nat.choose (2 + d) d ≤ 5 * (2 + 1) * (d - 1) ^ 2 := by
   have hch : Nat.choose (2 + d) d = Nat.choose (d + 2) 2 := by
@@ -49,7 +49,7 @@ theorem hypersurface_base_n2 {d : ℕ} (hd : 3 ≤ d) :
   zify [hd1]
   nlinarith
 
-/-- Identité binomiale `(n + 1) * C(n + 1 + d, d) = (n + d + 1) * C(n + d, d)`. -/
+/-- Binomial identity `(n + 1) * C(n + 1 + d, d) = (n + d + 1) * C(n + d, d)`. -/
 lemma choose_step_n (n d : ℕ) :
     (n + 1) * Nat.choose (n + 1 + d) d = (n + d + 1) * Nat.choose (n + d) d := by
   have hpos : 0 < d.factorial * n.factorial :=
@@ -76,7 +76,7 @@ lemma choose_step_n (n d : ℕ) :
     _ = (n + d + 1) * (Nat.choose (n + d) d * d.factorial * n.factorial) := by rw [← hf2]
     _ = (n + d + 1) * Nat.choose (n + d) d * (d.factorial * n.factorial) := by ring
 
-/-- Théorème `W20-R2` (forme entière exacte) : pour tous `n ≥ 2` et `d ≥ 3`,
+/-- Theorem `W20-R2` (exact integer form): for all `n ≥ 2` and `d ≥ 3`,
 `6 * C(n + d, d) ≤ 5 * (n + 1) * (d - 1)^n`. -/
 theorem hypersurface_family_exponent_nat {n d : ℕ} (hn : 2 ≤ n) (hd : 3 ≤ d) :
     6 * Nat.choose (n + d) d ≤ 5 * (n + 1) * (d - 1) ^ n := by
@@ -103,8 +103,8 @@ theorem hypersurface_family_exponent_nat {n d : ℕ} (hn : 2 ≤ n) (hd : 3 ≤ 
       _ = (k + 1) * (5 * (k + 1 + 1) * (d - 1) ^ (k + 1)) := by
           rw [pow_succ]; ring
 
-/-- Théorème `W20-R2` (forme réelle) : l'exposant de taille de famille
-`C(n + d, d) / ((n + 1) * (d - 1)^n)` est borné universellement par `5/6 < 1`. -/
+/-- Theorem `W20-R2` (real form): the family-size exponent
+`C(n + d, d) / ((n + 1) * (d - 1)^n)` is universally bounded by `5/6 < 1`. -/
 theorem hypersurface_family_exponent_le_five_sixths {n d : ℕ} (hn : 2 ≤ n) (hd : 3 ≤ d) :
     (Nat.choose (n + d) d : ℝ) / ((n + 1 : ℝ) * ((d - 1 : ℕ) : ℝ) ^ n) ≤ 5 / 6 := by
   have hnat := hypersurface_family_exponent_nat hn hd
@@ -119,19 +119,19 @@ theorem hypersurface_family_exponent_le_five_sixths {n d : ℕ} (hn : 2 ≤ n) (
   simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] at hcast
   linarith
 
-/-- Corollaire : l'exposant est strictement inférieur à `1` pour toute hypersurface lisse
-de degré `d ≥ 3` dans `ℙⁿ` (`n ≥ 2`). -/
+/-- Corollary: the exponent is strictly less than `1` for every smooth hypersurface
+of degree `d ≥ 3` in `ℙⁿ` (`n ≥ 2`). -/
 theorem hypersurface_family_exponent_lt_one {n d : ℕ} (hn : 2 ≤ n) (hd : 3 ≤ d) :
     (Nat.choose (n + d) d : ℝ) / ((n + 1 : ℝ) * ((d - 1 : ℕ) : ℝ) ^ n) < 1 := by
   have h := hypersurface_family_exponent_le_five_sixths hn hd
   linarith
 
-/-- Instance explicite : surface K3 quartique dans `ℙ³` (`n = 3, d = 4`) = `35 / 108`. -/
+/-- Explicit instance: quartic K3 surface in `ℙ³` (`n = 3, d = 4`) = `35 / 108`. -/
 theorem k3_quartic_exponent_exact :
     (Nat.choose (3 + 4) 4 : ℝ) / ((3 + 1 : ℝ) * ((4 - 1 : ℕ) : ℝ) ^ 3) = 35 / 108 := by
   norm_num [Nat.choose]
 
-/-! ## 2. Identité algébrique `W20-R1` du piège `W₁` (`c = 1`) -/
+/-! ## 2. Algebraic identity `W20-R1` for the `W₁` trap (`c = 1`) -/
 
 noncomputable def W1 (n : ℕ) : ℝ :=
   1 + ∑ d ∈ n.divisors.filter (fun d => d * d < n),

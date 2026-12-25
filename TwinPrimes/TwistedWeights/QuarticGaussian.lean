@@ -1,39 +1,39 @@
 import TwinPrimes.TwistedWeights.ImpliesTwinPrimes
 
 /-!
-# Vague W29 : Identité tordue quartique `Ftwist4` en entiers de Gauss `ℤ[i]` (`2 * Tw`, annulation à `0` ou `1` exception sur les tri-premiers équilibrés) & Rigidité globale `W29-R1` de `Ftwist` quadratique
+# Wave W29: Quartic Twisted Identity `Ftwist4` in Gaussian Integers `ℤ[i]` (`2 * Tw`, cancellation at `0` or `1` exception on balanced triprimes) & Global Rigidity `W29-R1` of Quadratic `Ftwist`
 
-Résultats formalisés (`0 sorry`, `0 warning`, axiomes standard `[propext, Classical.choice, Quot.sound]`) :
+Formalized results (`0 sorry`, `0 warning`, standard axioms `[propext, Classical.choice, Quot.sound]`):
 
-1. **`W29-R2` (`Ftwist4` quartique en entiers de Gauss `ℤ[i]`)** :
-   Pour toute fonction multiplicative `χ = (χre, χim) : ℕ → ℝ × ℝ` à valeurs dans
-   `{(0,0), (1,0), (0,1), (-1,0), (0,-1)}` (racines 4e de l'unité + `0`), on définit sans
-   aucune irrationalité ni fonction de Liouville :
+1. **`W29-R2` (Quartic `Ftwist4` in Gaussian integers `ℤ[i]`)**:
+   For any multiplicative function `χ = (χre, χim) : ℕ → ℝ × ℝ` taking values in
+   `{(0,0), (1,0), (0,1), (-1,0), (0,-1)}` (4th roots of unity + `0`), we define without
+   any irrationality or Liouville function:
    `Ftwist4 χre χim n = (-χre n - χim n) * ∑_{d ∣ n, d² < n} μ(d)`
    `                    + ∑_{d ∣ n, 1 < d ∧ d² < n} μ(d) * (χre (n / d) - χim (n / d))`.
-   Identités ponctuelles exactes sur `R_z` (`u < 4`, sans carré) :
-   - **Premier `q`** : `Ftwist4 χre χim q = -χre q - χim q` et **`1 - Ftwist4 χre χim q ≤ 2`**
-     (améliore le coefficient devant `Tw` de `3` dans `TwinPrimes.TwistedWeights.ImpliesTwinPrimes` à **`2`**) ;
-   - **Semi-premier `q₁ * q₂` (`q₁ < q₂`)** : `Ftwist4 χre χim (q₁ * q₂) = -χre q₂ + χim q₂`,
-     indépendant de `χ(q₁)`, donc **`1 - Ftwist4 = 0`** sur `8/16` (`50 %`) des états
-     (dès que `χ(q₂) ∈ {i, -1}`) ;
-   - **Tri-premier équilibré `q₁ * q₂ * q₃`** : **`1 - Ftwist4 = 0`** sur **100 % des états à `0` ou `1`
-     exception** autour de `i` (au moins 2 facteurs sur 3 égaux à `i`). C'est un énoncé état par état,
-     sur les tri-premiers équilibrés à facteurs distincts, pas sur tout `C₃`. Le terme linéaire en `δ`
-     d'une moyenne ne disparaît que si les exceptions des trois facteurs sont indépendantes : avec un
-     seul taux marginal `δ` et des exceptions simultanées, le défaut moyen vaut `2δ`
-     (seuil symétrique `19,58 %` vs `8,62 %` en `W26-R1`,
-     seuil découplé `q₂ > √X` à `21,56 %` vs `14,37 %`, soit `1,5×` exact).
-   - **Théorème complet `twin_primes_of_Ftwist4_bound`** (`u = 3,99`, budget `1,05917`, zéro `λ`,
-     zéro `HC3`, zéro `hI3num`) : via l'inégalité combinatoire exacte
+   Exact pointwise identities on `R_z` (`u < 4`, squarefree):
+   - **Prime `q`**: `Ftwist4 χre χim q = -χre q - χim q` and **`1 - Ftwist4 χre χim q ≤ 2`**
+     (improves the coefficient in front of `Tw` from `3` in `TwinPrimes.TwistedWeights.ImpliesTwinPrimes` to **`2`**);
+   - **Semiprime `q₁ * q₂` (`q₁ < q₂`)**: `Ftwist4 χre χim (q₁ * q₂) = -χre q₂ + χim q₂`,
+     independent of `χ(q₁)`, hence **`1 - Ftwist4 = 0`** on `8/16` (`50 %`) of states
+     (whenever `χ(q₂) ∈ {i, -1}`);
+   - **Balanced triprime `q₁ * q₂ * q₃`**: **`1 - Ftwist4 = 0`** on **100 % of states with `0` or `1`
+     exception** around `i` (at least 2 of 3 factors equal to `i`). This is a state-by-state statement
+     on balanced triprimes with distinct factors, not on all of `C₃`. The linear term in `δ`
+     of an average vanishes only if exceptions at the three factors are independent: with a
+     single marginal rate `δ` and simultaneous exceptions, the average defect is `2δ`
+     (symmetric threshold `19.58 %` vs `8.62 %` in `W26-R1`,
+     decoupled threshold `q₂ > √X` at `21.56 %` vs `14.37 %`, an exact `1.5×`).
+   - **Complete theorem `twin_primes_of_Ftwist4_bound`** (`u = 3.99`, budget `1.05917`, zero `λ`,
+     zero `HC3`, zero `hI3num`): via the exact combinatorial inequality
      `Npos u x ≤ SFtwist4 χre χim u x + SFtwist4Bad χre χim u x + 2 * Tw u x`,
-     tout budget `δ_F + δ_bad ≤ 105917 / 100000` implique une infinité de nombres premiers jumeaux.
+     any budget `δ_F + δ_bad ≤ 105917 / 100000` implies infinitely many twin primes.
 
-2. **`W29-R1` (Rigidité algébrique globale de `Ftwist` quadratique à `A` libre)** :
-   Pour tous réels `A, g₀, g₁` satisfaisant l'annulation des motifs principaux de `C₂` et `C₃`
-   (`A - g₀ + g₁ ≥ 1` et `-A + 3 * g₀ - 3 * g₁ ≥ 1`), on a nécessairement **`A ≥ 2`**,
-   et pour tous poids strictement positifs `W₂, W₃ > 0`, le coût d'erreur du premier ordre
-   `W₂ * (s_low + s_high) + W₃ * s_c3_1` est **uniquement minimisé** en `(A, g₀, g₁) = (2, 2, 1)`.
+2. **`W29-R1` (Global algebraic rigidity of quadratic `Ftwist` with free `A`)**:
+   For all real `A, g₀, g₁` satisfying the cancellation of main patterns on `C₂` and `C₃`
+   (`A - g₀ + g₁ ≥ 1` and `-A + 3 * g₀ - 3 * g₁ ≥ 1`), necessarily **`A ≥ 2`**,
+   and for any strictly positive weights `W₂, W₃ > 0`, the first-order error cost
+   `W₂ * (s_low + s_high) + W₃ * s_c3_1` is **uniquely minimized** at `(A, g₀, g₁) = (2, 2, 1)`.
 
 @domain TwistedWeights
 @role quartic-gaussian-twist-reduction
@@ -49,14 +49,14 @@ namespace TwinSp
 
 noncomputable section
 
-/-! ## `W29-R2` : Identité tordue quartique `Ftwist4` en entiers de Gauss `ℤ[i]` -/
+/-! ## `W29-R2`: Quartic twisted identity `Ftwist4` in Gaussian integers `ℤ[i]` -/
 
-/-- Prédicat : `(re, im)` appartient aux racines 4e de l'unité `{1, i, -1, -i}` ou `0`. -/
+/-- Predicate: `(re, im)` belongs to the 4th roots of unity `{1, i, -1, -i}` or `0`. -/
 def IsQuarticVal (re im : ℝ) : Prop :=
   (re = 0 ∧ im = 0) ∨ (re = 1 ∧ im = 0) ∨ (re = 0 ∧ im = 1) ∨
   (re = -1 ∧ im = 0) ∨ (re = 0 ∧ im = -1)
 
-/-- Somme tordue quartique en entiers de Gauss `ℤ[i]` :
+/-- Quartic twisted sum in Gaussian integers `ℤ[i]`:
 `Ftwist4 χre χim n = (-χre n - χim n) * ∑_{d ∣ n, d² < n} μ(d)`
 `                    + ∑_{d ∣ n, 1 < d ∧ d² < n} μ(d) * (χre (n / d) - χim (n / d))`. -/
 def Ftwist4 (χre χim : ℕ → ℝ) (n : ℕ) : ℝ :=
@@ -65,24 +65,24 @@ def Ftwist4 (χre χim : ℕ → ℝ) (n : ℕ) : ℝ :=
   ∑ d ∈ n.divisors.filter (fun d => 1 < d ∧ d * d < n),
       (ArithmeticFunction.moebius d : ℝ) * (χre (n / d) - χim (n / d))
 
-/-- Somme globale `SFtwist4 χre χim u x = ∑_{p ∈ sifted u x} Ftwist4 χre χim (p + 2)`. -/
+/-- Global sum `SFtwist4 χre χim u x = ∑_{p ∈ sifted u x} Ftwist4 χre χim (p + 2)`. -/
 def SFtwist4 (χre χim : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ sifted u x, Ftwist4 χre χim (p + 2)
 
-/-- Somme d'erreur sur les composites de `sifted u x` :
+/-- Error sum over composites in `sifted u x`:
 `SFtwist4Bad χre χim u x = ∑_{p ∈ sifted u x, ¬(p+2).Prime} (1 - Ftwist4 χre χim (p + 2))`. -/
 def SFtwist4Bad (χre χim : ℕ → ℝ) (u : ℝ) (x : ℕ) : ℝ :=
   ∑ p ∈ (sifted u x).filter (fun p => ¬ (p + 2).Prime), (1 - Ftwist4 χre χim (p + 2))
 
-/-- Hypothèse `HSFtwist4` : `limsup SFtwist4 / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSFtwist4`: `limsup SFtwist4 / Π₂(K, x) ≤ δ`. -/
 def HSFtwist4 (χre χim : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist4 χre χim u x ≤ (δ + ε) * Pi2 K x
 
-/-- Hypothèse `HSFtwist4Bad` : `limsup SFtwist4Bad / Π₂(K, x) ≤ δ`. -/
+/-- Hypothesis `HSFtwist4Bad`: `limsup SFtwist4Bad / Π₂(K, x) ≤ δ`. -/
 def HSFtwist4Bad (χre χim : ℕ → ℝ) (K u δ : ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ x : ℕ in atTop, SFtwist4Bad χre χim u x ≤ (δ + ε) * Pi2 K x
 
-/-- Sur un premier `q`, `Ftwist4 χre χim q = -χre q - χim q`. -/
+/-- On a prime `q`, `Ftwist4 χre χim q = -χre q - χim q`. -/
 theorem Ftwist4_prime {χre χim : ℕ → ℝ} {q : ℕ} (hq : q.Prime) :
     Ftwist4 χre χim q = -χre q - χim q := by
   unfold Ftwist4
@@ -106,7 +106,7 @@ theorem Ftwist4_prime {χre χim : ℕ → ℝ} {q : ℕ} (hq : q.Prime) :
   rw [hfilt1, hfilt2, Finset.sum_singleton, Finset.sum_empty, ArithmeticFunction.moebius_apply_one]
   ring
 
-/-- Sur un premier `q` à valeur quartique, `1 - Ftwist4 χre χim q ≤ 2` (vs `3` en `W26`). -/
+/-- On a quartic-valued prime `q`, `1 - Ftwist4 χre χim q ≤ 2` (vs `3` in `W26`). -/
 theorem one_sub_Ftwist4_prime_le_two {χre χim : ℕ → ℝ} {q : ℕ} (hq : q.Prime)
     (hval : IsQuarticVal (χre q) (χim q)) :
     1 - Ftwist4 χre χim q ≤ 2 := by
@@ -114,8 +114,8 @@ theorem one_sub_Ftwist4_prime_le_two {χre χim : ℕ → ℝ} {q : ℕ} (hq : q
   rcases hval with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
     rw [h1, h2] <;> norm_num
 
-/-- Sur un semi-premier `q₁ * q₂` (`q₁ < q₂`), `Ftwist4 χre χim (q₁ * q₂) = -χre q₂ + χim q₂`
-(indépendant de `χ(q₁)`). -/
+/-- On a semiprime `q₁ * q₂` (`q₁ < q₂`), `Ftwist4 χre χim (q₁ * q₂) = -χre q₂ + χim q₂`
+(independent of `χ(q₁)`). -/
 theorem Ftwist4_semiprime {χre χim : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂) :
     Ftwist4 χre χim (q₁ * q₂) = -χre q₂ + χim q₂ := by
@@ -154,7 +154,7 @@ theorem Ftwist4_semiprime {χre χim : ℕ → ℝ} {q₁ q₂ : ℕ}
       ArithmeticFunction.moebius_apply_one, ArithmeticFunction.moebius_apply_prime hq1, hdiv]
   ring
 
-/-- Sur un semi-premier `q₁ * q₂` (`q₁ < q₂`), si `χ(q₂) ∈ {i, -1}`, alors `1 - Ftwist4 = 0`. -/
+/-- On a semiprime `q₁ * q₂` (`q₁ < q₂`), if `χ(q₂) ∈ {i, -1}`, then `1 - Ftwist4 = 0`. -/
 theorem one_sub_Ftwist4_semiprime_eq_zero {χre χim : ℕ → ℝ} {q₁ q₂ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hlt : q₁ < q₂)
     (hgood : (χre q₂ = 0 ∧ χim q₂ = 1) ∨ (χre q₂ = -1 ∧ χim q₂ = 0)) :
@@ -162,8 +162,8 @@ theorem one_sub_Ftwist4_semiprime_eq_zero {χre χim : ℕ → ℝ} {q₁ q₂ :
   rw [Ftwist4_semiprime hq1 hq2 hlt]
   rcases hgood with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1, h2] <;> ring
 
-/-- Identité exacte de `Ftwist4` sur tout tri-premier équilibré `q₁ < q₂ < q₃ < q₁ q₂` :
-relie directement la définition `Ftwist4 χre χim (q₁ * q₂ * q₃)` à son développement algébrique
+/-- Exact identity for `Ftwist4` on every balanced triprime `q₁ < q₂ < q₃ < q₁ q₂`:
+directly relates the definition `Ftwist4 χre χim (q₁ * q₂ * q₃)` to its algebraic expansion
 `2 * (χre n + χim n) - (χre(q₂ q₃) + χre(q₁ q₃) + χre(q₁ q₂)) + (χim(q₂ q₃) + χim(q₁ q₃) + χim(q₁ q₂))`. -/
 theorem Ftwist4_triprime {χre χim : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
@@ -256,10 +256,10 @@ theorem Ftwist4_triprime {χre χim : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
       hdiv1, hdiv2, hdiv3]
   ring
 
-/-- Sur un tri-premier équilibré `q₁ * q₂ * q₃` (`q₁ < q₂ < q₃`, `q₃² < q₁ q₂ q₃`),
-la formule algébrique de `Ftwist4` donne `1 - Ftwist4 = 0` dès qu'au moins **2 des 3 facteurs**
-valent `i = (0, 1)` (**zéro erreur à `0` et `1` exception** ; l'absence de terme linéaire en `δ` dans une moyenne
-demande en plus l'indépendance des exceptions, non formalisée ici). -/
+/-- On a balanced triprime `q₁ * q₂ * q₃` (`q₁ < q₂ < q₃`, `q₃² < q₁ q₂ q₃`),
+the algebraic formula for `Ftwist4` gives `1 - Ftwist4 = 0` whenever at least **2 of the 3 factors**
+equal `i = (0, 1)` (**zero error at `0` and `1` exception**; removing the linear term in `δ` from an
+average additionally requires independence of exceptions, not formalized here). -/
 theorem Ftwist4_triprime_zero_or_one_exc
     (r1 i1 r2 i2 r3 i3 : ℝ)
     (h1 : IsQuarticVal r1 i1) (h2 : IsQuarticVal r2 i2) (h3 : IsQuarticVal r3 i3)
@@ -288,8 +288,8 @@ theorem Ftwist4_triprime_zero_or_one_exc
     · exact absurd h0 hnz1
     all_goals rw [hr1, hi1, hr2, hi2, hr3, hi3]; ring
 
-/-- Corollaire reliant directement `Ftwist4 χre χim (q₁ * q₂ * q₃)` à l'annulation à `0` ou `1`
-exception pour toute fonction multiplicative quartique `(χre, χim)`. -/
+/-- Corollary directly connecting `Ftwist4 χre χim (q₁ * q₂ * q₃)` to cancellation at `0` or `1`
+exception for any quartic multiplicative function `(χre, χim)`. -/
 theorem one_sub_Ftwist4_triprime_eq_zero_of_two_i
     {χre χim : ℕ → ℝ} {q₁ q₂ q₃ : ℕ}
     (hq1 : q₁.Prime) (hq2 : q₂.Prime) (hq3 : q₃.Prime)
@@ -319,7 +319,7 @@ theorem one_sub_Ftwist4_triprime_eq_zero_of_two_i
   rw [hrn, hin, hr12, hi12, hr13, hi13, hr23, hi23]
   exact Ftwist4_triprime_zero_or_one_exc _ _ _ _ _ _ h1 h2 h3 hnz1 hnz2 hnz3 htwo
 
-/-- **Inégalité combinatoire exacte `W29-R2`** (coefficient **`2`** devant `Tw` au lieu de `3` en `W26`) :
+/-- **Exact combinatorial inequality `W29-R2`** (coefficient **`2`** in front of `Tw` instead of `3` in `W26`):
 `Npos u x ≤ SFtwist4 χre χim u x + SFtwist4Bad χre χim u x + 2 * Tw u x`. -/
 theorem Npos_le_SFtwist4_add_bad_add_two_Tw {χre χim : ℕ → ℝ}
     (hχvals : ∀ q : ℕ, q.Prime → IsQuarticVal (χre q) (χim q))
@@ -385,8 +385,8 @@ private lemma Npos_lb_w29 {K u η : ℝ} (hu0 : 0 < u) (hu1 : 5 / 2 < u) (hu2 : 
   rw [hL]
   linarith
 
-/-- **Théorème abstrait `W29-R2` (`Ftwist4 ⟹ infinité de premiers jumeaux`, sans `λ` ni `HC3`)** :
-Si `δ_F + δ_bad < Lbound u` (`u ∈ (5/2, 4]`), alors il existe une infinité de nombres premiers jumeaux. -/
+/-- **Abstract theorem `W29-R2` (`Ftwist4 ⟹ infinitely many twin primes`, no `λ`, no `HC3`)**:
+If `δ_F + δ_bad < Lbound u` (`u ∈ (5/2, 4]`), then there exist infinitely many twin primes. -/
 theorem twin_primes_of_Ftwist4_hypotheses
     (χre χim : ℕ → ℝ)
     (hχvals : ∀ q : ℕ, q.Prime → IsQuarticVal (χre q) (χim q))
@@ -410,9 +410,9 @@ theorem twin_primes_of_Ftwist4_hypotheses
     simp only [m, η]; ring
   linarith
 
-/-- **Instance `W29-R2` (`u = 3,99`, budget `1,05917`, `2 * Tw`, zéro `λ`, zéro `HC3`)** :
-Toute borne `HSFtwist4` + `HSFtwist4Bad` de somme `≤ 105917 / 100000` implique, sous les autres hypothèses du théorème,
-une infinité de nombres premiers jumeaux. -/
+/-- **Instance `W29-R2` (`u = 3.99`, budget `1.05917`, `2 * Tw`, zero `λ`, zero `HC3`)**:
+Any bound `HSFtwist4` + `HSFtwist4Bad` summing to `≤ 105917 / 100000` implies, under the remaining
+hypotheses of the theorem, infinitely many twin primes. -/
 theorem twin_primes_of_Ftwist4_bound
     (χre χim : ℕ → ℝ)
     (hχvals : ∀ q : ℕ, q.Prime → IsQuarticVal (χre q) (χim q))
@@ -432,23 +432,23 @@ theorem twin_primes_of_Ftwist4_bound
   rw [e]
   linarith
 
-/-! ## `W29-R1` : Rigidité algébrique globale de `Ftwist` quadratique à `A` libre -/
+/-! ## `W29-R1`: Global algebraic rigidity of quadratic `Ftwist` with free `A` -/
 
-/-- **Théorème `W29-R1a` (Plancher `A ≥ 2` sans aucune borne a priori sur `A`)** :
-Pour tous réels `A, g₀, g₁` satisfaisant l'annulation des motifs principaux de `C₂` (`A - g₀ + g₁ ≥ 1`)
-et de `C₃` (`-A + 3 * g₀ - 3 * g₁ ≥ 1`), on a nécessairement `g₀ - g₁ ≥ 1` et `A ≥ 2`. -/
+/-- **Theorem `W29-R1a` (Lower bound `A ≥ 2` with no a priori bound on `A`)**:
+For all real `A, g₀, g₁` satisfying the cancellation of main patterns on `C₂` (`A - g₀ + g₁ ≥ 1`)
+and `C₃` (`-A + 3 * g₀ - 3 * g₁ ≥ 1`), necessarily `g₀ - g₁ ≥ 1` and `A ≥ 2`. -/
 theorem Ftwist_quad_A_ge_two {A g₀ g₁ : ℝ}
     (hC2 : A - g₀ + g₁ ≥ 1) (hC3 : -A + 3 * g₀ - 3 * g₁ ≥ 1) :
     g₀ - g₁ ≥ 1 ∧ A ≥ 2 := by
   constructor <;> linarith
 
-/-- **Théorème `W29-R1b` (Optimalité stricte et unicité globale de `(A, g₀, g₁) = (2, 2, 1)`)** :
-Sous `A - g₀ + g₁ ≥ 1` et `-A + 3 * g₀ - 3 * g₁ ≥ 1`, pour tous poids `0 < W₃ < W₂`
-(vérifié pour tout `u ≤ 4` puisque `M_{C₂} = 1,0953 > 3 * M_{C₃} = 0,4347`)
-et toutes variables d'écart positives `s_low, s_high, s_c3` majorant les coûts d'erreur
-du 1er ordre sur `C₂` et `C₃`, on a :
+/-- **Theorem `W29-R1b` (Strict optimality and global uniqueness of `(A, g₀, g₁) = (2, 2, 1)`)**:
+Under `A - g₀ + g₁ ≥ 1` and `-A + 3 * g₀ - 3 * g₁ ≥ 1`, for all weights `0 < W₃ < W₂`
+(satisfied for all `u ≤ 4` since `M_{C₂} = 1.0953 > 3 * M_{C₃} = 0.4347`)
+and all nonnegative slack variables `s_low, s_high, s_c3` upper-bounding the 1st-order error costs
+on `C₂` and `C₃`, we have:
 `W₂ * (s_low + s_high) + W₃ * s_c3 ≥ 2 * W₂ + 4 * W₃`,
-avec égalité uniquement si `(A, g₀, g₁) = (2, 2, 1)`. -/
+with equality only if `(A, g₀, g₁) = (2, 2, 1)`. -/
 theorem Ftwist_quad_first_order_rigidity {A g₀ g₁ W₂ W₃ s_low s_high s_c3 : ℝ}
     (hW3 : 0 < W₃) (hW : W₃ < W₂)
     (hC2 : A - g₀ + g₁ ≥ 1) (hC3 : -A + 3 * g₀ - 3 * g₁ ≥ 1)
