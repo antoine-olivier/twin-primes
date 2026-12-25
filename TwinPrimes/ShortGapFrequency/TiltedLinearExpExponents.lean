@@ -9,22 +9,22 @@ import TwinPrimes.ShortGapFrequency.LinearExpExponents
 import TwinPrimes.ShortGapFrequency.MultiPrimeSieveBridge
 
 /-!
-# Exponentially-Tilted Linear-Exponential Exponents (`k(m) = ceil(5 * exp(4m))` & `H_2 <= 120,234`)
+# Exponentially-Tilted Linear-Exponential Exponents (`k(m) = ceil(5 * exp(4m))`)
 
-Formal Lean 4 proof of the 100% closed-form exponentially-tilted 5-zone Fourier
-lower bound under pure Bombieri-Vinogradov (`theta = 1/2 - eps`):
+Formal Lean 4 proof of the closed-form algebraic lower bound `maynardTiltedLB k 2 1 1 > 4 * m`
+for all real `m >= 2` and `k >= 5 * exp(4m)` (with hardcoded Riemann constants
+`gamma_2a = 3/5`, `gamma_2b = 1/100`), together with its combination with
+`MultiPrimeSieveBridge`.
 
-  `k(m) = ceil(5 * exp(4m))   =>   M_k > 4m   (M_k > log k - log 5)`  for ALL `m >= 2`,
-  `A(m) <= ceil(5 * exp(4m)) - 1`  for ALL `m >= 2` (with `A(1) = 49`),
-
-strictly improving `LinearExpExponents` (`8 * exp(4m)`), `BernsteinExponents`
-(`10 * log(4m) * exp(4m)`), and Chebyshev (`6 * m^2 * exp(4m)`) for EVERY `m >= 2`.
-
-This file proves (0 sorry, 0 warning, 0 native_decide, standard axioms only):
-- `tilted_linear_exp_mk_gt_4m`: `4 * m < maynardTiltedLB k 2 1 1` for all `m >= 2` and `k >= 5 * exp(4m)`.
-- `tilted_beats_linear_exp_all_m`: `5 * exp(4m) < 8 * exp(4m)` for all `m >= 2`.
-- `multiPrime_tilted_witness`: unified `MultiPrimeExponentBound` for all `m >= 1`.
-- `multi_prime_frequency_tilted_all_m`: direct bridge into `MultiPrimeSieveBridge`.
+Scope note (Analytic-to-Lean Split):
+- Verified in Lean 4 here: the real inequality `4 * m < maynardTiltedLB k 2 1 1`
+  (`M_dens * T < 390/1000`, `J_loss / L < 272/100`, `loss_L < 902/1000`),
+  `multiPrime_tilted_witness`, and the conjunction `multi_prime_frequency_tilted_all_m`.
+- Discharged on paper (and checked in 220-digit Decimal Python): the analytic reduction
+  `M_k(F) >= maynardTiltedLB k c delta theta` (Maynard-Fubini, exponential tilting,
+  Chernoff, Fourier inversion, Taylor moment bounds, 5-zone inequalities, Riemann lower
+  sums `gamma_2a, gamma_2b`), the link between `maynardTiltedLB - 4*m` and the sieve
+  margin `eta`, and the individual `m = 2` bound `k = 10,924` (`H_2 <= 114,280`).
 
 @domain ShortGapFrequency
 @role tilted-linear-exp-exponents-formal
@@ -61,14 +61,6 @@ lemma exp_neg_78_div_100_lt : Real.exp (-((78 : ℝ) / 100)) < (459 : ℝ) / 100
   have h1 := Real.sum_le_exp_of_nonneg (x := (78 : ℝ) / 100) (by norm_num) 6
   have hnum : ((459 : ℝ) / 1000)⁻¹ <
       ∑ m ∈ Finset.range 6, ((78 : ℝ) / 100) ^ m / (m.factorial : ℝ) := by
-    norm_num [Finset.sum_range_succ, Nat.factorial]
-  linarith
-
-lemma exp_neg_29_div_10_lt : Real.exp (-((29 : ℝ) / 10)) < (56 : ℝ) / 1000 := by
-  rw [Real.exp_neg, inv_lt_comm₀ (Real.exp_pos _) (by norm_num)]
-  have h1 := Real.sum_le_exp_of_nonneg (x := (29 : ℝ) / 10) (by norm_num) 10
-  have hnum : ((56 : ℝ) / 1000)⁻¹ <
-      ∑ m ∈ Finset.range 10, ((29 : ℝ) / 10) ^ m / (m.factorial : ℝ) := by
     norm_num [Finset.sum_range_succ, Nat.factorial]
   linarith
 
@@ -482,7 +474,7 @@ theorem tilted_linear_exp_mk_gt_4m {m k : ℝ} (hm : 2 ≤ m) (hk : 5 * Real.exp
     have : 0 < vL / T ^ 2 := by linarith only [hvL_div_T2_gt]
     exact (div_pos_iff_of_pos_right (sq_pos_of_pos hT_pos)).mp this
 
-  -- Step 5: 5-zone Fourier density bounds (I1a + I1b + I2a + I2b + I3 < 389 / 1000)
+  -- Step 5: 5-zone Fourier density bounds (I1a + I1b + I2a + I2b + I3 < 390 / 1000)
   have hpi_gt : (31415 : ℝ) / 10000 < Real.pi := by linarith [Real.pi_gt_d4]
   have hpi_lt : Real.pi < (31416 : ℝ) / 10000 := by linarith [Real.pi_lt_d4]
   have hpi_pos : 0 < Real.pi := Real.pi_pos
@@ -699,9 +691,9 @@ theorem tilted_linear_exp_mk_gt_4m {m k : ℝ} (hm : 2 ≤ m) (hk : 5 * Real.exp
     linarith only [hstep1, hstep2]
   exact hfinal
 
-/-! ## Strict domination over `8 * exp(4m)` and unified `MultiPrimeExponentBound` -/
+/-! ## Elementary comparison `5 * exp(4m) < 8 * exp(4m)` and unified `MultiPrimeExponentBound` -/
 
-/-- Strict improvement of `5 * exp(4m)` over `8 * exp(4m)` for all `m >= 2`. -/
+/-- Elementary comparison `5 * exp(4m) < 8 * exp(4m)` for all real `m`. -/
 theorem tilted_beats_linear_exp_all_m {m : ℝ} :
     5 * Real.exp (4 * m) < 8 * Real.exp (4 * m) := by
   have h := Real.exp_pos (4 * m)
@@ -734,8 +726,9 @@ noncomputable def multiPrime_tilted_witness (m : ℕ) (hm : 1 ≤ m) :
         linarith
       h_base_m1 := fun h => absurd h h1 }
 
-/-- Direct end-to-end instantiation of `MultiPrimeSieveBridge` for ALL `m >= 2`
-with the exponentially-tilted bound `k >= 5 * exp(4m)`. -/
+/-- Combines `tilted_linear_exp_mk_gt_4m` with `multi_prime_frequency_of_sieve_and_upper`
+for ALL `m >= 2` and `k >= 5 * exp(4m)`. Note: linking the sieve margin `eta` in `u`
+to `maynardTiltedLB k 2 1 1 - 4*m` is discharged on paper (Section 2 & 4). -/
 theorem multi_prime_frequency_tilted_all_m {ι τ : Type*}
     {I : Finset ι} {ℋ : Finset τ} {k m : ℕ}
     {N L y c_H c_M eps1 eta eps_r K_cap b P_card : ℝ}

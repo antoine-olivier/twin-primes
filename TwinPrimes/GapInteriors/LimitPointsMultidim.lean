@@ -5,20 +5,21 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # Multi-dimensional Limit Points L_d of Consecutive Normalized Prime Gaps
 
-Formal Lean 4 certification of the combinatorial and analytic core of
-`research/2026-12-25-ld-multidim-limit-points.md`:
-1. `outer_block_quadratic_ineq`: for every `t : ℕ` and `γ > 0`,
+Formal Lean 4 verification of the algebraic and pointwise inequalities supporting
+`research/archive-2026-12/2026-12-25-ld-multidim-limit-points.md`:
+1. `outer_block_quadratic_ineq`: pointwise Paley-Zygmund bound for `t : ℕ` and `γ > 0`,
    `(2*γ - 1)/γ^2 * t - (2/γ^2) * choose t 2 ≤ 1_{t ≥ 1}`.
-2. `inner_block_linear_quad_ineq`: for every `t : ℕ` and `d ≥ 1`,
+2. `inner_block_linear_quad_ineq`: pointwise bound for `t : ℕ` and `d ≥ 1`,
    `t - d * choose t 2 ≤ 1_{t ≥ 1} - (d - 1) * 1_{t ≥ 2}`.
-3. `pigeonhole_consecutive_singletons`: if a sequence of `A - 2` interior active blocks
-   contains at most `b` bad blocks (`N_j ≥ 2`) and no run of `d - 1` consecutive good
-   blocks (`N_j = 1`), then `A - (d - 1) * b ≤ d`.
+3. `pigeonhole_consecutive_singletons`: arithmetic step `A - 2 ≤ b + (b + 1) * (d - 2)`
+   implies `A - (d - 1) * b ≤ d` (the run-partition inequality `hpart` is proved on paper).
 4. `asymmetric_block_threshold`: for `d ≥ 1`, `C > 0`, and `m > 2 * d^2 * C - 4 * d + 2`,
-   `2 / C + (m - 2) / (2 * d * C) > d`.
-   Corollaries: `d2_pure_bv_m27` (`d=2, C=4, m=27`) and `d2_merikoski_m26` (`d=2, C=3.99, m=26`).
-5. `integral_geometry_density_bound`: from `1 ≤ (K_max / T^d) * vol_L` and `vol_Delta = T^d / d!`,
-   deduce `vol_L / vol_Delta ≥ d! / K_max`.
+   `2 / C + (m - 2) / (2 * d * C) > d`, with `d2_pure_bv_m27` (`C=4, m=27`) and
+   `d2_merikoski_m26` (`C=3.99, m=26`).
+5. `integral_geometry_density_bound`: algebraic step `1 ≤ (K_max / T_pow_d) * vol_L`
+   implies `d_fact / K_max ≤ vol_L / (T_pow_d / d_fact)` (the union bound is proved on paper).
+6. `j2_factorization_bound`: final algebraic step of Lemma 1 from its four bounds
+   `hJ2`, `hIK_lo`, `hIK_hi`, `hJ1_lo` (proved on paper).
 
 @domain GapInteriors
 @role reduction

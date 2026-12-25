@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "f4a5bc263fc9654e565749451adb57d568bd8557c5d7526f18f492f7d6eb0689",
+  "corpus_sha256": "8392e76538be2137626929aa089d0b2526a94694521a61fc17ae285f4c05c944",
   "summary": {
     "module_count": 199,
     "domain_count": 17,
     "theorem_count": 1483,
-    "lemma_count": 439,
+    "lemma_count": 438,
     "structure_count": 51,
     "def_count": 836,
     "print_axioms_count": 1186,
@@ -247,7 +247,7 @@
       "domain": "ShortGapFrequency",
       "module_count": 43,
       "theorem_count": 212,
-      "lemma_count": 157,
+      "lemma_count": 156,
       "structure_count": 11,
       "def_count": 160,
       "print_axioms_count": 198,
@@ -3249,7 +3249,7 @@
       "path": "TwinPrimes/GapInteriors/LimitPointsMultidim.lean",
       "module": "TwinPrimes.GapInteriors.LimitPointsMultidim",
       "domain": "GapInteriors",
-      "sha256": "990f1469eec3dadbec1378cf8313c2cc28b7d99a1b3101f5d41db2ea1e905d86",
+      "sha256": "d7386f6adb8f6187238098374a5473241556e94bfeb56d3f17da88c1bf62625d",
       "imports": [
         "Mathlib.Tactic",
         "Mathlib.Data.Nat.Choose.Basic",
@@ -8312,7 +8312,7 @@
       "path": "TwinPrimes/ShortGapFrequency/TiltedLinearExpExponents.lean",
       "module": "TwinPrimes.ShortGapFrequency.TiltedLinearExpExponents",
       "domain": "ShortGapFrequency",
-      "sha256": "af1ce91e0964a7430541ee6fd38660f8aa240f016e82ba0ce325bfcf0eab6507",
+      "sha256": "17a1a9cae339a091e9e7a7ab1c80e62372ea56fe9bf3dc284d013490e384ff92",
       "imports": [
         "Mathlib.Tactic",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
@@ -8326,7 +8326,7 @@
       ],
       "counts": {
         "theorem": 3,
-        "lemma": 5,
+        "lemma": 4,
         "structure": 0,
         "def": 2,
         "print_axioms": 7
@@ -8334,7 +8334,6 @@
       "main_declarations": [
         "log_5_div_2_gt",
         "exp_neg_78_div_100_lt",
-        "exp_neg_29_div_10_lt",
         "exp_neg_187_div_100_lt",
         "rpow_51_lt_inv_2000",
         "maynardTiltedLB",

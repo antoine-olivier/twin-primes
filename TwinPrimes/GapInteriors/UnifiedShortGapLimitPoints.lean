@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 import TwinPrimes.ShortGapFrequency.MultiPrimeSieveBridge
-import TwinPrimes.ShortGapFrequency.BernsteinExponents
+import TwinPrimes.ShortGapFrequency.TiltedLinearExpExponents
 import TwinPrimes.ShortGapFrequency.WHCert48Bridge
 import TwinPrimes.GapInteriors.LimitPointsMultidim
 
@@ -8,7 +8,7 @@ import TwinPrimes.GapInteriors.LimitPointsMultidim
 # Unified Formal Bridge: Short Multi-Prime Gaps (Front 02) & Multidimensional Limit Points `L_d` (Front 06)
 
 Connects the unconditional Bombieri–Vinogradov pipelines of Front 02
-(`MultiPrimeSieveBridge`, `BernsteinExponents`, `WHCert48Bridge`) and Front 06
+(`MultiPrimeSieveBridge`, `TiltedLinearExpExponents`, `WHCert48Bridge`) and Front 06
 (`LimitPointsMultidim`) into a single verified Lean 4 theorem (`0 sorry`, `0 axiom`):
 
 1. `bv_asymmetric_block_count_suffices`: for EVERY dimension `d >= 1`, `m(d) = 8 * d^2 - 4 * d + 3`
@@ -19,15 +19,15 @@ Connects the unconditional Bombieri–Vinogradov pipelines of Front 02
    and `>= 1 / 7200` (Merikoski `C = 3.99`, `m = 26`).
 3. `unified_front02_front06_bv_theorem`: combines in one formal statement the elementary
    admissible `k`-tuple stock, uniform singular series positivity, uniform multi-prime
-   short-gap frequency (`m >= 2` via Bernstein `k >= 10 log(4m) exp(4m)`), and positive
+   short-gap frequency (`m >= 2` via Cramér-tilted `k >= 5 exp(4m)`), and positive
    `d`-dimensional Lebesgue density on `Δ_T^(d)` for every `d >= 1` under pure BV.
 
 @domain GapInteriors
 @role unified-front02-front06-bridge
 @status proved
-@requires MultiPrimeSieveBridge, BernsteinExponents, WHCert48Bridge, LimitPointsMultidim
+@requires MultiPrimeSieveBridge, TiltedLinearExpExponents, WHCert48Bridge, LimitPointsMultidim
 @provides bv_asymmetric_block_count_suffices, d2_density_bv_explicit, d2_density_merikoski_explicit, unified_front02_front06_bv_theorem
-@combines-with MultiPrimeSieveBridge, LimitPointsMultidim, BernsteinExponents, WHCert48Bridge
+@combines-with MultiPrimeSieveBridge, LimitPointsMultidim, TiltedLinearExpExponents, WHCert48Bridge
 -/
 
 namespace TwinPrimes.GapInteriors.UnifiedShortGapLimitPoints
@@ -35,7 +35,7 @@ namespace TwinPrimes.GapInteriors.UnifiedShortGapLimitPoints
 open Finset
 open scoped Classical
 open TwinPrimes.ShortGapFrequency.MultiPrimeSieveBridge
-open TwinPrimes.ShortGapFrequency.BernsteinExponents
+open TwinPrimes.ShortGapFrequency.TiltedLinearExpExponents
 open TwinPrimes.GapInteriors.LimitPointsMultidim
 
 set_option autoImplicit false
@@ -79,8 +79,8 @@ theorem d2_density_merikoski_explicit (T_sq vol_L : ℝ) (hT : 0 < T_sq)
 /-- Unified Front 02 + Front 06 unconditional Bombieri–Vinogradov formal theorem:
 simultaneously certifies
 1. Admissible `k`-tuple stock density `∏_{p <= k} (1 - 1/p)` in `I_y`,
-2. Bernstein functional margin `M_k > 4m` and uniform short-gap frequency exponent `k - 1`
-   for any `m >= 2` and `k >= 10 log(4m) exp(4m)`,
+2. Cramér-tilted functional margin `M_k > 4m` and uniform short-gap frequency exponent `k - 1`
+   for any `m >= 2` and `k >= 5 exp(4m)`,
 3. Asymmetric block threshold at `m(d) = 8 d^2 - 4 d + 3` and positive Lebesgue density
    `d! / K_max` on `Δ_T^(d)` for any dimension `d >= 1`. -/
 theorem unified_front02_front06_bv_theorem {ι τ : Type*}
@@ -88,7 +88,7 @@ theorem unified_front02_front06_bv_theorem {ι τ : Type*}
     {N L y c_H c_M eps1 eta eps_r K_cap b P_card T_pow_d d_fact K_max vol_L : ℝ}
     (I_y : Finset ℕ)
     (hm2 : 2 ≤ m) (hd1 : 1 ≤ d)
-    (hk_bern : 10 * Real.log (4 * (m : ℝ)) * Real.exp (4 * (m : ℝ)) ≤ (k : ℝ))
+    (hk_tilt : 5 * Real.exp (4 * (m : ℝ)) ≤ (k : ℝ))
     (u : MultiPrimeSieveInputs I ℋ k m N L y c_H c_M eps1 eta eps_r K_cap)
     (T : ι → ℕ)
     (hb : 0 < b)
@@ -109,14 +109,14 @@ theorem unified_front02_front06_bv_theorem {ι τ : Type*}
     (∃ A ⊆ I_y,
       (I_y.card : ℝ) * (∏ p ∈ (Finset.Icc 1 k).filter Nat.Prime, (1 - 1 / (p : ℝ))) ≤ (A.card : ℝ) ∧
       ∀ H ∈ A.powersetCard k, ∀ p, Nat.Prime p → (H.image (fun h => h % p)).card < p) ∧
-    (4 * (m : ℝ) < maynardBernsteinLB (k : ℝ) (m : ℝ) ∧
+    (4 * (m : ℝ) < maynardTiltedLB (k : ℝ) 2 1 1 ∧
       0 < a ∧
       (a / 2) * (N / L) * (y / L) ^ (k - 1) - 1 ≤ P_card) ∧
     ((d : ℝ) < 2 / 4 + ((bvBlockCount d : ℝ) - 2) / (2 * (d : ℝ) * 4) ∧
       d_fact / K_max ≤ vol_L / (T_pow_d / d_fact)) := by
   intro a
   refine ⟨admissible_ktuples_card_ge I_y k,
-    multi_prime_frequency_bernstein_all_m hm2 hk_bern u T hb hG_le hU hlam_hi hP,
+    multi_prime_frequency_tilted_all_m hm2 hk_tilt u T hb hG_le hU hlam_hi hP,
     ⟨bv_asymmetric_block_count_suffices d hd1,
      integral_geometry_density_bound T_pow_d d_fact K_max vol_L hTd hdf hKmax hint⟩⟩
 
