@@ -51,12 +51,7 @@ theorem prop_12_6_PFU_lower (cross qNormSq vNormSq : ℝ)
     (hq : qNormSq ≤ (4050047471091288 : ℝ) / 10 ^ 18)
     (hv : vNormSq ≤ (1134989787143306791 : ℝ) / 10 ^ 18) :
     2 * cross - qNormSq - vNormSq ≥ (955507995706169844 : ℝ) / 10 ^ 18 := by
-  have hexact :
-      (2094547830320567923 : ℝ) / 10 ^ 18 - (4050047471091288 : ℝ) / 10 ^ 18 -
-          (1134989787143306791 : ℝ) / 10 ^ 18 =
-        (955507995706169844 : ℝ) / 10 ^ 18 :=
-    prop_12_6_exact_real
-  linarith
+  linarith only [hcross, hq, hv, prop_12_6_exact_real]
 
 /-! ## 2. Recorded integer endpoints (`verify156`, scale `10^18`) -/
 
@@ -122,15 +117,10 @@ theorem eq_16_8_second_choice_192_pos (pfu restr loss d0 del : ℝ)
     (hd0 : d0 ≤ (D0_192_upper_int : ℝ) / 10 ^ 18)
     (hdel : del ≤ (del_upper_int : ℝ) / 10 ^ 18) :
     (0 : ℝ) < pfu - restr - loss - d0 - del := by
-  have hexact :
-      (PFU_lower_int : ℝ) / 10 ^ 18 - (restr_upper_int : ℝ) / 10 ^ 18 -
-          (loss_upper_int : ℝ) / 10 ^ 18 - (D0_192_upper_int : ℝ) / 10 ^ 18 -
-          (del_upper_int : ℝ) / 10 ^ 18 =
-        (71394337692673 : ℝ) / 10 ^ 18 := by
-    unfold PFU_lower_int restr_upper_int loss_upper_int D0_192_upper_int del_upper_int
-    norm_num
-  have hpos : (0 : ℝ) < (71394337692673 : ℝ) / 10 ^ 18 := second_choice_192_real_pos
-  linarith
+  have h := second_choice_192_exact
+  have hr := congrArg (fun z : ℤ => (z : ℝ) / 10 ^ 18) h
+  push_cast at hr
+  linarith only [hpfu, hrestr, hloss, hd0, hdel, hr, second_choice_192_real_pos]
 
 /-! ## 4. `256`-frequency exact certificate (`combined256.json`) -/
 
@@ -182,15 +172,10 @@ theorem eq_16_8_second_choice_256_pos (pfu restr loss d0 del : ℝ)
     (hd0 : d0 ≤ (D0_256_upper_int : ℝ) / 10 ^ 18)
     (hdel : del ≤ (del_upper_int : ℝ) / 10 ^ 18) :
     (0 : ℝ) < pfu - restr - loss - d0 - del := by
-  have hexact :
-      (PFU_lower_int : ℝ) / 10 ^ 18 - (restr_upper_int : ℝ) / 10 ^ 18 -
-          (loss_upper_int : ℝ) / 10 ^ 18 - (D0_256_upper_int : ℝ) / 10 ^ 18 -
-          (del_upper_int : ℝ) / 10 ^ 18 =
-        (74599018353536 : ℝ) / 10 ^ 18 := by
-    unfold PFU_lower_int restr_upper_int loss_upper_int D0_256_upper_int del_upper_int
-    norm_num
-  have hpos : (0 : ℝ) < (74599018353536 : ℝ) / 10 ^ 18 := second_choice_256_real_pos
-  linarith
+  have h := second_choice_256_exact
+  have hr := congrArg (fun z : ℤ => (z : ℝ) / 10 ^ 18) h
+  push_cast at hr
+  linarith only [hpfu, hrestr, hloss, hd0, hdel, hr, second_choice_256_real_pos]
 
 #print axioms prop_12_6_PFU_lower
 #print axioms first_choice_192_exact

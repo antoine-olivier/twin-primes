@@ -1,9 +1,11 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
-# H1 = 2 (Record 156): Restriction Cost Bound (Proposition 13.4 & Section 16, Step 2)
+# H₁ ≤ 156: Restriction Cost Bound (Proposition 13.4 & Section 16, Step 2)
 
 Formalizes Proposition 13.4 (`part_06`, p. 131) and Section 16 Step 2 (Equation (16.5)) of
 Jihao Liu (`liuxiv:2612.0029v6`):
@@ -90,27 +92,9 @@ theorem prop_13_4_identity_inner {H : Type*} [NormedAddCommGroup H] [InnerProduc
         inner ℝ (varpi (EU - EC)) (EU - EC)) =
       2 * inner ℝ EB (EU - q EF) + 2 * inner ℝ EC (EF - varpi EU) +
         inner ℝ (q EB) EB + inner ℝ (varpi EC) EC - 2 * inner ℝ EB EC := by
-  have h1 : inner ℝ (EF - EB) (EU - EC) =
-      inner ℝ EF EU - inner ℝ EF EC - inner ℝ EB EU + inner ℝ EB EC := by
-    rw [inner_sub_left, inner_sub_right, inner_sub_right]
-    ring
-  have hq_eb_ef : inner ℝ (q EB) EF = inner ℝ (q EF) EB := by
-    rw [hq_symm, real_inner_comm]
-  have h2 : inner ℝ (q (EF - EB)) (EF - EB) =
-      inner ℝ (q EF) EF - 2 * inner ℝ (q EF) EB + inner ℝ (q EB) EB := by
-    rw [map_sub, inner_sub_left, inner_sub_right, inner_sub_right, hq_eb_ef]
-    ring
-  have hv_ec_eu : inner ℝ (varpi EC) EU = inner ℝ (varpi EU) EC := by
-    rw [hvarpi_symm, real_inner_comm]
-  have h3 : inner ℝ (varpi (EU - EC)) (EU - EC) =
-      inner ℝ (varpi EU) EU - 2 * inner ℝ (varpi EU) EC + inner ℝ (varpi EC) EC := by
-    rw [map_sub, inner_sub_left, inner_sub_right, inner_sub_right, hv_ec_eu]
-    ring
-  have h4 : inner ℝ EB (EU - q EF) = inner ℝ EB EU - inner ℝ (q EF) EB := by
-    rw [inner_sub_right, real_inner_comm (q EF) EB]
-  have h5 : inner ℝ EC (EF - varpi EU) = inner ℝ EF EC - inner ℝ (varpi EU) EC := by
-    rw [inner_sub_right, real_inner_comm EF EC, real_inner_comm (varpi EU) EC]
-  rw [h1, h2, h3, h4, h5]
+  simp only [map_sub, inner_sub_left, inner_sub_right]
+  rw [hq_symm EB EF, hvarpi_symm EC EU, real_inner_comm EF EC,
+    real_inner_comm (q EF) EB, real_inner_comm (varpi EU) EC]
   ring
 
 /-- Polarization identity and upper bound `-2⟨EB, EC⟩ = ‖EB - EC‖² - ‖EB‖² - ‖EC‖² ≤ ‖EB - EC‖²`. -/
@@ -118,13 +102,10 @@ theorem neg_two_inner_le_norm_sub_sq {H : Type*} [NormedAddCommGroup H] [InnerPr
     (EB EC : H) :
     -2 * inner ℝ EB EC = ‖EB - EC‖ ^ 2 - ‖EB‖ ^ 2 - ‖EC‖ ^ 2 ∧
       -2 * inner ℝ EB EC ≤ ‖EB - EC‖ ^ 2 := by
-  have hpol : -2 * inner ℝ EB EC = ‖EB - EC‖ ^ 2 - ‖EB‖ ^ 2 - ‖EC‖ ^ 2 := by
-    rw [norm_sub_sq_real EB EC]
-    ring
-  refine ⟨hpol, ?_⟩
-  have hB : 0 ≤ ‖EB‖ ^ 2 := sq_nonneg _
-  have hC : 0 ≤ ‖EC‖ ^ 2 := sq_nonneg _
-  linarith
+  rw [norm_sub_sq_real]
+  constructor
+  · ring
+  · linarith [sq_nonneg ‖EB‖, sq_nonneg ‖EC‖]
 
 /-- Upper bound of Proposition 13.4 from Cauchy–Schwarz, diagonal, and cross-term bounds. -/
 theorem prop_13_4_bound
@@ -179,13 +160,8 @@ theorem eq_16_5_numeric :
     Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num [Y_val, mB_bound, SF_bound]⟩
   have h2 : Real.sqrt (34 * Xp_val * mC_bound * SU_bound) ≤ (85085517095843 : ℝ) / 10 ^ 20 :=
     Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num [Xp_val, mC_bound, SU_bound]⟩
-  have hlin :
-      2 * ((541582961040034 : ℝ) / 10 ^ 20) +
-        2 * ((85085517095843 : ℝ) / 10 ^ 20) +
-        (1216 / 1000) * mB_bound + (1466 / 1000) * mC_bound + (105 / 100) * mBC_bound ≤
-      loss16_5 := by
-    norm_num [mB_bound, mC_bound, mBC_bound, loss16_5]
-  linarith
+  unfold mB_bound mC_bound mBC_bound loss16_5 at *
+  linarith only [h1, h2]
 
 /-- Exact numerical proof of Equation (16.5) for arbitrary `mB, mC, mBC, SF, SU` in range. -/
 theorem eq_16_5_bound (mB mC mBC SF SU : ℝ)
@@ -198,38 +174,13 @@ theorem eq_16_5_bound (mB mC mBC SF SU : ℝ)
       2 * Real.sqrt (34 * (1523279 / 5795000) * mC * SU) +
       (1216 / 1000) * mB + (1466 / 1000) * mC + (105 / 100) * mBC ≤
     (19679649802718 : ℝ) / 10 ^ 18 := by
+  -- Monotonicity only needs the signs of SF and SU. Keep the public signature.
+  have _ := hmB0
+  have _ := hmC0
   have _ := hmBC0
-  have hmB' : mB ≤ mB_bound := hmB
-  have hmC' : mC ≤ mC_bound := hmC
-  have hmBC' : mBC ≤ mBC_bound := hmBC
-  have hmBSF : mB * SF ≤ mB_bound * SF_bound :=
-    mul_le_mul hmB hSF hSF0 (le_trans hmB0 hmB)
-  have hrad1 : 34 * (2866 / 10000) * mB * SF ≤ 34 * Y_val * mB_bound * SF_bound := by
-    calc 34 * (2866 / 10000) * mB * SF
-        = (34 * Y_val) * (mB * SF) := by simp only [Y_val]; ring
-      _ ≤ (34 * Y_val) * (mB_bound * SF_bound) :=
-          mul_le_mul_of_nonneg_left hmBSF (by norm_num [Y_val])
-      _ = 34 * Y_val * mB_bound * SF_bound := by ring
-  have hmCSU : mC * SU ≤ mC_bound * SU_bound :=
-    mul_le_mul hmC hSU hSU0 (le_trans hmC0 hmC)
-  have hrad2 : 34 * (1523279 / 5795000) * mC * SU ≤ 34 * Xp_val * mC_bound * SU_bound := by
-    calc 34 * (1523279 / 5795000) * mC * SU
-        = (34 * Xp_val) * (mC * SU) := by simp only [Xp_val]; ring
-      _ ≤ (34 * Xp_val) * (mC_bound * SU_bound) :=
-          mul_le_mul_of_nonneg_left hmCSU (by norm_num [Xp_val])
-      _ = 34 * Xp_val * mC_bound * SU_bound := by ring
-  have hsq1 : Real.sqrt (34 * (2866 / 10000) * mB * SF) ≤
-      Real.sqrt (34 * Y_val * mB_bound * SF_bound) :=
-    Real.sqrt_le_sqrt hrad1
-  have hsq2 : Real.sqrt (34 * (1523279 / 5795000) * mC * SU) ≤
-      Real.sqrt (34 * Xp_val * mC_bound * SU_bound) :=
-    Real.sqrt_le_sqrt hrad2
-  have hnum : 2 * Real.sqrt (34 * Y_val * mB_bound * SF_bound) +
-      2 * Real.sqrt (34 * Xp_val * mC_bound * SU_bound) +
-      (1216 / 1000) * mB_bound + (1466 / 1000) * mC_bound + (105 / 100) * mBC_bound ≤
-      (19679649802718 : ℝ) / 10 ^ 18 :=
-    eq_16_5_numeric
-  linarith
+  apply le_trans _ eq_16_5_numeric
+  unfold Y_val Xp_val mB_bound mC_bound mBC_bound SF_bound SU_bound
+  gcongr
 
 /-- Combined Proposition 13.4 + Equation (16.5) restriction cost bound in an inner-product space. -/
 theorem prop_13_4_eq_16_5 {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]

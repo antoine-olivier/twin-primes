@@ -3,7 +3,6 @@ import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Data.EReal.Basic
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.LiminfLimsup
-import Mathlib.Tactic
 
 /-!
 # Consecutive Prime Gap Liminf Endpoint (`liminf (p_{n+1} - p_n) ≤ B`)
@@ -51,9 +50,8 @@ theorem exists_consecutive_prime_gap_le_of_prime_pair (p q B : ℕ)
   have hnext : nthPrime (Nat.count Nat.Prime p + 1) ≤ q := by
     rw [nthPrime, ← Nat.nth_count hq]
     exact Nat.nth_monotone Nat.infinite_setOfPred_prime (Nat.count_strict_mono hp hlt)
-  have hp_eq : nthPrime (Nat.count Nat.Prime p) = p := Nat.nth_count hp
-  rw [primeGap, hp_eq]
-  omega
+  rw [primeGap, show nthPrime (Nat.count Nat.Prime p) = p from Nat.nth_count hp]
+  exact (Nat.sub_le_sub_right hnext p).trans hgap
 
 /-- Unboundedly large prime pairs `p < q` with `q - p ≤ B` produce `primeGap m ≤ B`
 frequently along `Filter.atTop`. -/

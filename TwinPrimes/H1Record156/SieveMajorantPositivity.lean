@@ -4,7 +4,8 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Ring
 
 /-!
 # Sieve Majorant Positivity and Two-Prime Extraction (Lemmas 3.7, 3.8, §16 Step 5)
@@ -48,7 +49,7 @@ theorem sieveH_eq_sub_sq (ag az : ℝ) :
 theorem sieveH_le_sq (ag az : ℝ) :
     sieveH ag az ≤ ag ^ 2 := by
   rw [sieveH_eq_sub_sq]
-  linarith [sq_nonneg (ag - az)]
+  exact sub_le_self _ (sq_nonneg _)
 
 /-- Quadratic form `∑ i, ∑ j, w i * M i j * w j` over a finite index type `ι`. -/
 noncomputable def quadForm {ι : Type*} [Fintype ι] (M : ι → ι → ℝ) (w : ι → ℝ) : ℝ :=
@@ -66,20 +67,10 @@ theorem majorant_ge_max_zero_H {ι : Type*} [Fintype ι]
     (hPK : IsPSD (fun i j => P i j - K i j))
     (hK : quadForm K w = H) :
     max 0 H ≤ quadForm P w := by
-  have hdiff : quadForm (fun i j => P i j - K i j) w = quadForm P w - quadForm K w := by
-    unfold quadForm
-    have hinner : ∀ i : ι,
-        (∑ j : ι, w i * (P i j - K i j) * w j) =
-          (∑ j : ι, w i * P i j * w j) - ∑ j : ι, w i * K i j * w j := by
-      intro i
-      rw [← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      ring
-    rw [Finset.sum_congr rfl fun i _ => hinner i, Finset.sum_sub_distrib]
-  have h1 : 0 ≤ quadForm P w := hP w
-  have h2 : 0 ≤ quadForm (fun i j => P i j - K i j) w := hPK w
-  rw [hdiff, hK] at h2
-  exact max_le h1 (by linarith)
+  refine max_le (hP w) ?_
+  have h := hPK w
+  simp only [quadForm, mul_sub, sub_mul, Finset.sum_sub_distrib] at h
+  exact hK ▸ sub_nonneg.mp h
 
 /-- Positivity extraction lemma (§16 Step 5): a strictly positive weighted sum
 `∑ n ∈ S, ω n * ((r n : ℝ) * H n - D n) > 0` with `0 ≤ ω n` and `max 0 (H n) ≤ D n`
@@ -90,22 +81,12 @@ theorem exists_two_primes_of_weighted_sum_pos {α : Type*}
     (hD : ∀ n ∈ S, max 0 (H n) ≤ D n)
     (hsum : 0 < ∑ n ∈ S, ω n * ((r n : ℝ) * H n - D n)) :
     ∃ n ∈ S, 2 ≤ r n := by
-  by_contra hno
-  have hnonpos : ∑ n ∈ S, ω n * ((r n : ℝ) * H n - D n) ≤ 0 := by
-    refine Finset.sum_nonpos fun n hn => ?_
-    have hlt2 : r n < 2 := Nat.lt_of_not_le (fun hge => hno ⟨n, hn, hge⟩)
-    have hDn : 0 ≤ D n ∧ H n ≤ D n := max_le_iff.mp (hD n hn)
-    have hterm : (r n : ℝ) * H n - D n ≤ 0 := by
-      have hr : r n = 0 ∨ r n = 1 := by omega
-      rcases hr with hr0 | hr1
-      · rw [hr0]
-        simp only [Nat.cast_zero, zero_mul, zero_sub]
-        linarith [hDn.1]
-      · rw [hr1]
-        simp only [Nat.cast_one, one_mul]
-        linarith [hDn.2]
-    exact mul_nonpos_of_nonneg_of_nonpos (hω n hn) hterm
-  linarith
+  contrapose! hsum
+  refine Finset.sum_nonpos fun n hn => mul_nonpos_of_nonneg_of_nonpos (hω n hn) ?_
+  have hr := hsum n hn
+  obtain ⟨h0, hH⟩ := max_le_iff.mp (hD n hn)
+  apply sub_nonpos.mpr
+  interval_cases r n <;> simp [h0, hH]
 
 /-- Two primes in a translate `n + T` of a bounded-diameter tuple `T` yield a
 prime pair `n ≤ p < q` with `q - p ≤ B`. -/
@@ -114,21 +95,13 @@ theorem exists_prime_pair_of_two_in_tuple
     (hdiam : ∀ x ∈ T, ∀ y ∈ T, x - y ≤ B)
     (hcard : 2 ≤ (T.filter (fun h => (n + h).Prime)).card) :
     ∃ p q : ℕ, n ≤ p ∧ p < q ∧ p.Prime ∧ q.Prime ∧ q - p ≤ B := by
-  have h1lt : 1 < (T.filter (fun h => (n + h).Prime)).card := by omega
-  obtain ⟨h1, hh1, h2, hh2, hne⟩ := Finset.one_lt_card.mp h1lt
-  have hh1' := Finset.mem_filter.mp hh1
-  have hh2' := Finset.mem_filter.mp hh2
-  rcases lt_or_gt_of_ne hne with hlt | hlt
-  · refine ⟨n + h1, n + h2, Nat.le_add_right n h1, Nat.add_lt_add_left hlt n,
-      hh1'.2, hh2'.2, ?_⟩
-    have hsub : (n + h2) - (n + h1) = h2 - h1 := by omega
-    rw [hsub]
-    exact hdiam h2 hh2'.1 h1 hh1'.1
-  · refine ⟨n + h2, n + h1, Nat.le_add_right n h2, Nat.add_lt_add_left hlt n,
-      hh2'.2, hh1'.2, ?_⟩
-    have hsub : (n + h1) - (n + h2) = h1 - h2 := by omega
-    rw [hsub]
-    exact hdiam h1 hh1'.1 h2 hh2'.1
+  have h : (↑(T.filter (fun a => (n + a).Prime)) : Set ℕ).Nontrivial :=
+    Finset.one_lt_card_iff_nontrivial.mp hcard
+  obtain ⟨a, ha, b, hb, hab⟩ := h.exists_lt
+  obtain ⟨haT, haP⟩ := Finset.mem_filter.mp ha
+  obtain ⟨hbT, hbP⟩ := Finset.mem_filter.mp hb
+  exact ⟨n + a, n + b, Nat.le_add_right _ _, Nat.add_lt_add_left hab n, haP, hbP,
+    by simpa only [Nat.add_sub_add_left] using hdiam b hbT a haT⟩
 
 #print axioms exists_two_primes_of_weighted_sum_pos
 

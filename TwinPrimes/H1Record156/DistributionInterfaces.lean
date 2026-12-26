@@ -1,7 +1,8 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Analytic Distribution Interfaces for H₁ ≤ 156 (Jihao Liu, `liuxiv:2612.0029v6`, §2.3 & §5.4)
@@ -76,6 +77,7 @@ theorem satisfiesT1_at_P0_sharp (tM tD : ℝ)
     (htM0 : 0 ≤ tM) (htM1 : tM ≤ (159 : ℝ) / 1000)
     (htD0 : (51724 : ℝ) / 10 ^ 6 ≤ tD) (htD1 : tD ≤ (51726 : ℝ) / 10 ^ 6) :
     satisfiesT1 ((525858 : ℝ) / 10 ^ 6) tM tD := by
+  have _ := htM0
   unfold satisfiesT1
   refine ⟨?_, ?_, ?_⟩ <;> linarith
 
@@ -102,6 +104,7 @@ theorem satisfiesT1_margin_pos (tM tD : ℝ)
     (htM0 : 0 ≤ tM) (htM1 : tM ≤ (15 : ℝ) / 100)
     (htD0 : (51724 : ℝ) / 10 ^ 6 ≤ tD) (htD1 : tD ≤ (51726 : ℝ) / 10 ^ 6) :
     (8 : ℝ) / 10 ^ 6 ≤ t1Margin ((525858 : ℝ) / 10 ^ 6) tM tD := by
+  have _ := htM0
   unfold t1Margin
   refine le_min ?_ (le_min ?_ ?_) <;> linarith
 

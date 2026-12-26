@@ -1,9 +1,7 @@
 import TwinPrimes.H1Record156.Admissible34
-import TwinPrimes.H1Record156.ParametersAndRows
 import TwinPrimes.H1Record156.SieveMajorantPositivity
 import TwinPrimes.H1Record156.ConsecutivePrimeLiminf
 import TwinPrimes.H1Record156.DistributionInterfaces
-import TwinPrimes.H1Record156.RowReplacementCauchy
 import TwinPrimes.H1Record156.RestrictionCost
 import TwinPrimes.H1Record156.ShellCorrectionBound
 import TwinPrimes.H1Record156.MajorantLimitBound
@@ -13,24 +11,19 @@ import TwinPrimes.H1Record156.SieveAsymptoticBridge
 /-!
 # End-to-End Assembly: `liminf (p_{n+1} - p_n) ≤ 156` (Jihao Liu, `liuxiv:2612.0029v6`, Theorem 1.1)
 
-Final assembly module combining all 11 modules of `TwinPrimes.H1Record156`:
-1. `Liu156AnalyticInputs` bundles:
-   - `dist : DeligneDistributionBundle ...` (the five `[Gla26]`/`[You24]` distribution inputs),
-   - the asymptotic sieve functionals `rH_mean D_mean : ℝ → ℝ` and their finite-window
-     realization on `(x, 2x)` for `h34Set`,
-   - the Section 16 analytic/numerical input inequalities matching Propositions 12.6, 13.4,
-     13.15, 15.11, Corollary 11.8 (`liminf` lower bound on `rH_mean`), and Theorem 14.8 +
-     Proposition 4.9 (`Tendsto` limit of `D_mean`).
-2. `liu156_final_margin_pos` proves the exact `192`-frequency second-choice surplus
-   `71394337692673 / 10^18 ≤ (P_GZ - dEZ_norm^2) - (D0 + cB*mB + cC*mC + cBC*mBC)`.
-3. `liu156_infinitely_many_prime_pairs` extracts arbitrarily large prime pairs
-   `N ≤ p < q` with `q - p ≤ 156`.
-4. `primeGapLiminf_le_156` concludes `primeGapLiminf ≤ 156`.
+Given the input bounds, (16.1), (16.5) and (16.7) leave a surplus
+of at least `71394337692673 / 10^18`. The two asymptotic hypotheses turn
+this into a positive weighted sum arbitrarily far out. A positive summand
+gives two primes in a translate of `h34Set`, hence a consecutive gap at most 156.
+
+This implication is conditional. In particular, `dist` records distribution
+inputs but does not derive the window identity or either asymptotic hypothesis.
+Only the lower endpoint of the window and the tuple diameter enter the extraction.
 
 @domain H1Record156
 @role main-theorem-assembly
 @status conditional
-@requires Admissible34, ParametersAndRows, SieveMajorantPositivity, ConsecutivePrimeLiminf, DistributionInterfaces, RowReplacementCauchy, RestrictionCost, ShellCorrectionBound, MajorantLimitBound, Verify156ExactCert, SieveAsymptoticBridge
+@requires Admissible34, SieveMajorantPositivity, ConsecutivePrimeLiminf, DistributionInterfaces, RestrictionCost, ShellCorrectionBound, MajorantLimitBound, Verify156ExactCert, SieveAsymptoticBridge
 @provides h34PrimeCount, Liu156AnalyticInputs, liu156_final_margin_pos, liu156_infinitely_many_prime_pairs, primeGapLiminf_le_156
 @combines-with TwinPrimes.H1Record156
 -/
@@ -134,121 +127,39 @@ structure Liu156AnalyticInputs where
   hD_tendsto :
     Filter.Tendsto D_mean Filter.atTop (nhds (D0 + cB * mB + cC * mC + cBC * mBC))
 
-/-- **Section 16, Equation (16.8) final surplus**:
-combining `RestrictionCost.eq_16_5_bound`, `ShellCorrectionBound.eq_16_1_bound`,
-`MajorantLimitBound.eq_16_7_bound`, and `Verify156ExactCert.second_choice_192_exact`
-yields the positive margin `71394337692673 / 10^18`. -/
+/-- Equation (16.8) at 192 frequencies. Combine the three losses directly in ℝ. -/
 theorem liu156_final_margin_pos (inp : Liu156AnalyticInputs) :
     (71394337692673 : ℝ) / 10 ^ 18 ≤
       (inp.P_GZ - inp.dEZ_norm ^ 2) -
         (inp.D0 + inp.cB * inp.mB + inp.cC * inp.mC + inp.cBC * inp.mBC) := by
-  have h16_5 :
-      inp.P_FU - inp.P_GZ ≤ (19679649802718 : ℝ) / 10 ^ 18 :=
-    inp.hP_GZ_restr.trans
-      (eq_16_5_bound inp.mB inp.mC inp.mBC inp.SF inp.SU
-        inp.hmB_nonneg inp.hmB_le
-        inp.hmC_nonneg inp.hmC_le
-        inp.hmBC_nonneg inp.hmBC_le
-        inp.hSF_nonneg inp.hSF_le
-        inp.hSU_nonneg inp.hSU_le)
-  have h16_1 : inp.dEZ_norm ^ 2 ≤ loss16_1 :=
-    eq_16_1_bound inp.dEZ_norm inp.dEU_norm inp.dEC_norm inp.mC
-      inp.hdEZ_nonneg inp.hdEZ_tri inp.hdEU_sq inp.hdEC_sq
-      inp.hmC_nonneg inp.hmC_le
-  have h16_7 :
-      inp.D0 + inp.cB * inp.mB + inp.cC * inp.mC + inp.cBC * inp.mBC ≤
-        D0_upper_192 + deletion_16_6_upper :=
-    eq_16_7_bound inp.D0 inp.cB inp.cC inp.cBC inp.mB inp.mC inp.mBC
-      inp.hD0_le
-      inp.hcB_nonneg inp.hcB_le
-      inp.hcC_nonneg inp.hcC_le
-      inp.hcBC_nonneg inp.hcBC_le
-      inp.hmB_nonneg inp.hmB_le
-      inp.hmC_nonneg inp.hmC_le
-      inp.hmBC_nonneg inp.hmBC_le
-  have hPFU : (PFU_lower_int : ℝ) / 10 ^ 18 ≤ inp.P_FU := by
-    have hPFU_eq : (PFU_lower_int : ℝ) / 10 ^ 18 = (955507995706169844 : ℝ) / 10 ^ 18 := by
-      unfold PFU_lower_int
-      norm_num
-    rw [hPFU_eq]
-    exact inp.hP_FU
-  have h16_5' : inp.P_FU - inp.P_GZ ≤ (restr_upper_int : ℝ) / 10 ^ 18 := by
-    have hrestr_eq : (restr_upper_int : ℝ) / 10 ^ 18 = (19679649802718 : ℝ) / 10 ^ 18 := by
-      unfold restr_upper_int
-      norm_num
-    rw [hrestr_eq]
-    exact h16_5
-  have h16_1' : inp.dEZ_norm ^ 2 ≤ (loss_upper_int : ℝ) / 10 ^ 18 := by
-    have hloss_eq : loss16_1 = (loss_upper_int : ℝ) / 10 ^ 18 := by
-      unfold loss16_1 loss_upper_int
-      norm_num
-    rw [← hloss_eq]
-    exact h16_1
-  have h16_7' :
-      inp.D0 + inp.cB * inp.mB + inp.cC * inp.mC + inp.cBC * inp.mBC ≤
-        (D0_192_upper_int : ℝ) / 10 ^ 18 + (del_upper_int : ℝ) / 10 ^ 18 := by
-    have hdel_eq :
-        D0_upper_192 + deletion_16_6_upper =
-          (D0_192_upper_int : ℝ) / 10 ^ 18 + (del_upper_int : ℝ) / 10 ^ 18 := by
-      unfold D0_upper_192 deletion_16_6_upper D0_192_upper_int del_upper_int
-      norm_num
-    rw [← hdel_eq]
-    exact h16_7
-  have hcert :
-      (PFU_lower_int : ℝ) / 10 ^ 18 - (restr_upper_int : ℝ) / 10 ^ 18 -
-          (loss_upper_int : ℝ) / 10 ^ 18 - (D0_192_upper_int : ℝ) / 10 ^ 18 -
-          (del_upper_int : ℝ) / 10 ^ 18 =
-        (71394337692673 : ℝ) / 10 ^ 18 := by
-    calc
-      (PFU_lower_int : ℝ) / 10 ^ 18 - (restr_upper_int : ℝ) / 10 ^ 18 -
-          (loss_upper_int : ℝ) / 10 ^ 18 - (D0_192_upper_int : ℝ) / 10 ^ 18 -
-          (del_upper_int : ℝ) / 10 ^ 18
-          = ((PFU_lower_int - restr_upper_int - loss_upper_int -
-              D0_192_upper_int - del_upper_int : ℤ) : ℝ) / 10 ^ 18 := by
-            push_cast
-            ring
-      _ = (71394337692673 : ℝ) / 10 ^ 18 := by
-            rw [second_choice_192_exact]
-            norm_num
-  linarith
+  have restriction := inp.hP_GZ_restr.trans (eq_16_5_bound _ _ _ _ _
+    inp.hmB_nonneg inp.hmB_le inp.hmC_nonneg inp.hmC_le inp.hmBC_nonneg inp.hmBC_le
+    inp.hSF_nonneg inp.hSF_le inp.hSU_nonneg inp.hSU_le)
+  have shell := eq_16_1_bound _ _ _ _ inp.hdEZ_nonneg inp.hdEZ_tri
+    inp.hdEU_sq inp.hdEC_sq inp.hmC_nonneg inp.hmC_le
+  have majorant := eq_16_7_bound inp.D0 inp.cB inp.cC inp.cBC inp.mB inp.mC inp.mBC
+    inp.hD0_le inp.hcB_nonneg inp.hcB_le inp.hcC_nonneg inp.hcC_le inp.hcBC_nonneg inp.hcBC_le
+    inp.hmB_nonneg inp.hmB_le inp.hmC_nonneg inp.hmC_le inp.hmBC_nonneg inp.hmBC_le
+  unfold loss16_1 at shell
+  unfold D0_upper_192 deletion_16_6_upper at majorant
+  linarith only [inp.hP_FU, restriction, shell, majorant]
 
-/-- **Infinitely many prime pairs of gap `≤ 156`**:
-combines `liu156_final_margin_pos`, `SieveAsymptoticBridge.exists_large_pos_of_liminf_gt_tendsto`,
-`SieveMajorantPositivity.exists_two_primes_of_weighted_sum_pos`,
-`SieveMajorantPositivity.exists_prime_pair_of_two_in_tuple`, and
-`Admissible34.h34Set_pair_gap_le_156`. -/
+/-- Every threshold admits a prime pair in a later translate of the 34-tuple. -/
 theorem liu156_infinitely_many_prime_pairs (inp : Liu156AnalyticInputs) :
     ∀ N : ℕ, ∃ p q : ℕ, N ≤ p ∧ p < q ∧ p.Prime ∧ q.Prime ∧ q - p ≤ 156 := by
   intro N
-  have hmargin := liu156_final_margin_pos inp
-  have hLU :
-      inp.D0 + inp.cB * inp.mB + inp.cC * inp.mC + inp.cBC * inp.mBC <
-        inp.P_GZ - inp.dEZ_norm ^ 2 := by
-    have hpos : (0 : ℝ) < (71394337692673 : ℝ) / 10 ^ 18 := second_choice_192_real_pos
-    linarith
-  obtain ⟨x, hx_ge, hx_pos⟩ :=
-    exists_large_pos_of_liminf_gt_tendsto
-      inp.rH_mean inp.D_mean
-      (inp.P_GZ - inp.dEZ_norm ^ 2)
-      (inp.D0 + inp.cB * inp.mB + inp.cC * inp.mC + inp.cBC * inp.mBC)
-      inp.hrH_liminf inp.hD_tendsto hLU (max N inp.x0)
-  have hNx : (N : ℝ) ≤ x := le_trans (Nat.cast_le.mpr (le_max_left N inp.x0)) hx_ge
-  have hx0 : (inp.x0 : ℝ) ≤ x := le_trans (Nat.cast_le.mpr (le_max_right N inp.x0)) hx_ge
-  have hsum :
-      0 < ∑ n ∈ inp.window x,
-        inp.ω x n * ((h34PrimeCount n : ℝ) * inp.H x n - inp.D x n) := by
-    rw [inp.hwindow_sum x hx0]
-    exact hx_pos
-  obtain ⟨n, hn_mem, hn_card⟩ :=
-    exists_two_primes_of_weighted_sum_pos
-      (inp.window x) (inp.ω x) (inp.H x) (inp.D x) h34PrimeCount
-      (inp.hω_nonneg x hx0) (inp.hD_majorant x hx0) hsum
-  obtain ⟨p, q, hnp, hpq, hp, hq, hgap⟩ :=
-    exists_prime_pair_of_two_in_tuple
-      h34Set 156 n h34Set_pair_gap_le_156 hn_card
-  have hNn : N ≤ n :=
-    Nat.cast_le.mp (hNx.trans (inp.hwindow_ge x hx0 n hn_mem))
-  exact ⟨p, q, le_trans hNn hnp, hpq, hp, hq, hgap⟩
+  have hgap := sub_pos.mp (second_choice_192_real_pos.trans_le (liu156_final_margin_pos inp))
+  obtain ⟨x, hx, hpos⟩ := exists_large_pos_of_liminf_gt_tendsto _ _ _ _
+    inp.hrH_liminf inp.hD_tendsto hgap (max N inp.x0)
+  have hx0 := (Nat.cast_le.mpr (le_max_right N inp.x0)).trans hx
+  rw [← inp.hwindow_sum x hx0] at hpos
+  obtain ⟨n, hn, hcard⟩ := exists_two_primes_of_weighted_sum_pos
+    (inp.window x) (inp.ω x) (inp.H x) (inp.D x) h34PrimeCount
+    (inp.hω_nonneg x hx0) (inp.hD_majorant x hx0) hpos
+  obtain ⟨p, q, hnp, hpq⟩ := exists_prime_pair_of_two_in_tuple h34Set 156 n
+    h34Set_pair_gap_le_156 hcard
+  have hNn : max N inp.x0 ≤ n := Nat.cast_le.mp (hx.trans (inp.hwindow_ge x hx0 n hn))
+  exact ⟨p, q, (le_max_left _ _).trans (hNn.trans hnp), hpq⟩
 
 /-- **Theorem 1.1 of Jihao Liu (`liuxiv:2612.0029v6`)**:
 `liminf_{n → ∞} (p_{n+1} - p_n) ≤ 156` conditional on `Liu156AnalyticInputs`. -/

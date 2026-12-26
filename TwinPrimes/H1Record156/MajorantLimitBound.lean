@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # H1 Record 156 — Majorant Limit Bound (Sections 15–16)
@@ -12,7 +13,7 @@ pp. 186–206).
 @domain H1Record156
 @role certificate
 @status unconditional
-@requires Mathlib.Data.Real.Basic, Mathlib.Tactic
+@requires Mathlib.Data.Real.Basic, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum
 @provides cB_upper, cC_upper, cBC_upper, D0_upper_192, deletion_16_6_upper, aliasing_upper, tail192_upper, eq_16_6_exact_int, eq_16_6_bound, eq_16_7_bound, poisson_frequency_upper_bound
 @combines-with TwinPrimes.H1Record156
 -/
@@ -59,21 +60,10 @@ theorem eq_16_6_bound (cB cC cBC mB mC mBC : ℝ)
     (hmC0 : 0 ≤ mC) (hmC : mC ≤ 97232 / 10 ^ 11)
     (hmBC0 : 0 ≤ mBC) (hmBC : mBC ≤ 228444 / 10 ^ 11) :
     cB * mB + cC * mC + cBC * mBC ≤ deletion_16_6_upper := by
-  have hB : cB * mB ≤ cB_upper * (273207 / 10 ^ 11) :=
-    mul_le_mul hcB hmB hmB0 (hcB0.trans hcB)
-  have hC : cC * mC ≤ cC_upper * (97232 / 10 ^ 11) :=
-    mul_le_mul hcC hmC hmC0 (hcC0.trans hcC)
-  have hBC : cBC * mBC ≤ cBC_upper * (228444 / 10 ^ 11) :=
-    mul_le_mul hcBC hmBC hmBC0 (hcBC0.trans hcBC)
-  have hsum : cB * mB + cC * mC + cBC * mBC ≤
-      cB_upper * (273207 / 10 ^ 11) + cC_upper * (97232 / 10 ^ 11) +
-        cBC_upper * (228444 / 10 ^ 11) :=
-    add_le_add (add_le_add hB hC) hBC
-  have hrat :
-      cB_upper * (273207 / 10 ^ 11) + cC_upper * (97232 / 10 ^ 11) +
-        cBC_upper * (228444 / 10 ^ 11) ≤ deletion_16_6_upper := by
-    norm_num [cB_upper, cC_upper, cBC_upper, deletion_16_6_upper]
-  exact hsum.trans hrat
+  refine (add_le_add (add_le_add (mul_le_mul hcB hmB hmB0 (hcB0.trans hcB))
+    (mul_le_mul hcC hmC hmC0 (hcC0.trans hcC)))
+    (mul_le_mul hcBC hmBC hmBC0 (hcBC0.trans hcBC))).trans ?_
+  norm_num [cB_upper, cC_upper, cBC_upper, deletion_16_6_upper]
 
 #print axioms eq_16_6_bound
 
@@ -87,9 +77,9 @@ theorem eq_16_7_bound (D0 cB cC cBC mB mC mBC : ℝ)
     (hmC0 : 0 ≤ mC) (hmC : mC ≤ 97232 / 10 ^ 11)
     (hmBC0 : 0 ≤ mBC) (hmBC : mBC ≤ 228444 / 10 ^ 11) :
     D0 + cB * mB + cC * mC + cBC * mBC ≤ D0_upper_192 + deletion_16_6_upper := by
-  have h16_6 := eq_16_6_bound cB cC cBC mB mC mBC
+  have h := eq_16_6_bound cB cC cBC mB mC mBC
     hcB0 hcB hcC0 hcC hcBC0 hcBC hmB0 hmB hmC0 hmC hmBC0 hmBC
-  linarith
+  simpa only [add_assoc] using add_le_add hD0 h
 
 #print axioms eq_16_7_bound
 
@@ -102,9 +92,7 @@ theorem poisson_frequency_upper_bound
     (htail : |tailSum| ≤ tail192_upper)
     (halias : |aliasErr| ≤ aliasing_upper) :
     D0 ≤ F_up + freq_up + tail192_upper + aliasing_upper := by
-  have htail_le : tailSum ≤ tail192_upper := (abs_le.mp htail).2
-  have halias_ge : -aliasing_upper ≤ aliasErr := (abs_le.mp halias).1
-  linarith
+  linarith only [hdecomp, hF, hfreq, (abs_le.mp htail).2, (abs_le.mp halias).1]
 
 #print axioms poisson_frequency_upper_bound
 
