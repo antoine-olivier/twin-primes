@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "corpus_sha256": "f5a214e1d63b46865affb7b9f9a26557f211b68b5d38517fb9bdde455f15351d",
+  "corpus_sha256": "2e9736bbd43bcb06b7b018fc436e2a074b66defa2a15a16dc9eba47a59e7c413",
   "summary": {
-    "module_count": 200,
-    "domain_count": 17,
-    "theorem_count": 1495,
-    "lemma_count": 465,
-    "structure_count": 51,
-    "def_count": 850,
-    "print_axioms_count": 1201,
+    "module_count": 245,
+    "domain_count": 18,
+    "theorem_count": 1695,
+    "lemma_count": 560,
+    "structure_count": 52,
+    "def_count": 1017,
+    "print_axioms_count": 1323,
     "hygiene": {
       "status": "pass",
       "sorry_count": 0,
@@ -174,32 +174,87 @@
       ]
     },
     {
+      "domain": "H1Record154",
+      "module_count": 12,
+      "theorem_count": 73,
+      "lemma_count": 0,
+      "structure_count": 0,
+      "def_count": 43,
+      "print_axioms_count": 36,
+      "modules": [
+        "TwinPrimes/H1Record154/Concentration.lean",
+        "TwinPrimes/H1Record154/Diameter.lean",
+        "TwinPrimes/H1Record154/Endpoint.lean",
+        "TwinPrimes/H1Record154/ExactVaughan.lean",
+        "TwinPrimes/H1Record154/FactorDescent.lean",
+        "TwinPrimes/H1Record154/OptimalDebit.lean",
+        "TwinPrimes/H1Record154/PairCapacity.lean",
+        "TwinPrimes/H1Record154/PairSign.lean",
+        "TwinPrimes/H1Record154/PairSum.lean",
+        "TwinPrimes/H1Record154/RoughParity.lean",
+        "TwinPrimes/H1Record154/RoughWeights.lean",
+        "TwinPrimes/H1Record154/WindowPositive.lean"
+      ]
+    },
+    {
       "domain": "H1Record156",
-      "module_count": 18,
-      "theorem_count": 209,
-      "lemma_count": 6,
-      "structure_count": 8,
-      "def_count": 104,
-      "print_axioms_count": 91,
+      "module_count": 50,
+      "theorem_count": 331,
+      "lemma_count": 101,
+      "structure_count": 9,
+      "def_count": 227,
+      "print_axioms_count": 172,
       "modules": [
         "TwinPrimes/H1Record156/Admissible34.lean",
         "TwinPrimes/H1Record156/BareissPositiveDefinite.lean",
+        "TwinPrimes/H1Record156/CenteredVaughan.lean",
         "TwinPrimes/H1Record156/ConsecutivePrimeLiminf.lean",
         "TwinPrimes/H1Record156/DistributionInterfaces.lean",
         "TwinPrimes/H1Record156/DivisorSumReduction.lean",
+        "TwinPrimes/H1Record156/LogSavingWindow.lean",
         "TwinPrimes/H1Record156/MainTheorem156.lean",
         "TwinPrimes/H1Record156/MajorantLimitBound.lean",
+        "TwinPrimes/H1Record156/MangoldtWindow.lean",
         "TwinPrimes/H1Record156/ParametersAndRows.lean",
+        "TwinPrimes/H1Record156/PrimeSupply.lean",
+        "TwinPrimes/H1Record156/ProgressionSupply.lean",
+        "TwinPrimes/H1Record156/ProgressionWindow.lean",
         "TwinPrimes/H1Record156/RestrictionCost.lean",
         "TwinPrimes/H1Record156/RowReplacementCauchy.lean",
         "TwinPrimes/H1Record156/SRowParameters81.lean",
         "TwinPrimes/H1Record156/SchurOperatorBounds.lean",
+        "TwinPrimes/H1Record156/SelbergAP.lean",
+        "TwinPrimes/H1Record156/SelbergAdverse.lean",
+        "TwinPrimes/H1Record156/SelbergBase.lean",
+        "TwinPrimes/H1Record156/SelbergCRT.lean",
+        "TwinPrimes/H1Record156/SelbergClasses.lean",
+        "TwinPrimes/H1Record156/SelbergCost.lean",
+        "TwinPrimes/H1Record156/SelbergEscape.lean",
+        "TwinPrimes/H1Record156/SelbergEuler.lean",
+        "TwinPrimes/H1Record156/SelbergExceptional.lean",
+        "TwinPrimes/H1Record156/SelbergKernel.lean",
+        "TwinPrimes/H1Record156/SelbergMargin.lean",
+        "TwinPrimes/H1Record156/SelbergMass.lean",
+        "TwinPrimes/H1Record156/SelbergMertens.lean",
+        "TwinPrimes/H1Record156/SelbergMoments.lean",
+        "TwinPrimes/H1Record156/SelbergPrime.lean",
+        "TwinPrimes/H1Record156/SelbergProducts.lean",
+        "TwinPrimes/H1Record156/SelbergSigned.lean",
+        "TwinPrimes/H1Record156/SelbergSquare.lean",
+        "TwinPrimes/H1Record156/SelbergSupport.lean",
+        "TwinPrimes/H1Record156/SelbergSurplus.lean",
+        "TwinPrimes/H1Record156/SelbergTail.lean",
+        "TwinPrimes/H1Record156/SelbergTransfer.lean",
+        "TwinPrimes/H1Record156/SelbergTrim.lean",
         "TwinPrimes/H1Record156/ShellCorrectionBound.lean",
         "TwinPrimes/H1Record156/SieveAsymptoticBridge.lean",
         "TwinPrimes/H1Record156/SieveMajorantPositivity.lean",
         "TwinPrimes/H1Record156/SieveQuadratureBounds.lean",
         "TwinPrimes/H1Record156/SmoothCutoffConvolution.lean",
-        "TwinPrimes/H1Record156/Verify156ExactCert.lean"
+        "TwinPrimes/H1Record156/TypeIIMoment.lean",
+        "TwinPrimes/H1Record156/VaughanWindow.lean",
+        "TwinPrimes/H1Record156/Verify156ExactCert.lean",
+        "TwinPrimes/H1Record156/WindowCriterion.lean"
       ]
     },
     {
@@ -246,12 +301,12 @@
     },
     {
       "domain": "ShortGapFrequency",
-      "module_count": 43,
-      "theorem_count": 212,
+      "module_count": 44,
+      "theorem_count": 217,
       "lemma_count": 156,
       "structure_count": 11,
-      "def_count": 160,
-      "print_axioms_count": 198,
+      "def_count": 161,
+      "print_axioms_count": 203,
       "modules": [
         "TwinPrimes/ShortGapFrequency/AnalyticBridge47.lean",
         "TwinPrimes/ShortGapFrequency/BernsteinExponents.lean",
@@ -295,6 +350,7 @@
         "TwinPrimes/ShortGapFrequency/UniformWHBridgeGen.lean",
         "TwinPrimes/ShortGapFrequency/UpperSieve47.lean",
         "TwinPrimes/ShortGapFrequency/WHCert48Bridge.lean",
+        "TwinPrimes/ShortGapFrequency/WHMomentDischarge.lean",
         "TwinPrimes/ShortGapFrequency/WindowIncidence.lean"
       ]
     },
@@ -3392,17 +3448,431 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record154/Concentration.lean",
+      "module": "TwinPrimes.H1Record154.Concentration",
+      "domain": "H1Record154",
+      "sha256": "4d55d1dbbeeec0ab69902a61e7cceea91b85df8481a01c3a0617dcad3cc02396",
+      "imports": [
+        "TwinPrimes.H1Record156.MangoldtWindow"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 0,
+        "structure": 0,
+        "def": 0,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "mass_bound",
+        "dense_fails"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/Diameter.lean",
+      "module": "TwinPrimes.H1Record154.Diameter",
+      "domain": "H1Record154",
+      "sha256": "f424f05794f8d3d814e92e70a80846ad75f990171db47e6975528df8e73092f2",
+      "imports": [
+        "Mathlib.Data.Finset.Max",
+        "TwinPrimes.H1Record156.Admissible34"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 0,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "Admissible",
+        "normalized_card_lt_34",
+        "diameter_ge_156",
+        "diameter_34_exact"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/Endpoint.lean",
+      "module": "TwinPrimes.H1Record154.Endpoint",
+      "domain": "H1Record154",
+      "sha256": "91338ad9080fc828a1adccb758ef6deb56eeec5c570dcab6970514344ca2f224",
+      "imports": [
+        "TwinPrimes.H1Record156.MainTheorem156"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 0,
+        "structure": 0,
+        "def": 6,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "ShortPair",
+        "Exact156",
+        "only_endpoints",
+        "charge",
+        "endpointCost",
+        "score_le_charge",
+        "margin",
+        "primeGapLiminf_le_154",
+        "of_endpoint_liminf",
+        "onePrimeCost",
+        "onePrime_suffices"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/ExactVaughan.lean",
+      "module": "TwinPrimes.H1Record154.ExactVaughan",
+      "domain": "H1Record154",
+      "sha256": "ac4885e11255789015fcb891c08d15da704c6439b21e3a1a65412298f27aa331",
+      "imports": [
+        "TwinPrimes.H1Record154.Endpoint",
+        "TwinPrimes.H1Record156.VaughanWindow"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 0,
+        "structure": 0,
+        "def": 6,
+        "print_axioms": 5
+      },
+      "main_declarations": [
+        "mask",
+        "hit",
+        "mask_exact",
+        "rightPoly",
+        "rightPoly_prime",
+        "debit",
+        "gain_le_debit",
+        "testWeight",
+        "test",
+        "test_eq",
+        "pair_of_test",
+        "primeGapLiminf_le_154_of_test"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/FactorDescent.lean",
+      "module": "TwinPrimes.H1Record154.FactorDescent",
+      "domain": "H1Record154",
+      "sha256": "f21eb0138009dc49b42bacf75ad5cf94b903065109ab2ad53b8005e14290e68a",
+      "imports": [
+        "TwinPrimes.H1Record154.RoughParity"
+      ],
+      "counts": {
+        "theorem": 8,
+        "lemma": 0,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "sifted",
+        "roof",
+        "roof_lt_cube",
+        "sifted_factors",
+        "rigid_products",
+        "pair_descent",
+        "composite_gap_dvd"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/OptimalDebit.lean",
+      "module": "TwinPrimes.H1Record154.OptimalDebit",
+      "domain": "H1Record154",
+      "sha256": "13f4be010b6e515f7a575e740347e853a73b2518cf62eec4d0e05d865efd5df9",
+      "imports": [
+        "TwinPrimes.H1Record154.ExactVaughan",
+        "Mathlib.NumberTheory.Bernoulli",
+        "Mathlib.Data.Nat.Squarefree"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 0,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "bernCoeff",
+        "mobCoeff",
+        "bern_proper",
+        "mob_proper",
+        "rightPoly_proper",
+        "splitWeight",
+        "pairMass",
+        "debit_optimal"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/PairCapacity.lean",
+      "module": "TwinPrimes.H1Record154.PairCapacity",
+      "domain": "H1Record154",
+      "sha256": "ef356a03bfac280e6c322ce8460e5b8f64a012e234b836e321e8b98324be4c2e",
+      "imports": [
+        "TwinPrimes.H1Record154.PairSum"
+      ],
+      "counts": {
+        "theorem": 8,
+        "lemma": 0,
+        "structure": 0,
+        "def": 7,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "edges",
+        "capacity",
+        "edge_capacity",
+        "of_many_edges"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/PairSign.lean",
+      "module": "TwinPrimes.H1Record154.PairSign",
+      "domain": "H1Record154",
+      "sha256": "6941433d568243422506ae29ec557bc4c092a34be6caa490a2da29a10c95b51b",
+      "imports": [
+        "TwinPrimes.H1Record154.FactorDescent"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 0,
+        "structure": 0,
+        "def": 3,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "nearProducts",
+        "near_count",
+        "outside_near",
+        "bad_pair_near",
+        "keepPair",
+        "pairTerm",
+        "pairTerm_exact"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/PairSum.lean",
+      "module": "TwinPrimes.H1Record154.PairSum",
+      "domain": "H1Record154",
+      "sha256": "be15412ae3cd22eca2c8f779d06aed0dcfdc8592d97879b273b335b1c46ef343",
+      "imports": [
+        "TwinPrimes.H1Record154.PairSign"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 0,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "band",
+        "pairSum",
+        "pairSum_count",
+        "pairSum_nonneg",
+        "pairSum_pos_iff",
+        "band_cover",
+        "freq_nonzero_iff",
+        "of_pairSum_nonzero"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/RoughParity.lean",
+      "module": "TwinPrimes.H1Record154.RoughParity",
+      "domain": "H1Record154",
+      "sha256": "1c4843b3231417d801892aa67bd13776d79ad3ba53548ccb24454252b59bf8fc",
+      "imports": [
+        "TwinPrimes.H1Record154.RoughWeights",
+        "Mathlib.NumberTheory.ArithmeticFunction.Liouville"
+      ],
+      "counts": {
+        "theorem": 9,
+        "lemma": 0,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "rough_hit",
+        "channels",
+        "bias",
+        "parity_lower",
+        "triples",
+        "tripleWeight",
+        "triple_bound",
+        "of_triple_bias"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/RoughWeights.lean",
+      "module": "TwinPrimes.H1Record154.RoughWeights",
+      "domain": "H1Record154",
+      "sha256": "dca4a4ab2448345821974b71a7178816a07e7f254a4abb343c06b440095d5309",
+      "imports": [
+        "TwinPrimes.H1Record154.OptimalDebit"
+      ],
+      "counts": {
+        "theorem": 8,
+        "lemma": 0,
+        "structure": 0,
+        "def": 7,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "survivors",
+        "viable",
+        "trimmed",
+        "score",
+        "score_positive_viable",
+        "trim_improves",
+        "coefficient",
+        "trial",
+        "trial_bounds",
+        "value",
+        "combined_value",
+        "dominates",
+        "short_of_combined",
+        "of_rough_positivity"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record154/WindowPositive.lean",
+      "module": "TwinPrimes.H1Record154.WindowPositive",
+      "domain": "H1Record154",
+      "sha256": "db1566e0c2f0a8cd76eb1f87a09b2cf091f72598f67bf0b3dc9fc078cbcefe19",
+      "imports": [
+        "TwinPrimes.H1Record154.RoughWeights"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 0,
+        "structure": 0,
+        "def": 0,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "combined_156"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/Admissible34.lean",
       "module": "TwinPrimes.H1Record156.Admissible34",
       "domain": "H1Record156",
-      "sha256": "619a159cbb067bca3a4eaee4a0da551fab8ab9edc99855093b730b4a9094e720",
+      "sha256": "13e2aa057c009f2345a03f9b9ba119ff3a727061a76e1b4043f8f852d39b502c",
       "imports": [
         "Mathlib.Data.Nat.Prime.Basic",
-        "Mathlib.Data.Finset.Card",
-        "Mathlib.Tactic.NormNum.Prime"
+        "Mathlib.Data.Finset.Card"
       ],
       "counts": {
-        "theorem": 11,
+        "theorem": 10,
         "lemma": 0,
         "structure": 0,
         "def": 2,
@@ -3524,17 +3994,50 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record156/CenteredVaughan.lean",
+      "module": "TwinPrimes.H1Record156.CenteredVaughan",
+      "domain": "H1Record156",
+      "sha256": "51c93a1b61685ff8fe278a5eb4950e2dfddf7c3bae5a3a2dd0c027202f4c85a7",
+      "imports": [
+        "TwinPrimes.H1Record156.TypeIIMoment",
+        "TwinPrimes.H1Record156.VaughanWindow"
+      ],
+      "counts": {
+        "theorem": 2,
+        "lemma": 0,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "innerMangoldt",
+        "vaughanII_support",
+        "vaughanII_centered_sq"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "type-II-dispersion",
+        "status": "proved",
+        "requires": [
+          "TypeIIMoment",
+          "VaughanWindow"
+        ],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/ConsecutivePrimeLiminf.lean",
       "module": "TwinPrimes.H1Record156.ConsecutivePrimeLiminf",
       "domain": "H1Record156",
-      "sha256": "81b22f4428287f219368c11d9884cfe69eba94214617ec39075c331fb1c8d8e1",
+      "sha256": "52b227f10eaee4ce35376605238564537613eb1eaf18f4a3bd2736a34edcf557",
       "imports": [
         "Mathlib.Data.Nat.Nth",
         "Mathlib.Data.Nat.PrimeFin",
         "Mathlib.Data.EReal.Basic",
         "Mathlib.Order.Filter.AtTopBot.Basic",
-        "Mathlib.Order.LiminfLimsup",
-        "Mathlib.Tactic"
+        "Mathlib.Order.LiminfLimsup"
       ],
       "counts": {
         "theorem": 7,
@@ -3580,12 +4083,13 @@
       "path": "TwinPrimes/H1Record156/DistributionInterfaces.lean",
       "module": "TwinPrimes.H1Record156.DistributionInterfaces",
       "domain": "H1Record156",
-      "sha256": "242ee94389124f2b317733fce53b7024ff2baa7609124ddb563df408e568d85d",
+      "sha256": "6b591df4b322abc5529501b1449b2a7e2da38b9e1448e7d3f5b6a71200f47b5d",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
         "Mathlib.Analysis.SpecialFunctions.Pow.Real",
-        "Mathlib.Tactic"
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
       ],
       "counts": {
         "theorem": 9,
@@ -3728,17 +4232,54 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record156/LogSavingWindow.lean",
+      "module": "TwinPrimes.H1Record156.LogSavingWindow",
+      "domain": "H1Record156",
+      "sha256": "1e852851d4dc78f553c9297f990842d47eaddb2a40a0bb350e6c3f90a4637b03",
+      "imports": [
+        "TwinPrimes.H1Record156.MangoldtWindow",
+        "TwinPrimes.H1Record156.DistributionInterfaces",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 0,
+        "structure": 0,
+        "def": 0,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "sqrt_lt_logScale",
+        "logSaving_absorbs",
+        "shiftBound_tendsto",
+        "primeGapLiminf_le_156_of_logSaving",
+        "primeGapLiminf_le_156_of_bv"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "logarithmic-error-absorption",
+        "status": "proved",
+        "requires": [
+          "MangoldtWindow",
+          "DistributionInterfaces"
+        ],
+        "provides": [
+          "logSaving_absorbs",
+          "primeGapLiminf_le_156_of_logSaving",
+          "primeGapLiminf_le_156_of_bv"
+        ],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/MainTheorem156.lean",
       "module": "TwinPrimes.H1Record156.MainTheorem156",
       "domain": "H1Record156",
-      "sha256": "ab098771a5eec83b455b3eb5fe4d7f1283424757e2778b06d1da66f260bd0026",
+      "sha256": "f6add5f5dbdc06895b26bb837e47d039df204087c7bfc0cceb6cf81219aa1460",
       "imports": [
-        "TwinPrimes.H1Record156.Admissible34",
-        "TwinPrimes.H1Record156.ParametersAndRows",
-        "TwinPrimes.H1Record156.SieveMajorantPositivity",
-        "TwinPrimes.H1Record156.ConsecutivePrimeLiminf",
+        "TwinPrimes.H1Record156.WindowCriterion",
         "TwinPrimes.H1Record156.DistributionInterfaces",
-        "TwinPrimes.H1Record156.RowReplacementCauchy",
         "TwinPrimes.H1Record156.RestrictionCost",
         "TwinPrimes.H1Record156.ShellCorrectionBound",
         "TwinPrimes.H1Record156.MajorantLimitBound",
@@ -3746,16 +4287,18 @@
         "TwinPrimes.H1Record156.SieveAsymptoticBridge"
       ],
       "counts": {
-        "theorem": 3,
+        "theorem": 5,
         "lemma": 0,
         "structure": 1,
         "def": 1,
-        "print_axioms": 3
+        "print_axioms": 4
       },
       "main_declarations": [
-        "h34PrimeCount",
         "Liu156AnalyticInputs",
         "liu156_final_margin_pos",
+        "Liu156AnalyticInputs.weight",
+        "liu156_diff_le_gain",
+        "liu156_eventually_gain",
         "liu156_infinitely_many_prime_pairs",
         "primeGapLiminf_le_156"
       ],
@@ -3764,12 +4307,8 @@
         "role": "main-theorem-assembly",
         "status": "conditional",
         "requires": [
-          "Admissible34",
-          "ParametersAndRows",
-          "SieveMajorantPositivity",
-          "ConsecutivePrimeLiminf",
+          "WindowCriterion",
           "DistributionInterfaces",
-          "RowReplacementCauchy",
           "RestrictionCost",
           "ShellCorrectionBound",
           "MajorantLimitBound",
@@ -3777,8 +4316,9 @@
           "SieveAsymptoticBridge"
         ],
         "provides": [
-          "h34PrimeCount",
           "Liu156AnalyticInputs",
+          "Liu156AnalyticInputs.weight",
+          "liu156_eventually_gain",
           "liu156_final_margin_pos",
           "liu156_infinitely_many_prime_pairs",
           "primeGapLiminf_le_156"
@@ -3793,10 +4333,11 @@
       "path": "TwinPrimes/H1Record156/MajorantLimitBound.lean",
       "module": "TwinPrimes.H1Record156.MajorantLimitBound",
       "domain": "H1Record156",
-      "sha256": "4d466da60437f62917963c32f2a2f88de6af18ad58e5d224995e3a004e0aa39f",
+      "sha256": "3f52e1cccff917b741bf8e853de9e5323804638d9b1fa6e58e9656d7d1f34a63",
       "imports": [
         "Mathlib.Data.Real.Basic",
-        "Mathlib.Tactic"
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
       ],
       "counts": {
         "theorem": 4,
@@ -3824,7 +4365,8 @@
         "status": "unconditional",
         "requires": [
           "Mathlib.Data.Real.Basic",
-          "Mathlib.Tactic"
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum"
         ],
         "provides": [
           "cB_upper",
@@ -3842,6 +4384,48 @@
         "combines_with": [
           "TwinPrimes.H1Record156"
         ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/MangoldtWindow.lean",
+      "module": "TwinPrimes.H1Record156.MangoldtWindow",
+      "domain": "H1Record156",
+      "sha256": "09555953cc507054444e95417940f83aefb9e67410c60f03a2c1e2d776531071",
+      "imports": [
+        "TwinPrimes.H1Record156.WindowCriterion",
+        "Mathlib.NumberTheory.Chebyshev"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 0,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "shiftBound",
+        "mangoldtExcess",
+        "shifted_prime_power_le",
+        "shift_mangoldt_le",
+        "mangoldtExcess_le",
+        "primeGapLiminf_le_156_of_corrected",
+        "primeGapLiminf_le_156_of_mangoldt"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "prime-power-removal",
+        "status": "proved",
+        "requires": [
+          "WindowCriterion",
+          "Mathlib.NumberTheory.Chebyshev"
+        ],
+        "provides": [
+          "mangoldtExcess",
+          "mangoldtExcess_le",
+          "primeGapLiminf_le_156_of_mangoldt"
+        ],
+        "combines_with": []
       },
       "hygiene_issues": []
     },
@@ -3993,14 +4577,132 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record156/PrimeSupply.lean",
+      "module": "TwinPrimes.H1Record156.PrimeSupply",
+      "domain": "H1Record156",
+      "sha256": "9e701d22085449147349377bd9669a9e5c33dbb9d6e553d7109b15a4003bad96",
+      "imports": [
+        "Mathlib.NumberTheory.Chebyshev",
+        "Mathlib.NumberTheory.Harmonic.Bounds",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 0,
+        "structure": 0,
+        "def": 0,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "sum_psi_floor",
+        "psi_no_global_deficit",
+        "theta_no_global_deficit",
+        "frequently_trimmed_theta"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "prime-supply",
+        "status": "proved",
+        "requires": [
+          "Chebyshev"
+        ],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/ProgressionSupply.lean",
+      "module": "TwinPrimes.H1Record156.ProgressionSupply",
+      "domain": "H1Record156",
+      "sha256": "d78e5fb57d363881b037233e5d2b22d64b44b590180a7da2c4ed2cd5c3d7b81b",
+      "imports": [
+        "TwinPrimes.H1Record156.ProgressionWindow",
+        "TwinPrimes.H1Record156.PrimeSupply"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 0,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "frequently_prime_supply",
+        "APWeight.primeDensity",
+        "APWeight.primeMain_eq",
+        "primeGapLiminf_le_156_of_signed_error"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "progression-supply",
+        "status": "proved",
+        "requires": [
+          "PrimeSupply",
+          "ProgressionWindow"
+        ],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/ProgressionWindow.lean",
+      "module": "TwinPrimes.H1Record156.ProgressionWindow",
+      "domain": "H1Record156",
+      "sha256": "97d8154e52c63e59fc2406caf72786f1dba5928e2c1312af809c6ab0c99e71bc",
+      "imports": [
+        "TwinPrimes.H1Record156.WindowCriterion",
+        "Mathlib.Data.Int.CardIntervalMod",
+        "Mathlib.Data.Nat.Totient"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 0,
+        "structure": 1,
+        "def": 8,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "APWeight",
+        "eval",
+        "density",
+        "cost",
+        "count_error",
+        "mass_error",
+        "primes",
+        "primeCount",
+        "primeCount_zero",
+        "units",
+        "primeMain",
+        "primeError",
+        "prime_identity",
+        "gain_lower",
+        "primeGapLiminf_le_156_of_progressions"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "progression-window",
+        "status": "proved",
+        "requires": [
+          "WindowCriterion"
+        ],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/RestrictionCost.lean",
       "module": "TwinPrimes.H1Record156.RestrictionCost",
       "domain": "H1Record156",
-      "sha256": "34097851227e0f9253ea33b59c113aa5b8cd0cb63572e358611c7a553b946015",
+      "sha256": "fe8ff026da1db859bb5d0d1162b3caf62dd5993574f0e5560eb037d9d0c5ee0e",
       "imports": [
         "Mathlib.Analysis.InnerProductSpace.Basic",
         "Mathlib.Analysis.Real.Sqrt",
-        "Mathlib.Tactic"
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
       ],
       "counts": {
         "theorem": 8,
@@ -4253,14 +4955,905 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record156/SelbergAP.lean",
+      "module": "TwinPrimes.H1Record156.SelbergAP",
+      "domain": "H1Record156",
+      "sha256": "44b675d2da0b80e308bb6dc6375d6cf0056b37d8b67a8d3145fc60be7bbab787",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergProducts"
+      ],
+      "counts": {
+        "theorem": 1,
+        "lemma": 5,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "maxAP",
+        "maxAP_nonneg",
+        "ap_le_max",
+        "shift_count",
+        "shifted_le",
+        "ap_trivial",
+        "signed_term"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergAdverse.lean",
+      "module": "TwinPrimes.H1Record156.SelbergAdverse",
+      "domain": "H1Record156",
+      "sha256": "41ce865a90895a6a369870d063e1a82b88b64082abe8cc4f35b9a122a1215d40",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergTransfer"
+      ],
+      "counts": {
+        "theorem": 2,
+        "lemma": 4,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "classLoss",
+        "largeLoss",
+        "harmful",
+        "density",
+        "loss_identity",
+        "harmful_neg",
+        "minor_loss",
+        "sparse_loss",
+        "residual_lower",
+        "failure_density"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergBase.lean",
+      "module": "TwinPrimes.H1Record156.SelbergBase",
+      "domain": "H1Record156",
+      "sha256": "e71fd6901ae89fba7109e133e1dedf51e81b2166fc2408e51e623d21bad44c44",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergKernel",
+        "Mathlib.NumberTheory.Harmonic.Bounds"
+      ],
+      "counts": {
+        "theorem": 1,
+        "lemma": 4,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "smooth",
+        "term",
+        "sm",
+        "sm_mono",
+        "sm_decomp",
+        "sm_bound",
+        "harmonic_ramp",
+        "primesTo",
+        "row_base"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergCRT.lean",
+      "module": "TwinPrimes.H1Record156.SelbergCRT",
+      "domain": "H1Record156",
+      "sha256": "b7537d47630ff790289280e4a0225149a8f0e976a11985170848ba0c3805f77d",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergClasses"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 5,
+        "structure": 0,
+        "def": 5,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "copies",
+        "testSum",
+        "apError",
+        "unit_residue",
+        "crt_unit",
+        "testStep",
+        "test_lower",
+        "test_eq_count",
+        "totient_size",
+        "signed_ap_lower",
+        "worst",
+        "charge",
+        "signed_ge_charge",
+        "gap_of_charge"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergClasses.lean",
+      "module": "TwinPrimes.H1Record156.SelbergClasses",
+      "domain": "H1Record156",
+      "sha256": "5d61ec6c5c26f3fb9a4581b062544b940bf734b2d2346152f51a6815c801e60e",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergSigned"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 4,
+        "structure": 0,
+        "def": 5,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "residues",
+        "matchesAt",
+        "shiftedCount",
+        "classError",
+        "small_modulus",
+        "support_prime",
+        "matches_iff",
+        "freq_eq",
+        "Delta_classes",
+        "oddSupport",
+        "signed_classes",
+        "gap_of_odd_classes"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergCost.lean",
+      "module": "TwinPrimes.H1Record156.SelbergCost",
+      "domain": "H1Record156",
+      "sha256": "6a62f8a3c0861f439db35f3502b25945f5a7829859ebe2140192681243babe1b",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergSquare"
+      ],
+      "counts": {
+        "theorem": 2,
+        "lemma": 3,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "size",
+        "L",
+        "A",
+        "size_exp",
+        "power_cost",
+        "support_card",
+        "totalCost",
+        "totalCost_le",
+        "cost_eventually"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergEscape.lean",
+      "module": "TwinPrimes.H1Record156.SelbergEscape",
+      "domain": "H1Record156",
+      "sha256": "12b96a38aed2b0f23124db8fa0ca98ee9d740a7b317e251d792d383eed7c7c42",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergAdverse"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 2,
+        "structure": 0,
+        "def": 0,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "density_all",
+        "density_multiples",
+        "density_cover_aux",
+        "density_cover",
+        "escape",
+        "signed_of_cover"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergEuler.lean",
+      "module": "TwinPrimes.H1Record156.SelbergEuler",
+      "domain": "H1Record156",
+      "sha256": "988dd807f23c7c90539b14618a21a11c4b51cce11db93d941f6266194f7b381c",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergCRT"
+      ],
+      "counts": {
+        "theorem": 1,
+        "lemma": 4,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "Z",
+        "scale",
+        "Z_one",
+        "Z_sum",
+        "Z_moment",
+        "Z_partial",
+        "Z_bound"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergExceptional.lean",
+      "module": "TwinPrimes.H1Record156.SelbergExceptional",
+      "domain": "H1Record156",
+      "sha256": "86ea90cae12b3fd36b850dec570e87598a1c1a38ab38e7663f656c5107310e13",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergTail"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 3,
+        "structure": 0,
+        "def": 5,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "threshold",
+        "regular",
+        "exceptional",
+        "residual",
+        "Endpoints",
+        "split_sum",
+        "sparse_term",
+        "regular_total",
+        "residual_approx",
+        "residual_small",
+        "signed_of_residual",
+        "gap_of_residual"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergKernel.lean",
+      "module": "TwinPrimes.H1Record156.SelbergKernel",
+      "domain": "H1Record156",
+      "sha256": "5d258e95a727e6ec62b403d92c9c3343978b2091aa119f934953fdd97ea0381f",
+      "imports": [
+        "TwinPrimes.H1Record156.ProgressionSupply",
+        "Mathlib.Tactic"
+      ],
+      "counts": {
+        "theorem": 10,
+        "lemma": 1,
+        "structure": 0,
+        "def": 12,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "bad",
+        "a",
+        "delta",
+        "ell",
+        "mass",
+        "ramp",
+        "odds",
+        "normalizer",
+        "prob",
+        "portion",
+        "row",
+        "sizes",
+        "a_pos",
+        "delta_bounds",
+        "prob_bounds",
+        "norm_pos",
+        "row_mono",
+        "row_insert",
+        "row_irrel",
+        "row_step",
+        "drift",
+        "row_tangent"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergMargin.lean",
+      "module": "TwinPrimes.H1Record156.SelbergMargin",
+      "domain": "H1Record156",
+      "sha256": "232f6caeba453b84d8764ea4a42c66e9c03baf9323c3933c63a9b4c1c46c798a",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergBase",
+        "TwinPrimes.H1Record156.SelbergMoments"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 3,
+        "structure": 0,
+        "def": 7,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "smallLoss",
+        "loss",
+        "drift_lower",
+        "primeModel",
+        "primesTo_prime",
+        "primeModel_lower",
+        "cutoff",
+        "M",
+        "J",
+        "budget",
+        "cutoff_upper",
+        "M_lower",
+        "margin_eventually"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergMass.lean",
+      "module": "TwinPrimes.H1Record156.SelbergMass",
+      "domain": "H1Record156",
+      "sha256": "74764f69fbcf3a3dcec90577164c8d3ec30cebe3fb72a4e9e9099d69894693ac",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergCost"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 4,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "feature_mul",
+        "main_eq",
+        "quad",
+        "cross",
+        "square_sum",
+        "mass_diag",
+        "quad_sub",
+        "quad_bound",
+        "ordinary_error",
+        "mass_eventually"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergMertens.lean",
+      "module": "TwinPrimes.H1Record156.SelbergMertens",
+      "domain": "H1Record156",
+      "sha256": "1d021ca57c7ec8ab5bdddf19bbae69ec562bb912fb3b88400e12f63fbe1455c4",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergKernel",
+        "TwinPrimes.H1Record156.PrimeSupply"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 4,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "prime_sum_le_psi",
+        "prime_floor_le",
+        "mertens_upper",
+        "smallCost",
+        "C",
+        "a_log_nonneg",
+        "C_nonneg",
+        "large_a",
+        "local_cdf"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergMoments.lean",
+      "module": "TwinPrimes.H1Record156.SelbergMoments",
+      "domain": "H1Record156",
+      "sha256": "38bdb7e6a3b163b3d70b681d9b2d47137f8e833525d3cc08c2ffef59a012829a",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergMertens"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 4,
+        "structure": 0,
+        "def": 3,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "F",
+        "log_nn",
+        "F_small",
+        "F_step",
+        "K",
+        "F_bound",
+        "moment",
+        "mass_pos",
+        "ell_nn",
+        "log_cost",
+        "moment_bound"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergPrime.lean",
+      "module": "TwinPrimes.H1Record156.SelbergPrime",
+      "domain": "H1Record156",
+      "sha256": "172f3caa18bd681c75cd96258b5a3aa1a986133a75c5f4f28dca8943f293f131",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergMass"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 2,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "primeLocal",
+        "primeAverage",
+        "kernel_eq",
+        "J_eq",
+        "primeRowError",
+        "signedError",
+        "prime_exact",
+        "model_windows",
+        "gap_of_signedError"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergProducts.lean",
+      "module": "TwinPrimes.H1Record156.SelbergProducts",
+      "domain": "H1Record156",
+      "sha256": "34b0a621e57bae274ed18cb600ea87fd7e466044f6a92a4cac7482c9f0177278",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergSupport",
+        "TwinPrimes.H1Record156.SelbergEuler"
+      ],
+      "counts": {
+        "theorem": 3,
+        "lemma": 7,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "cushion",
+        "cushion_pos",
+        "scale_one",
+        "scale_top",
+        "a35",
+        "amp_bound",
+        "factor313",
+        "major",
+        "major_sum",
+        "split_subset",
+        "crowded",
+        "sparse",
+        "crowded_bound"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergSigned.lean",
+      "module": "TwinPrimes.H1Record156.SelbergSigned",
+      "domain": "H1Record156",
+      "sha256": "1ebea84b0179c77dc6805973c5114c48b08b84d23ba7507867baa676a5c4eb12",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergPrime"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 3,
+        "structure": 0,
+        "def": 9,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "hit",
+        "freq",
+        "beta",
+        "deviation",
+        "Delta",
+        "B",
+        "Delta_empty",
+        "expand",
+        "primeRow_expand",
+        "signed_eq",
+        "B_support",
+        "support",
+        "signed_support",
+        "modulus_bound",
+        "adverse",
+        "variance",
+        "signed_lower",
+        "gap_of_variance"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergSquare.lean",
+      "module": "TwinPrimes.H1Record156.SelbergSquare",
+      "domain": "H1Record156",
+      "sha256": "5476e4172b0833f697421a43d005c5b27435eccf73179f0631570e94320b00d9",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergMargin"
+      ],
+      "counts": {
+        "theorem": 2,
+        "lemma": 6,
+        "structure": 0,
+        "def": 13,
+        "print_axioms": 1
+      },
+      "main_declarations": [
+        "atom",
+        "feature",
+        "coeff",
+        "root",
+        "weight",
+        "good",
+        "jump",
+        "mu",
+        "factor",
+        "atom_bad",
+        "bad_lt",
+        "factor_split",
+        "mu_eq",
+        "block",
+        "main",
+        "residueSum",
+        "residueError",
+        "error_step",
+        "local_cost",
+        "residue_bound"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergSupport.lean",
+      "module": "TwinPrimes.H1Record156.SelbergSupport",
+      "domain": "H1Record156",
+      "sha256": "7e175a25ba14a425b89b28c9481a815191af167ec4fd89afa4cab924bd0776df",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergCRT"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 4,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "splits",
+        "splitSupport",
+        "B_zero",
+        "signed_split",
+        "split_sub",
+        "split_small",
+        "entry",
+        "beta_prod",
+        "four_states",
+        "amp",
+        "beta_bound",
+        "B_bound"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergSurplus.lean",
+      "module": "TwinPrimes.H1Record156.SelbergSurplus",
+      "domain": "H1Record156",
+      "sha256": "f14a3b988bc69718dcbae092ea46412bead239e8f9d074e959cfb3321482d5e0",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergTransfer"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 0,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "cost_arbitrary",
+        "mass_small",
+        "primeMain",
+        "model_sharp",
+        "gain_sharp",
+        "gap_sharp"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergTail.lean",
+      "module": "TwinPrimes.H1Record156.SelbergTail",
+      "domain": "H1Record156",
+      "sha256": "d8aa10817000c050880d579b2dc321903b946ef3732e9c6dfaf58f12ded9e5e6",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergAP"
+      ],
+      "counts": {
+        "theorem": 1,
+        "lemma": 9,
+        "structure": 0,
+        "def": 3,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "contribution",
+        "constantLoss",
+        "front",
+        "M_nn",
+        "budget_nn",
+        "front_nn",
+        "constantLoss_pos",
+        "front_bound",
+        "split_size_pos",
+        "split_size_lt",
+        "crowded_term",
+        "crowded_total",
+        "endpoint_eventually"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergTransfer.lean",
+      "module": "TwinPrimes.H1Record156.SelbergTransfer",
+      "domain": "H1Record156",
+      "sha256": "8af5935eda1418baf707444c5d724f442c48271b5ce737e22d8c9a700a32c3df",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergExceptional"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 4,
+        "structure": 0,
+        "def": 5,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "level",
+        "eligible",
+        "moduli",
+        "meanAP",
+        "exceptionalAP",
+        "size_sqfree",
+        "eligible_size",
+        "exceptional_sub",
+        "exceptional_le",
+        "residual_bound",
+        "signed_unweighted",
+        "signed_small_of_AP",
+        "signed_target_of_AP",
+        "gap_of_AP"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/SelbergTrim.lean",
+      "module": "TwinPrimes.H1Record156.SelbergTrim",
+      "domain": "H1Record156",
+      "sha256": "d9bb3089a968bb6a41a7f5b187e428c044ee8e85604c15f4dc0935e097402456",
+      "imports": [
+        "TwinPrimes.H1Record156.SelbergEscape",
+        "TwinPrimes.H1Record156.SelbergSurplus"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 1,
+        "structure": 0,
+        "def": 2,
+        "print_axioms": 4
+      },
+      "main_declarations": [
+        "removable",
+        "retained",
+        "removed_bound",
+        "uniform_trim",
+        "gain_uniform",
+        "gap_of_trim",
+        "signed_of_trim"
+      ],
+      "metadata": {
+        "domain": null,
+        "role": null,
+        "status": null,
+        "requires": [],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/ShellCorrectionBound.lean",
       "module": "TwinPrimes.H1Record156.ShellCorrectionBound",
       "domain": "H1Record156",
-      "sha256": "f4217896d65a38bed9a0aac25517f14ede2e86b2f864493657a7735b95e61ae6",
+      "sha256": "8c691fbb07717c5333482c0c3941b308b6623c2527615528b09c2fa9dc541e1f",
       "imports": [
         "Mathlib.Analysis.Real.Sqrt",
         "Mathlib.Algebra.Order.BigOperators.Group.Finset",
-        "Mathlib.Tactic"
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
       ],
       "counts": {
         "theorem": 4,
@@ -4287,7 +5880,7 @@
         "provides": [
           "A_bound",
           "B_bound",
-          "mC_bound",
+          "mC_shell_bound",
           "loss16_1",
           "sq_le_sq_add_sqrt_of_triangle",
           "shell_sum_mono",
@@ -4302,12 +5895,11 @@
       "path": "TwinPrimes/H1Record156/SieveAsymptoticBridge.lean",
       "module": "TwinPrimes.H1Record156.SieveAsymptoticBridge",
       "domain": "H1Record156",
-      "sha256": "c8a26196bc11e6782938365bfe124b3e20c455ed8c683eb738b9445c0288eb99",
+      "sha256": "83470daf10f8bd6543af3b3386c1fecea14e3160406b8cccc42eadbe88b9cedf",
       "imports": [
         "Mathlib.Data.EReal.Basic",
         "Mathlib.Order.LiminfLimsup",
-        "Mathlib.Topology.Instances.Real.Lemmas",
-        "Mathlib.Tactic.Linarith"
+        "Mathlib.Topology.Instances.Real.Lemmas"
       ],
       "counts": {
         "theorem": 3,
@@ -4341,7 +5933,7 @@
       "path": "TwinPrimes/H1Record156/SieveMajorantPositivity.lean",
       "module": "TwinPrimes.H1Record156.SieveMajorantPositivity",
       "domain": "H1Record156",
-      "sha256": "d184664416cdcadc6b958a4aa348442c746e5b1aae6bb21ee0532cbcd8d300e9",
+      "sha256": "73b59c7007f95f22ed8a3a709a45db56efc778ef2dd0d3e3407ec889e6438449",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Data.Finset.Card",
@@ -4349,7 +5941,8 @@
         "Mathlib.Data.Fintype.Basic",
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
         "Mathlib.Algebra.Order.BigOperators.Group.Finset",
-        "Mathlib.Tactic"
+        "Mathlib.Tactic.IntervalCases",
+        "Mathlib.Tactic.Ring"
       ],
       "counts": {
         "theorem": 5,
@@ -4474,10 +6067,95 @@
       "hygiene_issues": []
     },
     {
+      "path": "TwinPrimes/H1Record156/TypeIIMoment.lean",
+      "module": "TwinPrimes.H1Record156.TypeIIMoment",
+      "domain": "H1Record156",
+      "sha256": "65dbd8e5fc20f25cdc7abe6a0eb25c80a6d4d657f1e4dac1bb575cfa7290c996",
+      "imports": [
+        "TwinPrimes.AnalyticFoundations.VaughanIdentity",
+        "Mathlib.Data.Nat.Totient"
+      ],
+      "counts": {
+        "theorem": 6,
+        "lemma": 9,
+        "structure": 0,
+        "def": 3,
+        "print_axioms": 5
+      },
+      "main_declarations": [
+        "shifted_mu_harmonic",
+        "muEnergy",
+        "muColumn",
+        "muEnergy_eq",
+        "muEnergy_le",
+        "shortMu",
+        "shortMu_mean_square",
+        "longMu_eq_neg",
+        "typeII_mean_square"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "type-II-coefficient",
+        "status": "proved",
+        "requires": [
+          "VaughanIdentity"
+        ],
+        "provides": [],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/VaughanWindow.lean",
+      "module": "TwinPrimes.H1Record156.VaughanWindow",
+      "domain": "H1Record156",
+      "sha256": "e4d4b63d451ec93bb60eb6afc3543998837c7c95f1b452c800277519e7213eda",
+      "imports": [
+        "TwinPrimes.H1Record156.MangoldtWindow",
+        "TwinPrimes.AnalyticFoundations.VaughanIdentity"
+      ],
+      "counts": {
+        "theorem": 4,
+        "lemma": 0,
+        "structure": 0,
+        "def": 4,
+        "print_axioms": 2
+      },
+      "main_declarations": [
+        "foldedWeight",
+        "foldedWeight_eq_zero",
+        "sum_foldedWeight",
+        "vaughanI",
+        "vaughanII",
+        "vaughanExcess",
+        "mangoldtExcess_eq_vaughan",
+        "primeGapLiminf_le_156_of_vaughan"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "weighted-vaughan-reduction",
+        "status": "proved",
+        "requires": [
+          "MangoldtWindow",
+          "VaughanIdentity"
+        ],
+        "provides": [
+          "foldedWeight",
+          "foldedWeight_eq_zero",
+          "vaughanI",
+          "vaughanII",
+          "mangoldtExcess_eq_vaughan",
+          "primeGapLiminf_le_156_of_vaughan"
+        ],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
       "path": "TwinPrimes/H1Record156/Verify156ExactCert.lean",
       "module": "TwinPrimes.H1Record156.Verify156ExactCert",
       "domain": "H1Record156",
-      "sha256": "d28ccd0260a9bd7873d3e97b82b279097f60718c9d1bd6dd10eae617508b3618",
+      "sha256": "d22673ea78d35736a7a019df6ff6263be103b393ba23a4dd28b5a91b6659b3ee",
       "imports": [
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic.Linarith",
@@ -4546,6 +6224,53 @@
           "second_choice_256_gt_74598",
           "second_choice_256_real_pos",
           "D0_256_upper_le"
+        ],
+        "combines_with": []
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/H1Record156/WindowCriterion.lean",
+      "module": "TwinPrimes.H1Record156.WindowCriterion",
+      "domain": "H1Record156",
+      "sha256": "c7eb99d42d42c06ef3900f42f7a97d8a330632798be579a56f5ffe12387856a2",
+      "imports": [
+        "TwinPrimes.H1Record156.Admissible34",
+        "TwinPrimes.H1Record156.SieveMajorantPositivity",
+        "TwinPrimes.H1Record156.ConsecutivePrimeLiminf",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 0,
+        "structure": 0,
+        "def": 3,
+        "print_axioms": 3
+      },
+      "main_declarations": [
+        "h34PrimeCount",
+        "windowGain",
+        "dyadicGain",
+        "signed_sum_le_gain",
+        "windowGain_eq",
+        "pair_of_gain",
+        "unbounded_pairs_of_gain",
+        "primeGapLiminf_le_156_of_gain"
+      ],
+      "metadata": {
+        "domain": "H1Record156",
+        "role": "sieve-window-criterion",
+        "status": "proved",
+        "requires": [
+          "Admissible34",
+          "SieveMajorantPositivity",
+          "ConsecutivePrimeLiminf"
+        ],
+        "provides": [
+          "h34PrimeCount",
+          "windowGain",
+          "dyadicGain",
+          "primeGapLiminf_le_156_of_gain"
         ],
         "combines_with": []
       },
@@ -8680,6 +10405,52 @@
           "ShortGapContract",
           "ShortGapTarget",
           "Freq47Core"
+        ]
+      },
+      "hygiene_issues": []
+    },
+    {
+      "path": "TwinPrimes/ShortGapFrequency/WHMomentDischarge.lean",
+      "module": "TwinPrimes.ShortGapFrequency.WHMomentDischarge",
+      "domain": "ShortGapFrequency",
+      "sha256": "88820a151364b8fdcdf608346e7d6fa428aca576d4211b622494698693b88a29",
+      "imports": [
+        "TwinPrimes.ShortGapFrequency.WHCert48Bridge"
+      ],
+      "counts": {
+        "theorem": 5,
+        "lemma": 0,
+        "structure": 0,
+        "def": 1,
+        "print_axioms": 5
+      },
+      "main_declarations": [
+        "gain_quad_identity",
+        "gain_sum_lower",
+        "gain_field_of_mollification",
+        "WHMomentAtoms",
+        "uniformWHMomentInputs_of_atoms",
+        "shortGapCert_47_of_atoms"
+      ],
+      "metadata": {
+        "domain": "ShortGapFrequency",
+        "role": "wh-moment-gain-discharge",
+        "status": "conditional",
+        "requires": [
+          "WHCert48Bridge"
+        ],
+        "provides": [
+          "gain_quad_identity",
+          "gain_sum_lower",
+          "gain_field_of_mollification",
+          "WHMomentAtoms",
+          "uniformWHMomentInputs_of_atoms",
+          "shortGapCert_47_of_atoms"
+        ],
+        "combines_with": [
+          "Exp47AnalyticClosure",
+          "LowerMoments",
+          "Cert48Signed"
         ]
       },
       "hygiene_issues": []

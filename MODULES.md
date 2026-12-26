@@ -6,11 +6,11 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 
 ## Summary
 
-- **Modules**: **200** across **17** domains
-- **Theorems**: **1495** (`lemma`: 465, `structure`: 51, `def`: 850)
-- **Axiom checks (`#print axioms`)**: **1201**
+- **Modules**: **245** across **18** domains
+- **Theorems**: **1695** (`lemma`: 560, `structure`: 52, `def`: 1017)
+- **Axiom checks (`#print axioms`)**: **1323**
 - **Hygiene gate**: **PASS** (`0` sorry, `0` axiom decls, `0` native_decide, `0` local paths)
-- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `f5a214e1d63b`)
+- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `2e9736bbd43b`)
 
 ## Domains
 
@@ -25,9 +25,10 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 | [`DispersionBounds`](#dispersionbounds) | 2 | 12 | 0 | 0 | 17 | 10 |
 | [`FlipperWeights`](#flipperweights) | 5 | 60 | 10 | 0 | 7 | 60 |
 | [`GapInteriors`](#gapinteriors) | 5 | 20 | 0 | 0 | 2 | 20 |
-| [`H1Record156`](#h1record156) | 18 | 209 | 6 | 8 | 104 | 91 |
+| [`H1Record154`](#h1record154) | 12 | 73 | 0 | 0 | 43 | 36 |
+| [`H1Record156`](#h1record156) | 50 | 331 | 101 | 9 | 227 | 172 |
 | [`ParityBarriers`](#paritybarriers) | 31 | 208 | 110 | 1 | 132 | 200 |
-| [`ShortGapFrequency`](#shortgapfrequency) | 43 | 212 | 156 | 11 | 160 | 198 |
+| [`ShortGapFrequency`](#shortgapfrequency) | 44 | 217 | 156 | 11 | 161 | 203 |
 | [`SignedSumReduction`](#signedsumreduction) | 3 | 13 | 33 | 0 | 21 | 13 |
 | [`Targets`](#targets) | 4 | 16 | 0 | 0 | 1 | 16 |
 | [`TwinUpperBound`](#twinupperbound) | 36 | 384 | 0 | 12 | 197 | 268 |
@@ -153,30 +154,81 @@ Folder: [`TwinPrimes/GapInteriors/`](TwinPrimes/GapInteriors/) · 5 modules · 2
 | [`PairStrictKernel.lean`](TwinPrimes/GapInteriors/PairStrictKernel.lean) | lemma | verified | 1 | 0 | 0 | 1 | 1 | `K`, `pair_strict_kernel` |
 | [`UnifiedShortGapLimitPoints.lean`](TwinPrimes/GapInteriors/UnifiedShortGapLimitPoints.lean) | unified-front02-front06-bridge | proved | 4 | 0 | 0 | 1 | 4 | `bvBlockCount`, `bv_asymmetric_block_count_suffices`, `d2_density_bv_explicit`, `d2_density_merikoski_explicit`, +1 more |
 
-## H1Record156
+## H1Record154
 
-Folder: [`TwinPrimes/H1Record156/`](TwinPrimes/H1Record156/) · 18 modules · 209 theorems · 91 axiom checks
+Folder: [`TwinPrimes/H1Record154/`](TwinPrimes/H1Record154/) · 12 modules · 73 theorems · 36 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [`Admissible34.lean`](TwinPrimes/H1Record156/Admissible34.lean) | admissible-34-tuple-certificate | proved | 11 | 0 | 0 | 2 | 1 | `h34List`, `h34Set`, `h34List_length`, `h34List_nodup`, +7 more |
+| [`Concentration.lean`](TwinPrimes/H1Record154/Concentration.lean) | — | — | 3 | 0 | 0 | 0 | 2 | `mass_bound`, `dense_fails` |
+| [`Diameter.lean`](TwinPrimes/H1Record154/Diameter.lean) | — | — | 5 | 0 | 0 | 2 | 1 | `Admissible`, `normalized_card_lt_34`, `diameter_ge_156`, `diameter_34_exact` |
+| [`Endpoint.lean`](TwinPrimes/H1Record154/Endpoint.lean) | — | — | 6 | 0 | 0 | 6 | 4 | `ShortPair`, `Exact156`, `only_endpoints`, `charge`, +7 more |
+| [`ExactVaughan.lean`](TwinPrimes/H1Record154/ExactVaughan.lean) | — | — | 6 | 0 | 0 | 6 | 5 | `mask`, `hit`, `mask_exact`, `rightPoly`, +8 more |
+| [`FactorDescent.lean`](TwinPrimes/H1Record154/FactorDescent.lean) | — | — | 8 | 0 | 0 | 2 | 3 | `sifted`, `roof`, `roof_lt_cube`, `sifted_factors`, +3 more |
+| [`OptimalDebit.lean`](TwinPrimes/H1Record154/OptimalDebit.lean) | — | — | 5 | 0 | 0 | 4 | 3 | `bernCoeff`, `mobCoeff`, `bern_proper`, `mob_proper`, +4 more |
+| [`PairCapacity.lean`](TwinPrimes/H1Record154/PairCapacity.lean) | — | — | 8 | 0 | 0 | 7 | 2 | `edges`, `capacity`, `edge_capacity`, `of_many_edges` |
+| [`PairSign.lean`](TwinPrimes/H1Record154/PairSign.lean) | — | — | 6 | 0 | 0 | 3 | 3 | `nearProducts`, `near_count`, `outside_near`, `bad_pair_near`, +3 more |
+| [`PairSum.lean`](TwinPrimes/H1Record154/PairSum.lean) | — | — | 6 | 0 | 0 | 2 | 4 | `band`, `pairSum`, `pairSum_count`, `pairSum_nonneg`, +4 more |
+| [`RoughParity.lean`](TwinPrimes/H1Record154/RoughParity.lean) | — | — | 9 | 0 | 0 | 4 | 4 | `rough_hit`, `channels`, `bias`, `parity_lower`, +4 more |
+| [`RoughWeights.lean`](TwinPrimes/H1Record154/RoughWeights.lean) | — | — | 8 | 0 | 0 | 7 | 4 | `survivors`, `viable`, `trimmed`, `score`, +10 more |
+| [`WindowPositive.lean`](TwinPrimes/H1Record154/WindowPositive.lean) | — | — | 3 | 0 | 0 | 0 | 1 | `combined_156` |
+
+## H1Record156
+
+Folder: [`TwinPrimes/H1Record156/`](TwinPrimes/H1Record156/) · 50 modules · 331 theorems · 172 axiom checks
+
+| Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [`Admissible34.lean`](TwinPrimes/H1Record156/Admissible34.lean) | admissible-34-tuple-certificate | proved | 10 | 0 | 0 | 2 | 1 | `h34List`, `h34Set`, `h34List_length`, `h34List_nodup`, +7 more |
 | [`BareissPositiveDefinite.lean`](TwinPrimes/H1Record156/BareissPositiveDefinite.lean) | bareiss-schur-positive-definiteness | proved | 12 | 0 | 0 | 7 | 1 | `qform`, `IsSymmFn`, `IsPD`, `IsPSDFn`, +15 more |
+| [`CenteredVaughan.lean`](TwinPrimes/H1Record156/CenteredVaughan.lean) | type-II-dispersion | proved | 2 | 0 | 0 | 1 | 2 | `innerMangoldt`, `vaughanII_support`, `vaughanII_centered_sq` |
 | [`ConsecutivePrimeLiminf.lean`](TwinPrimes/H1Record156/ConsecutivePrimeLiminf.lean) | consecutive-prime-liminf-endpoint | proved | 7 | 0 | 0 | 3 | 1 | `nthPrime`, `primeGap`, `primeGapLiminf`, `nthPrime_prime`, +6 more |
 | [`DistributionInterfaces.lean`](TwinPrimes/H1Record156/DistributionInterfaces.lean) | distribution-interfaces | conditional | 9 | 3 | 6 | 5 | 9 | `satisfiesT1`, `tS_param`, `satisfiesT2`, `t1Margin`, +19 more |
 | [`DivisorSumReduction.lean`](TwinPrimes/H1Record156/DivisorSumReduction.lean) | divisor-sum-reduction | proved | 20 | 3 | 0 | 3 | 2 | `chiP`, `chiP_of_dvd`, `chiP_zero`, `chiP_of_not_dvd`, +19 more |
-| [`MainTheorem156.lean`](TwinPrimes/H1Record156/MainTheorem156.lean) | main-theorem-assembly | conditional | 3 | 0 | 1 | 1 | 3 | `h34PrimeCount`, `Liu156AnalyticInputs`, `liu156_final_margin_pos`, `liu156_infinitely_many_prime_pairs`, +1 more |
+| [`LogSavingWindow.lean`](TwinPrimes/H1Record156/LogSavingWindow.lean) | logarithmic-error-absorption | proved | 5 | 0 | 0 | 0 | 3 | `sqrt_lt_logScale`, `logSaving_absorbs`, `shiftBound_tendsto`, `primeGapLiminf_le_156_of_logSaving`, +1 more |
+| [`MainTheorem156.lean`](TwinPrimes/H1Record156/MainTheorem156.lean) | main-theorem-assembly | conditional | 5 | 0 | 1 | 1 | 4 | `Liu156AnalyticInputs`, `liu156_final_margin_pos`, `Liu156AnalyticInputs.weight`, `liu156_diff_le_gain`, +3 more |
 | [`MajorantLimitBound.lean`](TwinPrimes/H1Record156/MajorantLimitBound.lean) | certificate | unconditional | 4 | 0 | 0 | 7 | 4 | `cB_upper`, `cC_upper`, `cBC_upper`, `D0_upper_192`, +7 more |
+| [`MangoldtWindow.lean`](TwinPrimes/H1Record156/MangoldtWindow.lean) | prime-power-removal | proved | 5 | 0 | 0 | 2 | 3 | `shiftBound`, `mangoldtExcess`, `shifted_prime_power_le`, `shift_mangoldt_le`, +3 more |
 | [`ParametersAndRows.lean`](TwinPrimes/H1Record156/ParametersAndRows.lean) | parameters-rows-shell-classification | proved | 43 | 0 | 1 | 38 | 19 | `rhoQ`, `YQ`, `numShells`, `innerShells`, +77 more |
+| [`PrimeSupply.lean`](TwinPrimes/H1Record156/PrimeSupply.lean) | prime-supply | proved | 4 | 0 | 0 | 0 | 3 | `sum_psi_floor`, `psi_no_global_deficit`, `theta_no_global_deficit`, `frequently_trimmed_theta` |
+| [`ProgressionSupply.lean`](TwinPrimes/H1Record156/ProgressionSupply.lean) | progression-supply | proved | 4 | 0 | 0 | 1 | 2 | `frequently_prime_supply`, `APWeight.primeDensity`, `APWeight.primeMain_eq`, `primeGapLiminf_le_156_of_signed_error` |
+| [`ProgressionWindow.lean`](TwinPrimes/H1Record156/ProgressionWindow.lean) | progression-window | proved | 6 | 0 | 1 | 8 | 4 | `APWeight`, `eval`, `density`, `cost`, +11 more |
 | [`RestrictionCost.lean`](TwinPrimes/H1Record156/RestrictionCost.lean) | restriction-cost-bound | proved | 8 | 0 | 0 | 8 | 1 | `Y_val`, `Xp_val`, `mB_bound`, `mC_bound`, +12 more |
 | [`RowReplacementCauchy.lean`](TwinPrimes/H1Record156/RowReplacementCauchy.lean) | row-replacement-cauchy-abel-summation | proved | 17 | 0 | 0 | 2 | 17 | `two_mul_ge_neg_weighted_sq`, `two_mul_ge_neg_weighted_sq_abs`, `prop_9_11_algebraic`, `prop_9_11_disjoint_shells`, +15 more |
 | [`SRowParameters81.lean`](TwinPrimes/H1Record156/SRowParameters81.lean) | s-row-parameters-81-and-terminal-constant | proved | 9 | 0 | 0 | 11 | 9 | `sRowInts`, `sRowInts_length`, `sRowInts_strictly_increasing`, `sRowInts_bounds`, +16 more |
 | [`SchurOperatorBounds.lean`](TwinPrimes/H1Record156/SchurOperatorBounds.lean) | schur-operator-bounds | proved | 28 | 0 | 0 | 3 | 1 | `q_op_bound`, `varpi_op_bound`, `cross_op_bound`, `exp_3527_gt_34`, +9 more |
+| [`SelbergAP.lean`](TwinPrimes/H1Record156/SelbergAP.lean) | — | — | 1 | 5 | 0 | 1 | 2 | `maxAP`, `maxAP_nonneg`, `ap_le_max`, `shift_count`, +3 more |
+| [`SelbergAdverse.lean`](TwinPrimes/H1Record156/SelbergAdverse.lean) | — | — | 2 | 4 | 0 | 4 | 4 | `classLoss`, `largeLoss`, `harmful`, `density`, +6 more |
+| [`SelbergBase.lean`](TwinPrimes/H1Record156/SelbergBase.lean) | — | — | 1 | 4 | 0 | 4 | 1 | `smooth`, `term`, `sm`, `sm_mono`, +5 more |
+| [`SelbergCRT.lean`](TwinPrimes/H1Record156/SelbergCRT.lean) | — | — | 4 | 5 | 0 | 5 | 3 | `copies`, `testSum`, `apError`, `unit_residue`, +10 more |
+| [`SelbergClasses.lean`](TwinPrimes/H1Record156/SelbergClasses.lean) | — | — | 3 | 4 | 0 | 5 | 2 | `residues`, `matchesAt`, `shiftedCount`, `classError`, +8 more |
+| [`SelbergCost.lean`](TwinPrimes/H1Record156/SelbergCost.lean) | — | — | 2 | 3 | 0 | 4 | 1 | `size`, `L`, `A`, `size_exp`, +5 more |
+| [`SelbergEscape.lean`](TwinPrimes/H1Record156/SelbergEscape.lean) | — | — | 4 | 2 | 0 | 0 | 4 | `density_all`, `density_multiples`, `density_cover_aux`, `density_cover`, +2 more |
+| [`SelbergEuler.lean`](TwinPrimes/H1Record156/SelbergEuler.lean) | — | — | 1 | 4 | 0 | 2 | 1 | `Z`, `scale`, `Z_one`, `Z_sum`, +3 more |
+| [`SelbergExceptional.lean`](TwinPrimes/H1Record156/SelbergExceptional.lean) | — | — | 4 | 3 | 0 | 5 | 3 | `threshold`, `regular`, `exceptional`, `residual`, +8 more |
+| [`SelbergKernel.lean`](TwinPrimes/H1Record156/SelbergKernel.lean) | — | — | 10 | 1 | 0 | 12 | 1 | `bad`, `a`, `delta`, `ell`, +18 more |
+| [`SelbergMargin.lean`](TwinPrimes/H1Record156/SelbergMargin.lean) | — | — | 3 | 3 | 0 | 7 | 2 | `smallLoss`, `loss`, `drift_lower`, `primeModel`, +9 more |
+| [`SelbergMass.lean`](TwinPrimes/H1Record156/SelbergMass.lean) | — | — | 4 | 4 | 0 | 2 | 1 | `feature_mul`, `main_eq`, `quad`, `cross`, +6 more |
+| [`SelbergMertens.lean`](TwinPrimes/H1Record156/SelbergMertens.lean) | — | — | 3 | 4 | 0 | 2 | 1 | `prime_sum_le_psi`, `prime_floor_le`, `mertens_upper`, `smallCost`, +5 more |
+| [`SelbergMoments.lean`](TwinPrimes/H1Record156/SelbergMoments.lean) | — | — | 4 | 4 | 0 | 3 | 1 | `F`, `log_nn`, `F_small`, `F_step`, +7 more |
+| [`SelbergPrime.lean`](TwinPrimes/H1Record156/SelbergPrime.lean) | — | — | 4 | 2 | 0 | 4 | 3 | `primeLocal`, `primeAverage`, `kernel_eq`, `J_eq`, +5 more |
+| [`SelbergProducts.lean`](TwinPrimes/H1Record156/SelbergProducts.lean) | — | — | 3 | 7 | 0 | 4 | 3 | `cushion`, `cushion_pos`, `scale_one`, `scale_top`, +9 more |
+| [`SelbergSigned.lean`](TwinPrimes/H1Record156/SelbergSigned.lean) | — | — | 6 | 3 | 0 | 9 | 3 | `hit`, `freq`, `beta`, `deviation`, +14 more |
+| [`SelbergSquare.lean`](TwinPrimes/H1Record156/SelbergSquare.lean) | — | — | 2 | 6 | 0 | 13 | 1 | `atom`, `feature`, `coeff`, `root`, +16 more |
+| [`SelbergSupport.lean`](TwinPrimes/H1Record156/SelbergSupport.lean) | — | — | 4 | 4 | 0 | 4 | 2 | `splits`, `splitSupport`, `B_zero`, `signed_split`, +8 more |
+| [`SelbergSurplus.lean`](TwinPrimes/H1Record156/SelbergSurplus.lean) | — | — | 5 | 0 | 0 | 1 | 4 | `cost_arbitrary`, `mass_small`, `primeMain`, `model_sharp`, +2 more |
+| [`SelbergTail.lean`](TwinPrimes/H1Record156/SelbergTail.lean) | — | — | 1 | 9 | 0 | 3 | 2 | `contribution`, `constantLoss`, `front`, `M_nn`, +9 more |
+| [`SelbergTransfer.lean`](TwinPrimes/H1Record156/SelbergTransfer.lean) | — | — | 5 | 4 | 0 | 5 | 4 | `level`, `eligible`, `moduli`, `meanAP`, +10 more |
+| [`SelbergTrim.lean`](TwinPrimes/H1Record156/SelbergTrim.lean) | — | — | 4 | 1 | 0 | 2 | 4 | `removable`, `retained`, `removed_bound`, `uniform_trim`, +3 more |
 | [`ShellCorrectionBound.lean`](TwinPrimes/H1Record156/ShellCorrectionBound.lean) | shell-correction-bound | proved | 4 | 0 | 0 | 4 | 1 | `A_bound`, `B_bound`, `mC_shell_bound`, `loss16_1`, +4 more |
 | [`SieveAsymptoticBridge.lean`](TwinPrimes/H1Record156/SieveAsymptoticBridge.lean) | sieve-asymptotic-bridge | proved | 3 | 0 | 0 | 0 | 1 | `eventually_sub_pos_of_lower_gt_tendsto`, `eventually_gt_of_EReal_liminf_ge`, `exists_large_pos_of_liminf_gt_tendsto` |
 | [`SieveMajorantPositivity.lean`](TwinPrimes/H1Record156/SieveMajorantPositivity.lean) | sieve-majorant-positivity | proved | 5 | 0 | 0 | 3 | 1 | `sieveH`, `sieveH_eq_sub_sq`, `sieveH_le_sq`, `quadForm`, +4 more |
 | [`SieveQuadratureBounds.lean`](TwinPrimes/H1Record156/SieveQuadratureBounds.lean) | sieve-quadrature-ellipsoid-bounds | proved | 4 | 0 | 0 | 0 | 4 | `quadrature_shell_error_bound`, `shell_enclosure_diff`, `ellipsoid_cauchy_schwarz`, `prop_13_12_trace_ellipsoid_bound` |
 | [`SmoothCutoffConvolution.lean`](TwinPrimes/H1Record156/SmoothCutoffConvolution.lean) | smooth-cutoff-convolution-minorant-cauchy | proved | 4 | 0 | 0 | 1 | 4 | `minorantK0`, `minorantK0_ge_floor`, `minorantK0_upper_from_components`, `weighted_ratio_cauchy_schwarz`, +1 more |
+| [`TypeIIMoment.lean`](TwinPrimes/H1Record156/TypeIIMoment.lean) | type-II-coefficient | proved | 6 | 9 | 0 | 3 | 5 | `shifted_mu_harmonic`, `muEnergy`, `muColumn`, `muEnergy_eq`, +5 more |
+| [`VaughanWindow.lean`](TwinPrimes/H1Record156/VaughanWindow.lean) | weighted-vaughan-reduction | proved | 4 | 0 | 0 | 4 | 2 | `foldedWeight`, `foldedWeight_eq_zero`, `sum_foldedWeight`, `vaughanI`, +4 more |
 | [`Verify156ExactCert.lean`](TwinPrimes/H1Record156/Verify156ExactCert.lean) | exact-rational-certificate | proved | 18 | 0 | 0 | 6 | 12 | `prop_12_6_exact_int`, `prop_12_6_exact_real`, `prop_12_6_PFU_lower`, `PFU_lower_int`, +20 more |
+| [`WindowCriterion.lean`](TwinPrimes/H1Record156/WindowCriterion.lean) | sieve-window-criterion | proved | 5 | 0 | 0 | 3 | 3 | `h34PrimeCount`, `windowGain`, `dyadicGain`, `signed_sum_le_gain`, +4 more |
 
 ## ParityBarriers
 
@@ -218,7 +270,7 @@ Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 31 modules
 
 ## ShortGapFrequency
 
-Folder: [`TwinPrimes/ShortGapFrequency/`](TwinPrimes/ShortGapFrequency/) · 43 modules · 212 theorems · 198 axiom checks
+Folder: [`TwinPrimes/ShortGapFrequency/`](TwinPrimes/ShortGapFrequency/) · 44 modules · 217 theorems · 203 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -264,6 +316,7 @@ Folder: [`TwinPrimes/ShortGapFrequency/`](TwinPrimes/ShortGapFrequency/) · 43 m
 | [`UniformWHBridgeGen.lean`](TwinPrimes/ShortGapFrequency/UniformWHBridgeGen.lean) | general-uniform-wh-bridge | conditional | 9 | 0 | 3 | 3 | 12 | `MultiPrimeShortGapCert`, `MultiPrimeShortGapCert.toShortGapCert`, `toShortGapCert_spec`, `MomentBudget`, +11 more |
 | [`UpperSieve47.lean`](TwinPrimes/ShortGapFrequency/UpperSieve47.lean) | upper-sieve-majorant | conditional | 2 | 0 | 0 | 0 | 2 | `upper_sieve`, `frequency_of_weights` |
 | [`WHCert48Bridge.lean`](TwinPrimes/ShortGapFrequency/WHCert48Bridge.lean) | presieve-contract-bridge | conditional | 13 | 0 | 1 | 1 | 13 | `wh_tail_sum_le_half_eps`, `cert48_ratio_gt`, `cert48_margin_preserved_of_wh_budget`, `cert48_margin_preserved_of_half_eps`, +11 more |
+| [`WHMomentDischarge.lean`](TwinPrimes/ShortGapFrequency/WHMomentDischarge.lean) | wh-moment-gain-discharge | conditional | 5 | 0 | 0 | 1 | 5 | `gain_quad_identity`, `gain_sum_lower`, `gain_field_of_mollification`, `WHMomentAtoms`, +2 more |
 | [`WindowIncidence.lean`](TwinPrimes/ShortGapFrequency/WindowIncidence.lean) | window-incidence-combinatorics | proved | 2 | 0 | 0 | 0 | 2 | `sum_good_le_tail_add_windows`, `sub_le_windows` |
 
 ## SignedSumReduction
