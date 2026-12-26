@@ -76,9 +76,5 @@ name = "TwinPrimesAlgebraicGeometry"
 globs = ["TwinPrimes.AlgebraicGeometry.+"]
 
 [[lean_lib]]
-name = "TwinPrimesH1Record156"
-globs = ["TwinPrimes.H1Record156.+"]
-
-[[lean_lib]]
 name = "TwinPrimesAnalyticFoundations"
 globs = ["TwinPrimes.AnalyticFoundations.+"]
