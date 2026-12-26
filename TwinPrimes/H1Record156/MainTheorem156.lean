@@ -1,6 +1,4 @@
-import TwinPrimes.H1Record156.Admissible34
-import TwinPrimes.H1Record156.SieveMajorantPositivity
-import TwinPrimes.H1Record156.ConsecutivePrimeLiminf
+import TwinPrimes.H1Record156.WindowCriterion
 import TwinPrimes.H1Record156.DistributionInterfaces
 import TwinPrimes.H1Record156.RestrictionCost
 import TwinPrimes.H1Record156.ShellCorrectionBound
@@ -18,13 +16,15 @@ gives two primes in a translate of `h34Set`, hence a consecutive gap at most 156
 
 This implication is conditional. In particular, `dist` records distribution
 inputs but does not derive the window identity or either asymptotic hypothesis.
-Only the lower endpoint of the window and the tuple diameter enter the extraction.
+The proof projects to a single weight on integer windows [N, 2N). See
+`WindowCriterion` for the weaker sufficient condition and `MangoldtWindow`
+for a separate reduction using the von Mangoldt function.
 
 @domain H1Record156
 @role main-theorem-assembly
 @status conditional
-@requires Admissible34, SieveMajorantPositivity, ConsecutivePrimeLiminf, DistributionInterfaces, RestrictionCost, ShellCorrectionBound, MajorantLimitBound, Verify156ExactCert, SieveAsymptoticBridge
-@provides h34PrimeCount, Liu156AnalyticInputs, liu156_final_margin_pos, liu156_infinitely_many_prime_pairs, primeGapLiminf_le_156
+@requires WindowCriterion, DistributionInterfaces, RestrictionCost, ShellCorrectionBound, MajorantLimitBound, Verify156ExactCert, SieveAsymptoticBridge
+@provides Liu156AnalyticInputs, Liu156AnalyticInputs.weight, liu156_eventually_gain, liu156_final_margin_pos, liu156_infinitely_many_prime_pairs, primeGapLiminf_le_156
 @combines-with TwinPrimes.H1Record156
 -/
 
@@ -33,10 +33,6 @@ set_option autoImplicit false
 namespace TwinPrimes.H1Record156
 
 open scoped BigOperators
-
-/-- Number of primes in the translate `n + h34Set` of the admissible 34-tuple of diameter `156`. -/
-def h34PrimeCount (n : ℕ) : ℕ :=
-  (h34Set.filter (fun h => (n + h).Prime)).card
 
 /-- Complete analytic and sieve-window input bundle for Liu's `H₁ ≤ 156` proof
 (`liuxiv:2612.0029v6`, §2.3, §5.4, §11–16). -/
@@ -144,22 +140,50 @@ theorem liu156_final_margin_pos (inp : Liu156AnalyticInputs) :
   unfold D0_upper_192 deletion_16_6_upper at majorant
   linarith only [inp.hP_FU, restriction, shell, majorant]
 
+/-- Extend the signed weight by zero to the whole integer window. -/
+noncomputable def Liu156AnalyticInputs.weight (inp : Liu156AnalyticInputs) (N n : ℕ) : ℝ :=
+  if n ∈ inp.window N then inp.ω N n * inp.H N n else 0
+
+/-- Only a lower bound is needed. The original signed sum is dominated by
+the clipped gain, with no error from zero extension. -/
+theorem liu156_diff_le_gain (inp : Liu156AnalyticInputs) (N : ℕ) (hN : inp.x0 ≤ N) :
+    inp.rH_mean N - inp.D_mean N ≤ dyadicGain inp.weight N := by
+  have hx : (inp.x0 : ℝ) ≤ N := Nat.cast_le.mpr hN
+  have hs : inp.window N ⊆ Finset.Ico N (2 * N) := by
+    intro n hn
+    refine Finset.mem_Ico.mpr ⟨Nat.cast_le.mp (inp.hwindow_ge N hx n hn), ?_⟩
+    exact_mod_cast inp.hwindow_lt_double N hx n hn
+  rw [← inp.hwindow_sum N hx]
+  refine (signed_sum_le_gain _ _ _ _ (inp.hω_nonneg N hx) (inp.hD_majorant N hx)).trans ?_
+  unfold dyadicGain windowGain
+  rw [← Finset.sum_subset hs (f := fun n =>
+    ((h34PrimeCount n : ℝ) - 1) * max 0 (inp.weight N n))
+    (fun n _ hn => by simp [Liu156AnalyticInputs.weight, hn])]
+  exact le_of_eq (Finset.sum_congr rfl fun n hn => by simp [Liu156AnalyticInputs.weight, hn])
+
+/-- Every strict threshold below the certified margin is eventually beaten.
+The two analytic estimates are used only for this quantitative strengthening. -/
+theorem liu156_eventually_gain (inp : Liu156AnalyticInputs) {t : ℝ}
+    (ht : t < (71394337692673 : ℝ) / 10 ^ 18) :
+    ∀ᶠ N in Filter.atTop, t < dyadicGain inp.weight N := by
+  have h := ht.trans_le (liu156_final_margin_pos inp)
+  obtain ⟨c, hc, hc'⟩ := exists_between (lt_sub_iff_add_lt.mp h)
+  have hp := Filter.eventually_lt_of_lt_liminf
+    ((EReal.coe_lt_coe_iff.mpr hc').trans_le inp.hrH_liminf)
+  have hd := inp.hD_tendsto.eventually (Iio_mem_nhds (show _ < c - t by linarith only [hc]))
+  have hcast : Filter.Tendsto (fun n : ℕ => (n : ℝ)) Filter.atTop Filter.atTop :=
+    tendsto_natCast_atTop_atTop
+  filter_upwards [Filter.eventually_ge_atTop inp.x0, hcast.eventually hp, hcast.eventually hd]
+    with N hN hP hD
+  apply lt_of_lt_of_le _ (liu156_diff_le_gain inp N hN)
+  have hP' : c < inp.rH_mean N := EReal.coe_lt_coe_iff.mp hP
+  change inp.D_mean N < c - t at hD
+  linarith only [hP', hD]
+
 /-- Every threshold admits a prime pair in a later translate of the 34-tuple. -/
 theorem liu156_infinitely_many_prime_pairs (inp : Liu156AnalyticInputs) :
-    ∀ N : ℕ, ∃ p q : ℕ, N ≤ p ∧ p < q ∧ p.Prime ∧ q.Prime ∧ q - p ≤ 156 := by
-  intro N
-  have hgap := sub_pos.mp (second_choice_192_real_pos.trans_le (liu156_final_margin_pos inp))
-  obtain ⟨x, hx, hpos⟩ := exists_large_pos_of_liminf_gt_tendsto _ _ _ _
-    inp.hrH_liminf inp.hD_tendsto hgap (max N inp.x0)
-  have hx0 := (Nat.cast_le.mpr (le_max_right N inp.x0)).trans hx
-  rw [← inp.hwindow_sum x hx0] at hpos
-  obtain ⟨n, hn, hcard⟩ := exists_two_primes_of_weighted_sum_pos
-    (inp.window x) (inp.ω x) (inp.H x) (inp.D x) h34PrimeCount
-    (inp.hω_nonneg x hx0) (inp.hD_majorant x hx0) hpos
-  obtain ⟨p, q, hnp, hpq⟩ := exists_prime_pair_of_two_in_tuple h34Set 156 n
-    h34Set_pair_gap_le_156 hcard
-  have hNn : max N inp.x0 ≤ n := Nat.cast_le.mp (hx.trans (inp.hwindow_ge x hx0 n hn))
-  exact ⟨p, q, (le_max_left _ _).trans (hNn.trans hnp), hpq⟩
+    ∀ N : ℕ, ∃ p q : ℕ, N ≤ p ∧ p < q ∧ p.Prime ∧ q.Prime ∧ q - p ≤ 156 :=
+  unbounded_pairs_of_gain inp.weight (liu156_eventually_gain inp second_choice_192_real_pos).frequently
 
 /-- **Theorem 1.1 of Jihao Liu (`liuxiv:2612.0029v6`)**:
 `liminf_{n → ∞} (p_{n+1} - p_n) ≤ 156` conditional on `Liu156AnalyticInputs`. -/
@@ -170,5 +194,6 @@ theorem primeGapLiminf_le_156 (inp : Liu156AnalyticInputs) :
 end TwinPrimes.H1Record156
 
 #print axioms TwinPrimes.H1Record156.liu156_final_margin_pos
+#print axioms TwinPrimes.H1Record156.liu156_eventually_gain
 #print axioms TwinPrimes.H1Record156.liu156_infinitely_many_prime_pairs
 #print axioms TwinPrimes.H1Record156.primeGapLiminf_le_156
