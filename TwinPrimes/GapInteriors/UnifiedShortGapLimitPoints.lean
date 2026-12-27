@@ -7,20 +7,23 @@ import TwinPrimes.GapInteriors.LimitPointsMultidim
 /-!
 # Unified Formal Bridge: Short Multi-Prime Gaps (Front 02) & Multidimensional Limit Points `L_d` (Front 06)
 
-Connects the unconditional Bombieri–Vinogradov pipelines of Front 02
+Connects the algebraic and combinatorial reductions of Front 02
 (`MultiPrimeSieveBridge`, `TiltedLinearExpExponents`, `WHCert48Bridge`) and Front 06
-(`LimitPointsMultidim`) into a single verified Lean 4 theorem (`0 sorry`, `0 axiom`):
+(`LimitPointsMultidim`) into a single Lean 4 bridge theorem (`0 sorry`, standard axioms only).
+Note on scope: this module verifies the algebraic inequalities and reduction steps under
+explicit analytic/geometric hypotheses (`hint`, `u`, `hU`, `hP`); the analytic sieve estimates
+and integral-geometry union bound are proved separately on paper.
 
 1. `bv_asymmetric_block_count_suffices`: for EVERY dimension `d >= 1`, `m(d) = 8 * d^2 - 4 * d + 3`
    blocks strictly satisfy the asymmetric Bombieri–Vinogradov threshold `C = 4`
    (`2 / 4 + (m(d) - 2) / (8 * d) > d`).
-2. `d2_density_bv_explicit` & `d2_density_merikoski_explicit`: explicit Lebesgue density
-   lower bounds `vol_2(L_2 ∩ Δ_T^(2)) / vol_2(Δ_T^(2)) >= 1 / 8125` (pure BV, `m = 27`)
-   and `>= 1 / 7200` (Merikoski `C = 3.99`, `m = 26`).
-3. `unified_front02_front06_bv_theorem`: combines in one formal statement the elementary
-   admissible `k`-tuple stock, uniform singular series positivity, uniform multi-prime
-   short-gap frequency (`m >= 2` via Cramér-tilted `k >= 5 exp(4m)`), and positive
-   `d`-dimensional Lebesgue density on `Δ_T^(d)` for every `d >= 1` under pure BV.
+2. `d2_density_bv_explicit` & `d2_density_merikoski_explicit`: algebraic conversion from the
+   integral-geometry union-bound hypothesis `hint` to the explicit density ratios `1 / 8125`
+   (`m = 27`) and `1 / 7200` (`m = 26`).
+3. `unified_front02_front06_bv_theorem`: combines the elementary admissible `k`-tuple stock,
+   the algebraic Front 02 frequency reduction (under explicit sieve inputs `u`, `hU`, `hP`),
+   the quadratic block threshold at `m(d) = 8 d^2 - 4 d + 3`, and the algebraic density step
+   (under explicit `hint`) in one statement.
 
 @domain GapInteriors
 @role unified-front02-front06-bridge
@@ -76,13 +79,13 @@ theorem d2_density_merikoski_explicit (T_sq vol_L : ℝ) (hT : 0 < T_sq)
   have heq : (2 : ℝ) / 14400 = 1 / 7200 := by norm_num
   linarith
 
-/-- Unified Front 02 + Front 06 unconditional Bombieri–Vinogradov formal theorem:
-simultaneously certifies
+/-- Unified Front 02 + Front 06 algebraic reduction theorem (exact Lean 4 bridge under explicit
+analytic and geometric hypotheses `u`, `hU`, `hP`, `hint`):
 1. Admissible `k`-tuple stock density `∏_{p <= k} (1 - 1/p)` in `I_y`,
-2. Cramér-tilted functional margin `M_k > 4m` and uniform short-gap frequency exponent `k - 1`
-   for any `m >= 2` and `k >= 5 exp(4m)`,
-3. Asymmetric block threshold at `m(d) = 8 d^2 - 4 d + 3` and positive Lebesgue density
-   `d! / K_max` on `Δ_T^(d)` for any dimension `d >= 1`. -/
+2. Cramér-tilted functional margin `M_k > 4m` and algebraic short-gap frequency reduction
+   for any `m >= 2` and `k >= 5 exp(4m)` (conditioned on `u`, `hU`, `hP`),
+3. Asymmetric block threshold at `m(d) = 8 d^2 - 4 d + 3` and algebraic density conversion
+   `d_fact / K_max <= vol_L / (T_pow_d / d_fact)` (conditioned on `hint`). -/
 theorem unified_front02_front06_bv_theorem {ι τ : Type*}
     {I : Finset ι} {ℋ : Finset τ} {k m d : ℕ}
     {N L y c_H c_M eps1 eta eps_r K_cap b P_card T_pow_d d_fact K_max vol_L : ℝ}
