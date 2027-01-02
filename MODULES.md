@@ -6,11 +6,11 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 
 ## Summary
 
-- **Modules**: **183** across **16** domains
-- **Theorems**: **1291** (`lemma`: 459, `structure`: 43, `def`: 747)
-- **Axiom checks (`#print axioms`)**: **1115**
+- **Modules**: **195** across **16** domains
+- **Theorems**: **1396** (`lemma`: 619, `structure`: 43, `def`: 842)
+- **Axiom checks (`#print axioms`)**: **1184**
 - **Hygiene gate**: **PASS** (`0` sorry, `0` axiom decls, `0` native_decide, `0` local paths)
-- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `13de2b9db0ee`)
+- **Machine-readable index**: [`public-index.json`](public-index.json) (corpus SHA-256 `b5098b34c5c5`)
 
 ## Domains
 
@@ -19,15 +19,15 @@ Generated deterministically by `scripts/build_atlas.py` (verify with `python scr
 | [`AlgebraicGeometry`](#algebraicgeometry) | 3 | 18 | 13 | 0 | 2 | 11 |
 | [`AnalyticFoundations`](#analyticfoundations) | 4 | 33 | 11 | 1 | 8 | 26 |
 | [`BilinearCauchy`](#bilinearcauchy) | 3 | 34 | 8 | 0 | 11 | 40 |
-| [`BoundedGapSieve`](#boundedgapsieve) | 24 | 164 | 78 | 1 | 103 | 158 |
+| [`BoundedGapSieve`](#boundedgapsieve) | 25 | 195 | 78 | 1 | 132 | 159 |
 | [`ChenSemiprimes`](#chensemiprimes) | 4 | 15 | 0 | 0 | 25 | 12 |
 | [`Contracts`](#contracts) | 6 | 1 | 0 | 17 | 9 | 1 |
-| [`DispersionBounds`](#dispersionbounds) | 2 | 12 | 0 | 0 | 17 | 10 |
+| [`DispersionBounds`](#dispersionbounds) | 3 | 16 | 18 | 0 | 23 | 14 |
 | [`FlipperWeights`](#flipperweights) | 5 | 60 | 10 | 0 | 7 | 60 |
-| [`GapInteriors`](#gapinteriors) | 5 | 20 | 0 | 0 | 2 | 20 |
-| [`ParityBarriers`](#paritybarriers) | 31 | 208 | 110 | 1 | 132 | 200 |
+| [`GapInteriors`](#gapinteriors) | 9 | 42 | 77 | 0 | 10 | 36 |
+| [`ParityBarriers`](#paritybarriers) | 36 | 243 | 156 | 1 | 175 | 235 |
 | [`ShortGapFrequency`](#shortgapfrequency) | 44 | 217 | 156 | 11 | 161 | 203 |
-| [`SignedSumReduction`](#signedsumreduction) | 3 | 13 | 33 | 0 | 21 | 13 |
+| [`SignedSumReduction`](#signedsumreduction) | 4 | 19 | 52 | 0 | 30 | 19 |
 | [`Targets`](#targets) | 4 | 16 | 0 | 0 | 1 | 16 |
 | [`TwinUpperBound`](#twinupperbound) | 36 | 384 | 0 | 12 | 197 | 268 |
 | [`TwistedWeights`](#twistedweights) | 4 | 40 | 6 | 0 | 19 | 31 |
@@ -66,7 +66,7 @@ Folder: [`TwinPrimes/BilinearCauchy/`](TwinPrimes/BilinearCauchy/) · 3 modules 
 
 ## BoundedGapSieve
 
-Folder: [`TwinPrimes/BoundedGapSieve/`](TwinPrimes/BoundedGapSieve/) · 24 modules · 164 theorems · 158 axiom checks
+Folder: [`TwinPrimes/BoundedGapSieve/`](TwinPrimes/BoundedGapSieve/) · 25 modules · 195 theorems · 159 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -77,6 +77,7 @@ Folder: [`TwinPrimes/BoundedGapSieve/`](TwinPrimes/BoundedGapSieve/) · 24 modul
 | [`DualGate.lean`](TwinPrimes/BoundedGapSieve/DualGate.lean) | dual-gate-cone-certificate | proved | 2 | 0 | 0 | 2 | 2 | `Upper`, `Match`, `dualUpper`, `dualWitness` |
 | [`ExponentGate.lean`](TwinPrimes/BoundedGapSieve/ExponentGate.lean) | exponent-gate-cone-certificate | proved | 8 | 0 | 0 | 5 | 8 | `I`, `J`, `K`, `Lower`, +9 more |
 | [`FiveSteps.lean`](TwinPrimes/BoundedGapSieve/FiveSteps.lean) | five-step-dispersion-ceiling | proved | 5 | 0 | 0 | 2 | 5 | `upperMatrix`, `obstruction`, `PositivePart`, `Budget`, +3 more |
+| [`H3438RecordCert.lean`](TwinPrimes/BoundedGapSieve/H3438RecordCert.lean) | admissible-3438-tuple-record-certificate | proved | 31 | 0 | 0 | 29 | 1 | `IsPrime`, `StrictlyIncreasing`, `primorialP`, `crtShiftX`, +56 more |
 | [`K11ClippingMargin.lean`](TwinPrimes/BoundedGapSieve/K11ClippingMargin.lean) | negative-square-clipping-margin | proved | 13 | 1 | 0 | 6 | 14 | `Lc`, `Lc_le_sq`, `clipping_scalar_le`, `Lc_nonneg`, +16 more |
 | [`K11DenseElimination.lean`](TwinPrimes/BoundedGapSieve/K11DenseElimination.lean) | dense-divisibility-elimination | proved | 15 | 11 | 0 | 0 | 15 | `leaf_lt_low`, `add_small_preserves_low`, `at_least_three_large`, `exact_three_large_of_a_gt_tenth`, +11 more |
 | [`K11DoubleInversion.lean`](TwinPrimes/BoundedGapSieve/K11DoubleInversion.lean) | double-inversion-vanishing | proved | 6 | 13 | 0 | 8 | 6 | `P₀`, `gIdx`, `g`, `GIdx`, +13 more |
@@ -121,12 +122,13 @@ Folder: [`TwinPrimes/Contracts/`](TwinPrimes/Contracts/) · 6 modules · 1 theor
 
 ## DispersionBounds
 
-Folder: [`TwinPrimes/DispersionBounds/`](TwinPrimes/DispersionBounds/) · 2 modules · 12 theorems · 10 axiom checks
+Folder: [`TwinPrimes/DispersionBounds/`](TwinPrimes/DispersionBounds/) · 3 modules · 16 theorems · 14 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [`FourSizesObstruction.lean`](TwinPrimes/DispersionBounds/FourSizesObstruction.lean) | four-size-assignment-obstruction | proved | 4 | 0 | 0 | 13 | 4 | `unitSize`, `y`, `s`, `big`, +13 more |
 | [`IncidenceAndGreedy.lean`](TwinPrimes/DispersionBounds/IncidenceAndGreedy.lean) | horizontal-incidence-ceiling | proved | 8 | 0 | 0 | 4 | 6 | `fifth`, `rankTwo`, `fits`, `ceiling`, +6 more |
+| [`Kl3CrtCompletionBarrier.lean`](TwinPrimes/DispersionBounds/Kl3CrtCompletionBarrier.lean) | kl3-crt-completion-barrier | proved | 4 | 18 | 0 | 6 | 4 | `addChar`, `kl3`, `kl3_crt`, `kl3Corr_eq`, `bilinearKl3_completion_barrier`, `balanced_scale_completion_barrier` |
 
 ## FlipperWeights
 
@@ -142,22 +144,27 @@ Folder: [`TwinPrimes/FlipperWeights/`](TwinPrimes/FlipperWeights/) · 5 modules 
 
 ## GapInteriors
 
-Folder: [`TwinPrimes/GapInteriors/`](TwinPrimes/GapInteriors/) · 5 modules · 20 theorems · 20 axiom checks
+Folder: [`TwinPrimes/GapInteriors/`](TwinPrimes/GapInteriors/) · 9 modules · 42 theorems · 36 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [`DeCaenDensity.lean`](TwinPrimes/GapInteriors/DeCaenDensity.lean) | reduction | verified | 16 | 10 | 0 | 2 | 16 | `isClique`, `cliques`, `decaen_hypergraph_bound`, `decaen_fixed_T_density`, +14 more |
 | [`EmptyGridBlock.lean`](TwinPrimes/GapInteriors/EmptyGridBlock.lean) | lemma | verified | 1 | 0 | 0 | 0 | 1 | `empty_grid_block_of_gap` |
 | [`GapInteriorUniform.lean`](TwinPrimes/GapInteriors/GapInteriorUniform.lean) | reduction | verified | 6 | 0 | 0 | 0 | 6 | `markov_fourth_moment_card`, `disagreement_fourth_moment_bound`, `dyadic_shell_geometric_sum`, `disjoint_large_gaps_card`, +2 more |
+| [`L1DensityBeatOneThird.lean`](TwinPrimes/GapInteriors/L1DensityBeatOneThird.lean) | theorem | verified | 2 | 19 | 0 | 3 | 0 | `IsK4Free`, `ind`, `defect`, `defect_nonneg`, +9 more |
+| [`L1DensityPushHalf.lean`](TwinPrimes/GapInteriors/L1DensityPushHalf.lean) | — | verified | 2 | 33 | 0 | 3 | 0 | `measure_add_self_le`, `measure_diff_avoiding_le`, `fejer_shiftDist_upper_bound`, `shiftDist_ge_of_mem_S`, +2 more |
+| [`L1DensitySharpened.lean`](TwinPrimes/GapInteriors/L1DensitySharpened.lean) | theorem | verified | 2 | 15 | 0 | 0 | 0 | `diff_not_mem_of_k4free`, `measure_inter_shift_ge`, `diameter_lower_bound`, `raikov_interval`, +3 more |
 | [`LimitPointsMultidim.lean`](TwinPrimes/GapInteriors/LimitPointsMultidim.lean) | reduction | verified | 8 | 0 | 0 | 0 | 8 | `outer_block_quadratic_ineq`, `inner_block_linear_quad_ineq`, `pigeonhole_consecutive_singletons`, `asymmetric_block_threshold`, +4 more |
 | [`PairStrictKernel.lean`](TwinPrimes/GapInteriors/PairStrictKernel.lean) | lemma | verified | 1 | 0 | 0 | 1 | 1 | `K`, `pair_strict_kernel` |
 | [`UnifiedShortGapLimitPoints.lean`](TwinPrimes/GapInteriors/UnifiedShortGapLimitPoints.lean) | unified-front02-front06-bridge | proved | 4 | 0 | 0 | 1 | 4 | `bvBlockCount`, `bv_asymmetric_block_count_suffices`, `d2_density_bv_explicit`, `d2_density_merikoski_explicit`, +1 more |
 
 ## ParityBarriers
 
-Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 31 modules · 208 theorems · 200 axiom checks
+Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 36 modules · 243 theorems · 235 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [`B7DilationCeiling.lean`](TwinPrimes/ParityBarriers/B7DilationCeiling.lean) | b7-dilation-ceiling | proved | 10 | 0 | 0 | 11 | 10 | `IsCM1CoreScaled`, `dilation_ceiling_scaled`, `b7_cm1_core_ceiling_scaled`, `b7_filter_survival_scaled`, `b7_witness_sharp_scaled`, `b7_corrupted_witness_violates_ceiling` |
 | [`BilateralConjugateOpt.lean`](TwinPrimes/ParityBarriers/BilateralConjugateOpt.lean) | optimality-and-families | verified | 12 | 0 | 0 | 2 | 12 | `rampWeight`, `rampSigma`, `conjugate_five_ninths_cell_optimal`, `conjugate_five_ninths_multiband_optimal`, +10 more |
 | [`BlockRigidity.lean`](TwinPrimes/ParityBarriers/BlockRigidity.lean) | matrix-parity-tensor-rigidity | proved | 1 | 0 | 0 | 1 | 1 | `alt`, `tensor` |
 | [`CarrySquare.lean`](TwinPrimes/ParityBarriers/CarrySquare.lean) | carry-square-rigidity | proved | 4 | 0 | 0 | 0 | 3 | `carry_bound`, `square_of_short_product`, `witness_boundary_B54` |
@@ -165,9 +172,13 @@ Folder: [`TwinPrimes/ParityBarriers/`](TwinPrimes/ParityBarriers/) · 31 modules
 | [`CommonWeight.lean`](TwinPrimes/ParityBarriers/CommonWeight.lean) | common-weight-obstruction | proved | 3 | 0 | 0 | 4 | 3 | `ExactOn`, `combination`, `exact_combination`, `obstruction`, +3 more |
 | [`ConjugateBilateral.lean`](TwinPrimes/ParityBarriers/ConjugateBilateral.lean) | reduction | verified | 9 | 0 | 0 | 6 | 9 | `m2Psi`, `lowSigma`, `psiPlus`, `psiMinus`, +11 more |
 | [`DisjointBlocks.lean`](TwinPrimes/ParityBarriers/DisjointBlocks.lean) | disjoint-block-decay | proved | 2 | 0 | 0 | 1 | 1 | `block`, `second_block_strict` |
+| [`FiveRegimeParityClosure.lean`](TwinPrimes/ParityBarriers/FiveRegimeParityClosure.lean) | five-regime-parity-closure | proved | 2 | 0 | 0 | 0 | 2 | `five_regime_parity_closure`, `five_regime_non_vacuous_by_fqT_guard` |
 | [`FactorTreeDefect.lean`](TwinPrimes/ParityBarriers/FactorTreeDefect.lean) | factor-tree-defect-and-rigidity | verified | 6 | 2 | 0 | 2 | 6 | `Delta2Plus`, `Delta2Minus`, `v2_succ_ge_one_of_odd_prime`, `v2_pred_ge_one_of_odd_prime`, +4 more |
+| [`FqTMonodromyGuard.lean`](TwinPrimes/ParityBarriers/FqTMonodromyGuard.lean) | fqt-monodromy-non-vacuity-guard | proved | 5 | 7 | 0 | 3 | 5 | `globalParityTrace`, `sum_mobiusBot_mul_globalParityTrace`, `globalParityTrace_escapes_mobius`, `globalParityTrace_separates_minimax` |
+| [`GowersUkBinaryBarrier.lean`](TwinPrimes/ParityBarriers/GowersUkBinaryBarrier.lean) | gowers-uk-binary-barrier | proved | 5 | 13 | 0 | 14 | 5 | `blockLift4`, `gowersPow`, `binaryCorrTwo_blockLift4`, `uk_uniformity_does_not_control_binary_shift_two` |
 | [`GramLift.lean`](TwinPrimes/ParityBarriers/GramLift.lean) | finite-gram-system-solver | proved | 2 | 0 | 0 | 0 | 1 | `norm_le_twice_image`, `solve` |
 | [`J1Unilateral140.lean`](TwinPrimes/ParityBarriers/J1Unilateral140.lean) | reduction | verified | 10 | 0 | 0 | 0 | 10 | `j1_unilateral_threshold_gt_140`, `j1_unilateral_dyadic_cert_bounds`, `j1_unilateral_threshold_unrounded_dyadic`, `j1_unilateral_rounded_cost_gap`, +6 more |
+| [`MinimaxErasureModulus.lean`](TwinPrimes/ParityBarriers/MinimaxErasureModulus.lean) | — | verified | 13 | 26 | 0 | 15 | 13 | `isBlockUnion`, `blocksIn`, `mobiusDivisorRow`, `unionOfBlocks`, +50 more |
 | [`MobiusDegreeObstruction.lean`](TwinPrimes/ParityBarriers/MobiusDegreeObstruction.lean) | obstruction | verified | 14 | 9 | 0 | 7 | 12 | `subsetSig`, `sigPartition`, `isBlockUnion`, `subsetSig_eq_iff`, +21 more |
 | [`MobiusRDivisorIsolation.lean`](TwinPrimes/ParityBarriers/MobiusRDivisorIsolation.lean) | — | — | 3 | 3 | 0 | 1 | 5 | `mobiusRDivisorRow`, `mobiusDivisorRow_empty`, `mobiusDivisorRow_biUnion_factor`, `exists_code_zero_at`, +3 more |
 | [`MobiusSelbergBurnside.lean`](TwinPrimes/ParityBarriers/MobiusSelbergBurnside.lean) | — | — | 6 | 6 | 0 | 5 | 9 | `bell`, `twoBlockPartition_compl`, `no_semiprime_erasure_at_or_above_threshold`, `selbergPairRow_swap`, +13 more |
@@ -243,10 +254,11 @@ Folder: [`TwinPrimes/ShortGapFrequency/`](TwinPrimes/ShortGapFrequency/) · 44 m
 
 ## SignedSumReduction
 
-Folder: [`TwinPrimes/SignedSumReduction/`](TwinPrimes/SignedSumReduction/) · 3 modules · 13 theorems · 13 axiom checks
+Folder: [`TwinPrimes/SignedSumReduction/`](TwinPrimes/SignedSumReduction/) · 4 modules · 19 theorems · 19 axiom checks
 
 | Module | Role | Status | Theorems | Lemmas | Structs | Defs | `#print axioms` | Main declarations |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [`FmOptimalTriple.lean`](TwinPrimes/SignedSumReduction/FmOptimalTriple.lean) | fm-optimal-triple-constant | verified | 6 | 19 | 0 | 9 | 6 | `vParam`, `hParam`, `tParam`, `countSmall`, +14 more |
 | [`Lambda2.lean`](TwinPrimes/SignedSumReduction/Lambda2.lean) | selberg-lambda2-reduction | conditional | 8 | 22 | 0 | 6 | 8 | `Lambda2`, `SLam2`, `alpha`, `SWc`, +11 more |
 | [`PublishedInstances.lean`](TwinPrimes/SignedSumReduction/PublishedInstances.lean) | published-sp-reduction-instances | conditional | 2 | 5 | 0 | 0 | 2 | `log_ratio_lb`, `log3_lb`, `log_67_25_lb`, `log_68_25_lb`, +3 more |
 | [`SignedSum.lean`](TwinPrimes/SignedSumReduction/SignedSum.lean) | signed-sum-twin-prime-reduction | conditional | 3 | 6 | 0 | 15 | 3 | `sifted`, `Npos`, `lam`, `Sp`, +20 more |

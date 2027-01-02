@@ -832,6 +832,48 @@ theorem concrete_d4_m115_fixed_T :
   have h : (114 : ℕ).choose 4 = 6672876 := by decide
   norm_num [h]
 
+/-- `(d = 3, m = 62)` (Chen 1-step BV): fixed-`T` density `1 / 143960`. -/
+theorem concrete_d3_m62_fixed_T :
+    (1 : ℝ) / (((3 + 1 : ℕ) : ℝ) * ((62 - 1).choose 3 : ℝ)) = 1 / 143960 := by
+  have h : (61 : ℕ).choose 3 = 35990 := by
+    rw [Nat.choose_eq_descFactorial_div_factorial]; norm_num [Nat.descFactorial, Nat.factorial]
+  norm_num [h]
+
+/-- `(d = 3, m = 62)`: sub-simplex supremum density `1 / 35990`. -/
+theorem concrete_d3_m62_sup :
+    (1 : ℝ) / ((62 - 1).choose 3 : ℝ) = 1 / 35990 := by
+  have h : (61 : ℕ).choose 3 = 35990 := by
+    rw [Nat.choose_eq_descFactorial_div_factorial]; norm_num [Nat.descFactorial, Nat.factorial]
+  norm_num [h]
+
+/-- `(d = 4, m = 113)` (Chen 1-step BV): fixed-`T` density `1 / 31054100`. -/
+theorem concrete_d4_m113_fixed_T :
+    (1 : ℝ) / (((4 + 1 : ℕ) : ℝ) * ((113 - 1).choose 4 : ℝ)) = 1 / 31054100 := by
+  have h : (112 : ℕ).choose 4 = 6210820 := by
+    rw [Nat.choose_eq_descFactorial_div_factorial]; norm_num [Nat.descFactorial, Nat.factorial]
+  norm_num [h]
+
+/-- `(d = 4, m = 113)`: sub-simplex supremum density `1 / 6210820`. -/
+theorem concrete_d4_m113_sup :
+    (1 : ℝ) / ((113 - 1).choose 4 : ℝ) = 1 / 6210820 := by
+  have h : (112 : ℕ).choose 4 = 6210820 := by
+    rw [Nat.choose_eq_descFactorial_div_factorial]; norm_num [Nat.descFactorial, Nat.factorial]
+  norm_num [h]
+
+/-- Certified block-count threshold for Chen 1-step (`0 < C_pair ≤ 39523 / 10000`):
+forces `m(2) = 26`, `m(3) = 62`, `m(4) = 113` via `2 / C + (m - 2) / (2 d C) > d`. -/
+theorem chen_one_step_block_count_bounds (C : ℝ) (hC0 : 0 < C) (hC : C ≤ 39523 / 10000) :
+    (2 : ℝ) < 2 / C + (26 - 2 : ℝ) / (2 * 2 * C) ∧
+    (3 : ℝ) < 2 / C + (62 - 2 : ℝ) / (2 * 3 * C) ∧
+    (4 : ℝ) < 2 / C + (113 - 2 : ℝ) / (2 * 4 * C) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [show (2 : ℝ) / C + (26 - 2 : ℝ) / (2 * 2 * C) = 8 / C by ring]
+    rw [lt_div_iff₀ hC0]; linarith
+  · rw [show (2 : ℝ) / C + (62 - 2 : ℝ) / (2 * 3 * C) = 12 / C by ring]
+    rw [lt_div_iff₀ hC0]; linarith
+  · rw [show (2 : ℝ) / C + (113 - 2 : ℝ) / (2 * 4 * C) = (127 / 8) / C by ring]
+    rw [lt_div_iff₀ hC0]; linarith
+
 /-! ## Section 4: Exact Bathtub Lower Bound for `d = 2, m = 27` -/
 
 /-- Monotonicity of the `d = 2` bathtub profile `h(τ) = 3 τ² - 2 τ³` on `[0, 1]`. -/
@@ -867,6 +909,28 @@ theorem bathtub_d2_m27_lower_bound (τ : ℝ) (hτ0 : 0 ≤ τ) (_hτ1 : τ ≤ 
   have hsq : (100 / 3089 : ℝ) ^ 2 < τ ^ 2 := by nlinarith [hw.1]
   linarith [hw.2.2.2]
 
+/-- Certified rational bathtub witness for `(d = 2, m = 26)`:
+for `τ₀ = 25 / 742`, `3 τ₀² - 2 τ₀³ < 1 / 300` and `1 / 881 < τ₀²`. -/
+theorem bathtub_d2_m26_witness :
+    (0 : ℝ) ≤ 25 / 742 ∧ (25 / 742 : ℝ) ≤ 1 ∧
+    3 * (25 / 742 : ℝ) ^ 2 - 2 * (25 / 742 : ℝ) ^ 3 < 1 / 300 ∧
+    (1 : ℝ) / 881 < (25 / 742 : ℝ) ^ 2 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+/-- Certified strict rational bathtub lower bound for `(d = 2, m = 26)`:
+any `τ ∈ [0, 1]` satisfying `1 / 300 ≤ 3 τ² - 2 τ³` satisfies `1 / 881 < τ²`. -/
+theorem bathtub_d2_m26_lower_bound (τ : ℝ) (hτ0 : 0 ≤ τ) (_hτ1 : τ ≤ 1)
+    (hbat : (1 : ℝ) / 300 ≤ 3 * τ ^ 2 - 2 * τ ^ 3) :
+    (1 : ℝ) / 881 < τ ^ 2 := by
+  have hw := bathtub_d2_m26_witness
+  have hτ_gt : (25 / 742 : ℝ) < τ := by
+    by_contra hle
+    push Not at hle
+    have hmono := bathtub_d2_mono hτ0 hle hw.2.1
+    linarith [hw.2.2.1]
+  have hsq : (25 / 742 : ℝ) ^ 2 < τ ^ 2 := by nlinarith [hw.1]
+  linarith [hw.2.2.2]
+
 #print axioms decaen_hypergraph_bound
 #print axioms decaen_fixed_T_density
 #print axioms decaen_gain_over_union
@@ -880,8 +944,15 @@ theorem bathtub_d2_m27_lower_bound (τ : ℝ) (hτ0 : 0 ≤ τ) (_hτ1 : τ ≤ 
 #print axioms concrete_d3_m63_sup
 #print axioms concrete_d3_m63_gain
 #print axioms concrete_d4_m115_fixed_T
+#print axioms concrete_d3_m62_fixed_T
+#print axioms concrete_d3_m62_sup
+#print axioms concrete_d4_m113_fixed_T
+#print axioms concrete_d4_m113_sup
+#print axioms chen_one_step_block_count_bounds
 #print axioms bathtub_d2_mono
 #print axioms bathtub_d2_m27_witness
 #print axioms bathtub_d2_m27_lower_bound
+#print axioms bathtub_d2_m26_witness
+#print axioms bathtub_d2_m26_lower_bound
 
 end TwinPrimes.GapInteriors.DeCaenDensity
